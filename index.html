@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta name="description" content="EPS-TOPIK MASTER VOCABULARY 2,200 — Korean · Tagalog · English vocabulary with audio, flashcards and mini quiz for Filipino EPS-TOPIK learners.">
+  <title>EPS-TOPIK MASTER VOCABULARY 2,200</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ================= BOOT ================= -->
+  <div id="bootScreen" class="boot-screen" aria-live="polite">
+    <div class="boot-card">
+      <span class="brand-mark">2,200</span>
+      <strong>EPS-TOPIK MASTER VOCABULARY</strong>
+      <p data-i18n="loading">Loading…</p>
+    </div>
+  </div>
+
+  <!-- ================= AUTH ================= -->
+  <section id="authScreen" class="auth-screen" aria-labelledby="authTitle" hidden>
+    <div class="auth-wrap">
+      <div class="auth-top">
+        <div class="auth-brand">
+          <span class="brand-mark">2,200</span>
+          <span class="brand-text">
+            <strong>EPS-TOPIK</strong>
+            <small>MASTER VOCABULARY · 2,200</small>
+          </span>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language / Wika">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="tl">TL</button>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <p class="auth-eyebrow" data-i18n="auth_eyebrow">EPS-TOPIK · 110-DAY PLAN</p>
+        <h1 id="authTitle" data-i18n="auth_title"></h1>
+        <p class="auth-sub" data-i18n="auth_sub"></p>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab is-active" data-auth-tab="signin" role="tab" data-i18n="tab_signin">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="activate" role="tab" data-i18n="tab_activate">Activate with License Code</button>
+          <button type="button" class="auth-tab" data-auth-tab="free" role="tab" data-i18n="tab_free">Free Sample</button>
+        </div>
+
+        <!-- Sign in -->
+        <form id="signinForm" class="auth-panel is-active" novalidate>
+          <label class="field"><span data-i18n="field_email">Email</span>
+            <input type="email" id="signinEmail" name="email" autocomplete="username" inputmode="email" required>
+          </label>
+          <label class="field"><span data-i18n="field_password">Password</span>
+            <input type="password" id="signinPassword" name="password" autocomplete="current-password" required>
+          </label>
+          <p class="form-error" id="signinError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="signinBtn" data-i18n="signin_btn">Sign In</button>
+        </form>
+
+        <!-- Activate with license code -->
+        <form id="activateForm" class="auth-panel" novalidate hidden>
+          <label class="field"><span data-i18n="field_name">Full name</span>
+            <input type="text" id="activateName" name="full_name" autocomplete="name" required>
+          </label>
+          <label class="field"><span data-i18n="field_email">Email</span>
+            <input type="email" id="activateEmail" name="email" autocomplete="username" inputmode="email" required>
+          </label>
+          <label class="field"><span data-i18n="field_password">Password</span>
+            <input type="password" id="activatePassword" name="password" autocomplete="new-password" required minlength="6">
+          </label>
+          <label class="field"><span data-i18n="field_code">License code</span>
+            <input type="text" id="activateCode" name="code" placeholder="GDI-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </label>
+          <p class="field-hint" data-i18n="activate_hint"></p>
+          <p class="form-error" id="activateError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="activateBtn" data-i18n="activate_btn">Activate &amp; Start Learning</button>
+        </form>
+
+        <!-- Free sample -->
+        <div id="freePanel" class="auth-panel free-panel" hidden>
+          <div class="free-ic" aria-hidden="true">🎁</div>
+          <h2 data-i18n="free_title">Free Sample — Day 1–4 (100 Words)</h2>
+          <p data-i18n="free_desc"></p>
+          <button type="button" class="btn btn-gold btn-lg btn-block" id="freeSampleBtn" data-i18n="free_btn">Try Free Sample (Day 1–4, 100 Words)</button>
+        </div>
+      </div>
+
+      <p class="auth-foot" data-i18n="auth_foot"></p>
+    </div>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <div class="app" id="appShell" hidden>
+    <div id="watermark" class="watermark" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" class="brand" data-nav="home" aria-label="Home">
+          <span class="brand-mark">2,200</span>
+          <span class="brand-text">
+            <strong>EPS-TOPIK</strong>
+            <small>Master Vocabulary · 2,200</small>
+          </span>
+        </button>
+        <nav class="main-nav" id="mainNav" aria-label="Main menu">
+          <button type="button" class="nav-btn is-active" data-nav="home">
+            <span class="nav-ic" aria-hidden="true">⌂</span><span class="nav-label" data-i18n="nav_home">Home</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="learn">
+            <span class="nav-ic" aria-hidden="true">▤</span><span class="nav-label" data-i18n="nav_learn">Vocabulary</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="flash">
+            <span class="nav-ic" aria-hidden="true">⇄</span><span class="nav-label" data-i18n="nav_flash">Flashcards</span>
+          </button>
+          <button type="button" class="nav-btn" data-nav="quiz">
+            <span class="nav-ic" aria-hidden="true">✎</span><span class="nav-label" data-i18n="nav_quiz">Mini Quiz</span>
+          </button>
+          <button type="button" class="nav-btn nav-admin" data-nav="admin" id="navAdminBtn" hidden>
+            <span class="nav-ic" aria-hidden="true">⚙</span><span class="nav-label" data-i18n="nav_admin">Admin</span>
+          </button>
+        </nav>
+        <div class="top-tools">
+          <div class="top-progress" id="topProgress" title="Memorized progress">
+            <span class="tp-ring" aria-hidden="true"></span>
+            <span id="topProgressText">0%</span>
+          </div>
+          <div class="lang-toggle lang-toggle-sm" role="group" aria-label="Language / Wika">
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="tl">TL</button>
+          </div>
+          <div class="user-chip" id="userChip" hidden>
+            <span class="uc-email" id="userChipEmail"></span>
+            <span class="uc-badge" id="userChipBadge"></span>
+          </div>
+          <button type="button" class="btn-logout" id="logoutBtn" data-i18n="logout">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="licenseBanner" class="license-banner" role="status" hidden>
+      <span class="lb-text" id="licenseBannerText"></span>
+      <button type="button" class="btn btn-gold btn-sm" id="openLicenseModalBtn" data-i18n="banner_btn">Enter License Code</button>
+    </div>
+
+    <main id="main">
+      <!-- ================= HOME ================= -->
+      <section id="view-home" class="view is-active" aria-labelledby="heroTitle">
+        <div class="hero">
+          <div class="hero-body">
+            <p class="hero-eyebrow"><span class="dot"></span> <span data-i18n="hero_eyebrow">EPS-TOPIK · 2,200 WORDS · 110 DAYS</span></p>
+            <h1 id="heroTitle" class="hero-title">
+              EPS-TOPIK<br>
+              <span class="hero-title-accent">MASTER VOCABULARY</span>
+              <span class="hero-title-num">2,200</span>
+            </h1>
+            <p class="hero-sub" data-i18n-html="hero_sub"></p>
+            <div class="hero-badges">
+              <span class="hero-badge"><b>2,200</b> <span data-i18n="badge_words">total words</span></span>
+              <span class="hero-badge"><b>100</b> <span data-i18n="badge_free">free sample words</span></span>
+              <span class="hero-badge"><b>110</b> <span data-i18n="badge_days">day plan</span></span>
+              <span class="hero-badge"><b>KO · TL · EN</b> <span data-i18n="badge_langs">3 languages</span></span>
+            </div>
+            <div class="hero-cta">
+              <button type="button" class="btn btn-gold" data-goto="learn"><span data-i18n="cta_start">Start learning</span> <span aria-hidden="true">→</span></button>
+              <button type="button" class="btn btn-ghost" data-goto="flash" data-i18n="cta_flash">Practice flashcards</button>
+              <button type="button" class="btn btn-ghost" data-goto="quiz" data-i18n="cta_quiz">Take mini quiz</button>
+            </div>
+          </div>
+          <div class="hero-panel" id="heroProgressPanel">
+            <div class="hp-ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <circle class="hp-ring-bg" cx="60" cy="60" r="52"></circle>
+                <circle class="hp-ring-fg" id="heroRing" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div class="hp-ring-label"><strong id="heroPercent">0%</strong><span data-i18n="hero_percent">Memorized</span></div>
+            </div>
+            <div class="hp-stats">
+              <div class="hp-stat"><span class="hp-num" id="heroKnown">0</span><span data-i18n="stat_known">Memorized</span></div>
+              <div class="hp-stat"><span class="hp-num" id="heroReview">0</span><span data-i18n="stat_review">Needs review</span></div>
+              <div class="hp-stat"><span class="hp-num" id="heroUnseen">100</span><span data-i18n="stat_unseen">Not studied</span></div>
+            </div>
+            <button type="button" class="hp-reset" id="resetProgressBtn" data-i18n="reset_progress">Reset progress</button>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <button type="button" class="mode-card" data-goto="learn">
+            <span class="mode-icon" style="background:#E6F6EF;color:#0B7A55">▤</span>
+            <span class="mode-body">
+              <strong data-i18n="mode_learn_title">Vocabulary</strong>
+              <small data-i18n="mode_learn_desc"></small>
+            </span>
+            <span class="mode-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="mode-card" data-goto="flash">
+            <span class="mode-icon" style="background:#EAF0FB;color:#1E3A8A">⇄</span>
+            <span class="mode-body">
+              <strong data-i18n="mode_flash_title">Flashcards</strong>
+              <small data-i18n="mode_flash_desc"></small>
+            </span>
+            <span class="mode-arrow" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="mode-card" data-goto="quiz">
+            <span class="mode-icon" style="background:#FBF3DC;color:#9A6B00">✎</span>
+            <span class="mode-body">
+              <strong data-i18n="mode_quiz_title">Mini Quiz</strong>
+              <small data-i18n="mode_quiz_desc"></small>
+            </span>
+            <span class="mode-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <section class="roadmap-section" aria-labelledby="roadmapTitle">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker" data-i18n="roadmap_kicker">FULL BOOK ROADMAP</p>
+              <h2 id="roadmapTitle"><span data-i18n="roadmap_title">Full 2,200-word roadmap</span> <span class="section-sub" data-i18n="roadmap_sub">Part 1–4</span></h2>
+            </div>
+            <span class="free-pill" id="roadmapPill" data-i18n="free_pill">Free sample: 100 words (Day 1–4)</span>
+          </div>
+          <div class="roadmap-grid" id="roadmapGrid"></div>
+          <div class="plan-panel">
+            <div class="plan-head">
+              <p class="section-kicker" data-i18n="plan_kicker">110-DAY PASS PLAN</p>
+              <h3 data-i18n="plan_title">110-Day Pass Plan — 20 words × 110 days = 2,200 words</h3>
+            </div>
+            <ol class="plan-steps">
+              <li><span class="plan-step-num">1</span><div><strong data-i18n="plan_step1_t">Study 20 words a day</strong><small data-i18n="plan_step1_d"></small></div></li>
+              <li><span class="plan-step-num">2</span><div><strong data-i18n="plan_step2_t">Review with flashcards</strong><small data-i18n="plan_step2_d"></small></div></li>
+              <li><span class="plan-step-num">3</span><div><strong data-i18n="plan_step3_t">Weekend mini quiz</strong><small data-i18n="plan_step3_d"></small></div></li>
+            </ol>
+            <div class="plan-split">
+              <div class="plan-split-item"><strong data-i18n="plan_daily">Daily life 1,526</strong><span data-i18n="plan_daily_s">Part 1 (1,000) + Part 2 (526)</span></div>
+              <span class="plan-plus" aria-hidden="true">+</span>
+              <div class="plan-split-item"><strong data-i18n="plan_work">Work life 657</strong><span data-i18n="plan_work_s">Part 3 (657)</span></div>
+              <span class="plan-plus" aria-hidden="true">+</span>
+              <div class="plan-split-item"><strong data-i18n="plan_trap">Trap bonus 17</strong><span data-i18n="plan_trap_s">Part 4 (17 + trap pairs)</span></div>
+              <span class="plan-eq" aria-hidden="true">=</span>
+              <div class="plan-split-item total"><strong>2,200</strong><span data-i18n="plan_total">Total words</span></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= LEARN ================= -->
+      <section id="view-learn" class="view" aria-labelledby="learnTitle">
+        <div class="view-head">
+          <div>
+            <p class="section-kicker" id="learnKicker">FREE SAMPLE · DAY 1–4</p>
+            <h2 id="learnTitle" data-i18n="learn_title">Vocabulary</h2>
+            <p class="view-desc" data-i18n="learn_desc"></p>
+          </div>
+          <div class="speed-box" role="group" aria-label="Audio speed">
+            <span class="speed-label" data-i18n="speed_label">Audio speed</span>
+            <button type="button" class="seg-btn" data-rate="0.75" data-i18n="rate_slow">0.75x Slow</button>
+            <button type="button" class="seg-btn is-active" data-rate="1" data-i18n="rate_norm">1.0x Normal</button>
+          </div>
+        </div>
+
+        <div class="toolbar card-surface">
+          <div class="search-wrap">
+            <span class="search-ic" aria-hidden="true">⌕</span>
+            <input type="search" id="searchInput" class="search-input" data-i18n-ph="search_ph" placeholder="Search Korean · English · Tagalog (e.g. safety helmet)" autocomplete="off" aria-label="Search words">
+            <button type="button" id="searchClear" class="search-clear" aria-label="Clear search" hidden>✕</button>
+          </div>
+          <div class="chip-row" id="dayChips" role="group" aria-label="Day filter"></div>
+          <div class="toolbar-row">
+            <div class="chip-row small" id="statusChips" role="group" aria-label="Memorization filter">
+              <button type="button" class="chip is-active" data-status="all" data-i18n="status_all">All</button>
+              <button type="button" class="chip" data-status="known" data-i18n="status_known">Memorized</button>
+              <button type="button" class="chip" data-status="review" data-i18n="status_review">Needs review</button>
+              <button type="button" class="chip" data-status="unseen" data-i18n="status_unseen">Not studied</button>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Layout">
+              <button type="button" class="seg-btn is-active" data-layout="card" data-i18n="layout_card">Card view</button>
+              <button type="button" class="seg-btn" data-layout="list" data-i18n="layout_list">List view</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-meta" id="resultMeta" aria-live="polite"></div>
+        <div id="wordContainer" class="word-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-ic" aria-hidden="true">⌕</div>
+          <strong data-i18n="empty_title">No words found</strong>
+          <p data-i18n="empty_desc"></p>
+          <button type="button" class="btn btn-outline" id="emptyResetBtn" data-i18n="empty_reset">Reset filters</button>
+        </div>
+
+        <div id="lockedPanel" class="locked-panel" hidden>
+          <span class="locked-ic" aria-hidden="true">🔒</span>
+          <div class="locked-body">
+            <strong data-i18n="locked_title">Day 5–110 requires a license code</strong>
+            <p data-i18n="locked_desc"></p>
+          </div>
+          <button type="button" class="btn btn-gold" id="lockedUnlockBtn" data-i18n="banner_btn">Enter License Code</button>
+        </div>
+      </section>
+
+      <!-- ================= FLASHCARDS ================= -->
+      <section id="view-flash" class="view" aria-labelledby="flashTitle">
+        <div class="view-head">
+          <div>
+            <p class="section-kicker" data-i18n="flash_kicker">TAP · FLIP · REMEMBER</p>
+            <h2 id="flashTitle" data-i18n="flash_title">Flashcards</h2>
+            <p class="view-desc" data-i18n="flash_desc"></p>
+          </div>
+          <div class="speed-box" role="group" aria-label="Audio speed">
+            <span class="speed-label" data-i18n="speed_label">Audio speed</span>
+            <button type="button" class="seg-btn" data-rate="0.75" data-i18n="rate_slow">0.75x Slow</button>
+            <button type="button" class="seg-btn is-active" data-rate="1" data-i18n="rate_norm">1.0x Normal</button>
+          </div>
+        </div>
+
+        <div class="toolbar card-surface flash-toolbar">
+          <div class="chip-row" id="flashDayChips" role="group" aria-label="Flashcard day selection"></div>
+          <div class="toolbar-row">
+            <span class="flash-tip-inline" data-i18n="flash_tip"></span>
+            <button type="button" class="btn btn-outline btn-sm" id="flashShuffleBtn" data-i18n="shuffle_btn">🔀 Shuffle</button>
+          </div>
+        </div>
+
+        <div class="flash-stage">
+          <div class="flash-card" id="flashCard" role="button" tabindex="0" aria-label="Flashcard — tap to flip">
+            <div class="flash-inner" id="flashInner">
+              <div class="flash-face flash-front" id="flashFront"></div>
+              <div class="flash-face flash-back" id="flashBack"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flash-controls">
+          <button type="button" class="btn btn-outline" id="flashPrevBtn" data-i18n="flash_prev">← Prev</button>
+          <div class="flash-counter-wrap">
+            <span class="flash-counter" id="flashCounter">1 / 25</span>
+            <div class="flash-bar"><span id="flashBar"></span></div>
+          </div>
+          <button type="button" class="btn btn-outline" id="flashNextBtn" data-i18n="flash_next">Next →</button>
+        </div>
+        <div class="flash-mark-row">
+          <button type="button" class="btn btn-known" id="flashKnownBtn" data-i18n="flash_known">✓ Memorized</button>
+          <button type="button" class="btn btn-review" id="flashReviewBtn" data-i18n="flash_review">↻ Needs review</button>
+          <button type="button" class="btn btn-ghost-dark" id="flashFlipBtn" data-i18n="flash_flip">Flip card</button>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ ================= -->
+      <section id="view-quiz" class="view" aria-labelledby="quizTitle">
+        <div id="quizSetup">
+          <div class="view-head">
+            <div>
+              <p class="section-kicker" data-i18n="quiz_kicker">4-CHOICE MINI QUIZ</p>
+              <h2 id="quizTitle" data-i18n="quiz_title">Mini Quiz</h2>
+              <p class="view-desc" data-i18n="quiz_desc"></p>
+            </div>
+          </div>
+          <div class="card-surface quiz-setup-card">
+            <div class="setup-group">
+              <span class="setup-label" data-i18n="quiz_range">Range</span>
+              <div class="chip-row" id="quizDayChips" role="group" aria-label="Quiz range"></div>
+            </div>
+            <div class="setup-group">
+              <span class="setup-label" data-i18n="quiz_type">Question type</span>
+              <div class="chip-row" id="quizTypeChips" role="group" aria-label="Question type">
+                <button type="button" class="chip is-active" data-qtype="mixed" data-i18n="qtype_mixed">Mixed (recommended)</button>
+                <button type="button" class="chip" data-qtype="ko2mean" data-i18n="qtype_ko2mean">Korean → meaning (TL/EN)</button>
+                <button type="button" class="chip" data-qtype="mean2ko" data-i18n="qtype_mean2ko">Meaning → Korean</button>
+              </div>
+            </div>
+            <div class="setup-group">
+              <span class="setup-label" data-i18n="quiz_count">Number of questions</span>
+              <div class="chip-row" id="quizCountChips" role="group" aria-label="Number of questions">
+                <button type="button" class="chip is-active" data-qcount="10" data-i18n="qcount_10">10 questions</button>
+                <button type="button" class="chip" data-qcount="20" data-i18n="qcount_20">20 questions</button>
+              </div>
+            </div>
+            <div class="quiz-setup-foot">
+              <p class="quiz-best" id="quizBestText">Best score: none yet</p>
+              <button type="button" class="btn btn-primary btn-lg" id="quizStartBtn" data-i18n="quiz_start">Start quiz →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizPlay" hidden>
+          <div class="quiz-top">
+            <div class="quiz-progress-wrap">
+              <span id="quizProgressText">1 / 10</span>
+              <div class="quiz-progress"><span id="quizProgressBar"></span></div>
+            </div>
+            <span class="quiz-score-chip" id="quizScoreLive">Correct 0</span>
+          </div>
+          <div class="card-surface quiz-card">
+            <p class="quiz-qtype" id="quizQType"></p>
+            <div class="quiz-prompt-row">
+              <h3 class="quiz-prompt" id="quizPrompt"></h3>
+              <button type="button" class="icon-btn speak-btn" id="quizSpeakBtn" aria-label="Play word pronunciation">🔊</button>
+            </div>
+            <p class="quiz-prompt-sub" id="quizPromptSub"></p>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" hidden aria-live="polite"></div>
+            <div class="quiz-next-row">
+              <button type="button" class="btn btn-primary" id="quizNextBtn" hidden>Next question →</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizResult" hidden>
+          <div class="card-surface quiz-result-card">
+            <p class="section-kicker" data-i18n="result_kicker">QUIZ RESULT</p>
+            <div class="result-score-ring">
+              <div class="rsr-inner">
+                <strong id="resultPercent">0%</strong>
+                <span id="resultScore">0 / 10</span>
+              </div>
+            </div>
+            <h3 id="resultHeadline"></h3>
+            <p id="resultMessage" class="result-message"></p>
+            <div class="result-review" id="resultReview"></div>
+            <div class="result-actions">
+              <button type="button" class="btn btn-primary" id="quizRetryBtn" data-i18n="quiz_retry">Retry with same settings</button>
+              <button type="button" class="btn btn-outline" id="quizToSetupBtn" data-i18n="quiz_change">Change settings</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ADMIN (role = admin only) ================= -->
+      <section id="view-admin" class="view" aria-labelledby="adminTitle">
+        <div class="view-head admin-head">
+          <div>
+            <p class="section-kicker">ADMIN · BM 전용</p>
+            <h2 id="adminTitle">관리자 · Admin</h2>
+            <p class="view-desc">1회용 이용권 코드 발급·관리 / Issue &amp; manage one-time license codes</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="adminRefreshBtn">↻ 새로고침 / Refresh</button>
+        </div>
+
+        <div class="card-surface admin-card">
+          <h3 class="admin-h3">이용권 코드 생성 <small>/ Generate License Codes</small></h3>
+          <form id="adminGenForm" class="admin-gen-form" novalidate>
+            <label class="field admin-note-field">
+              <span>구매자 메모 / Buyer note</span>
+              <input type="text" id="adminBuyerNote" maxlength="200" placeholder="예: Maria Santos · FB 주문 12/21 / e.g. Maria Santos · FB order" autocomplete="off">
+            </label>
+            <label class="field admin-qty-field">
+              <span>수량 / Quantity</span>
+              <select id="adminQty">
+                <option value="1">1개 / 1 code</option>
+                <option value="5">5개 / 5 codes</option>
+                <option value="10">10개 / 10 codes</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary" id="adminGenBtn">코드 생성 / Generate</button>
+          </form>
+          <div id="adminGenerated" class="admin-generated" hidden>
+            <div class="ag-head">
+              <strong>생성된 코드 / Generated codes</strong>
+              <button type="button" class="btn btn-outline btn-sm" id="adminCopyAllBtn">복사 / Copy all</button>
+            </div>
+            <div id="adminGeneratedList" class="ag-list allow-select"></div>
+          </div>
+        </div>
+
+        <div class="card-surface admin-card">
+          <div class="admin-list-head">
+            <h3 class="admin-h3">발급 코드 목록 <small>/ Issued Licenses</small></h3>
+            <div class="chip-row small" id="adminFilterChips" role="group" aria-label="Status filter">
+              <button type="button" class="chip is-active" data-afilter="all">전체 / All</button>
+              <button type="button" class="chip" data-afilter="unused">미사용 / Unused</button>
+              <button type="button" class="chip" data-afilter="active">사용 중 / Active</button>
+              <button type="button" class="chip" data-afilter="revoked">정지됨 / Revoked</button>
+            </div>
+          </div>
+          <div class="admin-stats" id="adminStats"></div>
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="adminTable">
+              <thead>
+                <tr>
+                  <th>코드 / Code</th>
+                  <th>구매자 메모 / Buyer note</th>
+                  <th>상태 / Status</th>
+                  <th>사용자 / Redeemed by</th>
+                  <th>발급일 / Created</th>
+                  <th>작업 / Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminTbody"></tbody>
+            </table>
+            <p class="admin-empty" id="adminEmpty" hidden>아직 발급된 코드가 없습니다 / No licenses yet</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>EPS-TOPIK MASTER VOCABULARY 2,200</strong> · Korean · Tagalog · English</p>
+      <p class="footer-small" data-i18n="footer_small"></p>
+    </footer>
+  </div>
+
+  <!-- ================= LICENSE MODAL ================= -->
+  <div id="licenseModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+      <h2 id="licenseModalTitle" data-i18n="modal_license_title">Enter License Code</h2>
+      <p data-i18n="modal_license_desc"></p>
+      <form id="redeemForm" novalidate>
+        <label class="field"><span data-i18n="field_code">License code</span>
+          <input type="text" id="redeemCode" placeholder="GDI-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        </label>
+        <p class="form-error" id="redeemError" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="licenseModalCancel" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="redeemBtn" data-i18n="modal_activate_btn">Activate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= KICKED MODAL ================= -->
+  <div id="kickedModal" class="modal-backdrop" hidden>
+    <div class="modal-card kicked" role="alertdialog" aria-modal="true" aria-labelledby="kickedTitle">
+      <div class="kicked-ic" aria-hidden="true">⚠️</div>
+      <h2 id="kickedTitle">Logged in from another device</h2>
+      <p id="kickedMsg"></p>
+      <button type="button" class="btn btn-primary btn-block" id="kickedOkBtn" data-i18n="kicked_btn">OK</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Supabase JS (vendored, v2 UMD) -->
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="words-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
