@@ -234,6 +234,23 @@
     return u;
   }
 
+  /* Grammar card: slow ko-KR read of the key rule + examples (가요 / 먹어요 / 작업해요) */
+  const GRAMMAR_SPEECH = '오늘의 문법은 아요, 어요 입니다. ' +
+    '동사의 마지막 모음이 아 또는 오면 아요를 붙이고, 다른 모음이면 어요를 붙여요. ' +
+    '하다로 끝나면 해요가 돼요. 예문을 들어 보세요. 가요. 먹어요. 작업해요.';
+  function initGrammarSpeaker() {
+    const btn = $('grammarSpk');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      const u = speakKo(GRAMMAR_SPEECH, 0.78);
+      if (!u) return;
+      btn.classList.add('is-playing');
+      const stop = function () { btn.classList.remove('is-playing'); };
+      u.onend = stop;
+      u.onerror = stop;
+    });
+  }
+
   /* Listening question: play the Korean sentence twice with a pause */
   let listenTimer = null;
   function playListening(qi) {
@@ -1335,6 +1352,31 @@
     state.myRankPrev = myPos;
   }
 
+  /* ---------- Time-slot deep links: ?focus=morning | lunch | evening ---------- */
+  const FOCUS_TARGETS = { morning: 'morningCard', lunch: 'lunchCard', evening: 'eveningCard' };
+  function applyFocusFromQuery() {
+    let focus = '';
+    try {
+      focus = (new URLSearchParams(window.location.search).get('focus') || '').trim().toLowerCase();
+    } catch (e) { return; }
+    const targetId = FOCUS_TARGETS[focus];
+    if (!targetId) return;
+    switchTab('home');
+    const el = $(targetId);
+    if (!el) return;
+    // Wait for the tab's fade-in so the position is final, then glide to the section.
+    setTimeout(function () {
+      const bar = document.querySelector('.topbar');
+      const offset = (bar ? bar.offsetHeight : 0) + 12;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      el.classList.remove('focus-highlight');
+      void el.offsetWidth;
+      el.classList.add('focus-highlight');
+      setTimeout(function () { el.classList.remove('focus-highlight'); }, 3200);
+    }, 280);
+  }
+
   /* ---------- Init ---------- */
   function init() {
     initSwap();
@@ -1342,11 +1384,13 @@
     initFlashEvents();
     initLunchMission();
     initForm();
+    initGrammarSpeaker();
     renderQuizQuestion();
     renderExamQuestions();
     renderRanking();
     updateHeader(false);
     updateHomeStatus();
+    applyFocusFromQuery();
 
     $('goQuizBtn').addEventListener('click', function () {
       switchTab('quiz');

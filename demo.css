@@ -348,6 +348,31 @@ main {
 .rule-a { background: var(--green-l); border-color: #B9E58A; color: #2C7A1A; }
 .rule-e { background: var(--blue-l); border-color: #A8DDF8; color: #0A6E9E; }
 .rule-ha { background: var(--orange-l); border-color: #FFD79E; color: #A05200; }
+.grammar-spk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin: 0 0 10px;
+  border: 2px solid #A8DDF8;
+  background: var(--blue-l);
+  color: #0A6E9E;
+  border-radius: 13px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #A8DDF8;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.grammar-spk:active { transform: translateY(2px); box-shadow: none; }
+.grammar-spk.is-playing { animation: grammarSpkPulse 0.9s ease-in-out infinite alternate; }
+@keyframes grammarSpkPulse {
+  from { box-shadow: 0 3px 0 #A8DDF8, 0 0 0 0 rgba(28, 176, 246, 0.30); }
+  to { box-shadow: 0 3px 0 #A8DDF8, 0 0 0 7px rgba(28, 176, 246, 0); }
+}
 
 .lang-box {
   border-radius: 13px;
@@ -1302,6 +1327,18 @@ main {
   height: 3.5px;
   border-radius: 0 0 4px 4px;
   background: var(--green);
+}
+
+/* ---------------- Time-slot deep link (?focus=morning|lunch|evening) ---------------- */
+#morningCard, #lunchCard, #eveningCard { scroll-margin-top: 100px; }
+.card.focus-highlight { --focus-rgb: 88, 204, 2; animation: focusGlow 2.8s ease both; }
+#lunchCard.focus-highlight { --focus-rgb: 255, 150, 0; }
+#eveningCard.focus-highlight { --focus-rgb: 150, 90, 230; }
+@keyframes focusGlow {
+  0% { border-color: var(--line); box-shadow: 0 3px 0 #E5EEE6; }
+  14% { border-color: rgb(var(--focus-rgb)); box-shadow: 0 0 0 5px rgba(var(--focus-rgb), 0.24), 0 4px 0 #D3EEBA; }
+  70% { border-color: rgb(var(--focus-rgb)); box-shadow: 0 0 0 5px rgba(var(--focus-rgb), 0.20), 0 4px 0 #D3EEBA; }
+  100% { border-color: var(--line); box-shadow: 0 3px 0 #E5EEE6; }
 }
 
 /* Desktop nicety: keep the phone-like column tidy */
