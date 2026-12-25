@@ -454,7 +454,6 @@
     deck: [],
     mastered: 0,
     awarded: false,
-    flipped: false,
     done: false
   };
 
@@ -465,8 +464,6 @@
     const pos = Math.min(total, flash.mastered + 1);
     $('flashPos').textContent = pos + ' / ' + total;
     $('flashBar').style.width = (pos / total * 100) + '%';
-    $('flashCardEl').classList.remove('is-flipped');
-    flash.flipped = false;
     $('flashFrontTag').textContent = w.pos || '단어';
     $('flashKo').textContent = w.korean;
     $('flashPron').textContent = '[' + w.pronunciation + ']';
@@ -479,7 +476,6 @@
   function initFlash() {
     flash.deck = WORD_DATA.slice();
     flash.mastered = 0;
-    flash.flipped = false;
     flash.done = false;
     $('flashArea').hidden = false;
     $('flashDone').hidden = true;
@@ -521,22 +517,10 @@
   }
 
   function initFlashEvents() {
-    const card = $('flashCardEl');
-    function flip() {
-      if (flash.done) return;
-      flash.flipped = !flash.flipped;
-      card.classList.toggle('is-flipped', flash.flipped);
-    }
-    card.addEventListener('click', flip);
-    card.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
-    });
-    $('flashSpk').addEventListener('click', function (e) {
-      e.stopPropagation();
+    $('flashSpk').addEventListener('click', function () {
       if (flash.deck.length) speakKo(flash.deck[0].korean, 0.85);
     });
-    $('flashExSpk').addEventListener('click', function (e) {
-      e.stopPropagation();
+    $('flashExSpk').addEventListener('click', function () {
       if (flash.deck.length) speakKo(flash.deck[0].example_ko, 0.88);
     });
     $('flashKnowBtn').addEventListener('click', flashKnow);

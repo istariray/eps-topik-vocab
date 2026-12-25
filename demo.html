@@ -115,7 +115,7 @@
         <span class="sec-ico" aria-hidden="true">⚡</span>
         <div>
           <h2>아침 ② · 스피드 플래시카드</h2>
-          <p class="sec-sub">오늘의 단어 25개 · 한 장씩 크게, 1초에 휙휙 넘겨요</p>
+          <p class="sec-sub">오늘의 단어 25개 · 한 화면에 뜻까지 바로, 1초에 휙휙 넘겨요</p>
         </div>
       </div>
 
@@ -126,23 +126,29 @@
         </div>
 
         <div class="flash-stage">
-          <div class="flash-card" id="flashCardEl" tabindex="0" role="button" aria-label="카드를 눌러 뜻 보기">
-            <div class="flash-face flash-front">
+          <div class="flash-card" id="flashCardEl" aria-label="오늘의 단어 카드">
+            <div class="flash-head">
               <span class="flash-tag" id="flashFrontTag">동사</span>
               <div class="flash-ko" id="flashKo">작업하다</div>
-              <div class="flash-pron" id="flashPron">[ja-geop-ha-da]</div>
-              <button type="button" class="flash-spk" id="flashSpk">🔊 발음 듣기</button>
-              <span class="flash-hint">카드를 톡! 누르면 뜻이 보여요 👆</span>
-            </div>
-            <div class="flash-face flash-back">
-              <div class="fb-row"><span class="fb-lang en">EN</span><span id="flashEn"></span></div>
-              <div class="fb-row"><span class="fb-lang tl">TL</span><span id="flashTl"></span></div>
-              <div class="fb-ex">
-                <span class="fb-ex-tag">예문</span><span class="fb-ex-ko" id="flashEx"></span>
-                <p class="fb-ex-en" id="flashExEn"></p>
-                <button type="button" class="fb-ex-audio" id="flashExSpk">🔊 예문 듣기</button>
+              <div class="flash-pron-row">
+                <span class="flash-pron" id="flashPron">[ja-geop-ha-da]</span>
+                <button type="button" class="flash-spk" id="flashSpk">🔊 발음</button>
               </div>
-              <span class="flash-hint">다시 누르면 앞면으로 🔄</span>
+            </div>
+            <div class="flash-tl-box">
+              <div class="flash-tl-label"><span class="fb-lang tl">TL</span> 타갈로그어 뜻</div>
+              <div class="flash-tl" id="flashTl"></div>
+            </div>
+            <div class="flash-en-row">
+              <span class="fb-lang en">EN</span><span class="flash-en" id="flashEn"></span>
+            </div>
+            <div class="fb-ex">
+              <div class="fb-ex-head">
+                <span class="fb-ex-tag">예문</span>
+                <button type="button" class="fb-ex-audio" id="flashExSpk">🔊 예문</button>
+              </div>
+              <p class="fb-ex-ko" id="flashEx"></p>
+              <p class="fb-ex-en" id="flashExEn"></p>
             </div>
           </div>
         </div>

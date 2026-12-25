@@ -611,7 +611,7 @@ main {
 .swap-mean .mini-lang { vertical-align: 1px; }
 .swap-msg { margin: 9px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); }
 
-/* ---------------- Speed flashcard (v2) ---------------- */
+/* ---------------- Speed flashcard (v3 · single-face, TL meaning first) ---------------- */
 .flash-progress-row { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
 .flash-bar { flex: 1; height: 12px; border-radius: 999px; background: #E6EFE7; overflow: hidden; }
 .flash-bar i {
@@ -621,61 +621,57 @@ main {
 .flash-pos { font-size: 12.5px; font-weight: 900; color: var(--muted); min-width: 48px; text-align: right; }
 .flash-stage { perspective: 1200px; }
 .flash-card {
-  position: relative; width: 100%; height: 336px;
-  transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.25, 0.7, 0.3, 1);
-  cursor: pointer; outline: none; border-radius: 18px;
-}
-.flash-card:focus-visible { box-shadow: 0 0 0 3px rgba(28, 176, 246, 0.5); }
-.flash-card.is-flipped { transform: rotateY(180deg); }
-.flash-face {
-  position: absolute; inset: 0;
-  border-radius: 18px; padding: 16px 15px;
-  display: flex; flex-direction: column;
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  overflow: hidden;
-}
-.flash-front {
-  align-items: center; justify-content: center; text-align: center; gap: 6px;
-  background: linear-gradient(160deg, #FFFFFF 0%, #F1FBEA 100%);
+  display: flex; flex-direction: column; gap: 9px;
+  width: 100%; min-height: 336px;
+  border-radius: 18px; padding: 13px 15px 14px;
+  background: linear-gradient(165deg, #FFFFFF 0%, #F1FBEA 100%);
   border: 2.5px solid #C9E8AC; box-shadow: 0 5px 0 #D3EEBA;
 }
-.flash-back {
-  transform: rotateY(180deg);
-  background: #fff; border: 2.5px solid #BFE5F8; box-shadow: 0 5px 0 #BFE5F8;
-  gap: 7px; justify-content: center;
-}
+.flash-head { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
 .flash-tag {
   font-size: 11px; font-weight: 900; color: var(--green-d);
   background: var(--green-l); border-radius: 999px; padding: 2px 9px;
 }
-.flash-ko { font-size: 42px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); word-break: keep-all; }
+.flash-ko { font-size: 40px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.12; color: var(--ink); word-break: keep-all; }
+.flash-pron-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; }
 .flash-pron { font-size: 13px; font-weight: 600; color: var(--muted); }
 .flash-spk {
-  margin-top: 8px; border: none; cursor: pointer;
-  background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blue-d);
-  border-radius: 14px; padding: 11px 18px; font-size: 15px; font-weight: 900;
+  border: none; cursor: pointer; line-height: 1.1;
+  background: var(--blue); color: #fff; box-shadow: 0 3px 0 var(--blue-d);
+  border-radius: 11px; padding: 6px 12px; font-size: 13px; font-weight: 900;
 }
 .flash-spk:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--blue-d); }
-.flash-hint { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 700; color: #93A49B; }
-.flash-back .flash-hint { position: static; margin-top: 2px; }
-.fb-row { display: flex; align-items: flex-start; gap: 7px; font-size: 14.5px; font-weight: 800; line-height: 1.38; }
+.flash-tl-box {
+  border-radius: 14px; padding: 8px 12px 9px;
+  background: #FFF7E3; border: 2px solid #F3D28A;
+}
+.flash-tl-label {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 10.5px; font-weight: 900; color: #A86A00; margin-bottom: 2px;
+}
+.flash-tl {
+  font-size: 24px; font-weight: 900; line-height: 1.28; letter-spacing: -0.01em;
+  color: #6E4300; word-break: keep-all;
+}
+.flash-en-row { display: flex; align-items: flex-start; gap: 6px; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #4E6157; }
 .fb-lang {
   flex: 0 0 auto; font-size: 10px; font-weight: 900; border-radius: 6px;
   padding: 2px 6px; margin-top: 1px; color: #fff;
 }
 .fb-lang.en { background: #2B7BC0; }
 .fb-lang.tl { background: #C98A12; }
-.fb-ex { margin-top: 3px; border-top: 1.5px dashed var(--line); padding-top: 8px; }
+.fb-ex { margin-top: auto; border-top: 1.5px dashed var(--line); padding-top: 8px; }
+.fb-ex-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
 .fb-ex-tag {
   display: inline-block; font-size: 10px; font-weight: 900; color: var(--green-d);
-  background: var(--green-l); border-radius: 6px; padding: 1px 5px; margin-right: 4px; vertical-align: 2px;
+  background: var(--green-l); border-radius: 6px; padding: 1px 5px;
 }
-.fb-ex-ko { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.45; }
-.fb-ex-en { margin: 5px 0 0; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+.fb-ex-ko { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.42; }
+.fb-ex-en { margin: 4px 0 0; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.38; }
 .fb-ex-audio {
-  margin-top: 6px; border: 1.5px solid #A8DDF8; background: var(--blue-l); color: #0A6E9E;
-  border-radius: 10px; padding: 5px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  border: 1.5px solid #A8DDF8; background: var(--blue-l); color: #0A6E9E;
+  border-radius: 10px; padding: 4px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  line-height: 1.15;
 }
 .flash-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
 .btn-flash {
@@ -1321,8 +1317,9 @@ main {
   .brand { font-size: 14px; }
   .day-label { font-size: 10.5px; }
   .hero-card h1 { font-size: 22px; }
-  .flash-card { height: 364px; }
-  .flash-ko { font-size: 36px; }
+  .flash-card { min-height: 0; padding: 12px 13px 13px; }
+  .flash-ko { font-size: 32px; }
+  .flash-tl { font-size: 21px; }
   .btn-flash { font-size: 13.5px; }
 }
 
