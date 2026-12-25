@@ -7,31 +7,31 @@
 
   /* ---------- Data: today's 25 words (Day 1 · free sample) ---------- */
   const WORD_DATA = [
-    {"korean": "작업하다", "pronunciation": "ja-geop-ha-da", "english": "to work; to perform a task", "tagalog": "magtrabaho; gumawa ng trabaho", "pos": "동사", "example_ko": "현장에서 작업할 때는 안전모를 꼭 착용해야 합니다."},
-    {"korean": "착용하다", "pronunciation": "cha-gyong-ha-da", "english": "to wear (safety gear, uniform, accessories)", "tagalog": "magsuot (ng safety gear o uniporme)", "pos": "동사", "example_ko": "보안경을 착용하지 않으면 작업장에 들어갈 수 없습니다."},
-    {"korean": "작동하다", "pronunciation": "jak-dong-ha-da", "english": "to operate; to run (of a machine)", "tagalog": "gumana; umandar", "pos": "동사", "example_ko": "이 기계는 빨간 버튼을 누르면 작동합니다."},
-    {"korean": "점검하다", "pronunciation": "jeom-geom-ha-da", "english": "to inspect; to check", "tagalog": "mag-inspeksyon; suriin", "pos": "동사", "example_ko": "작업을 시작하기 전에 기계를 꼼꼼히 점검하세요."},
-    {"korean": "조심하다", "pronunciation": "jo-sim-ha-da", "english": "to be careful; to watch out", "tagalog": "mag-ingat", "pos": "동사", "example_ko": "바닥이 미끄러우니 조심하세요."},
-    {"korean": "금지하다", "pronunciation": "geum-ji-ha-da", "english": "to prohibit; to forbid", "tagalog": "ipagbawal", "pos": "동사", "example_ko": "작업장 안에서 흡연을 금지합니다."},
-    {"korean": "확인하다", "pronunciation": "hwa-gin-ha-da", "english": "to check; to confirm; to verify", "tagalog": "tiyakin; suriin; kumpirmahin", "pos": "동사", "example_ko": "출입하기 전에 신분증을 확인하세요."},
-    {"korean": "보고하다", "pronunciation": "bo-go-ha-da", "english": "to report", "tagalog": "iulat; mag-report", "pos": "동사", "example_ko": "사고가 나면 바로 관리자에게 보고하세요."},
-    {"korean": "지시하다", "pronunciation": "ji-si-ha-da", "english": "to instruct; to order; to direct", "tagalog": "mag-utos; magbigay ng tagubilin", "pos": "동사", "example_ko": "관리자가 작업 순서를 지시했습니다."},
-    {"korean": "준비하다", "pronunciation": "jun-bi-ha-da", "english": "to prepare; to get ready", "tagalog": "maghanda; ihanda", "pos": "동사", "example_ko": "작업 도구를 미리 준비하세요."},
-    {"korean": "정리하다", "pronunciation": "jeong-ni-ha-da", "english": "to tidy up; to organize; to clear away", "tagalog": "mag-ayos; magligpit", "pos": "동사", "example_ko": "작업이 끝나면 주변을 깨끗이 정리하세요."},
-    {"korean": "교체하다", "pronunciation": "gyo-che-ha-da", "english": "to replace; to swap", "tagalog": "palitan", "pos": "동사", "example_ko": "오래된 부품은 새것으로 교체하세요."},
-    {"korean": "수리하다", "pronunciation": "su-ri-ha-da", "english": "to repair; to fix", "tagalog": "magkumpuni; ayusin", "pos": "동사", "example_ko": "고장 난 기계를 수리했습니다."},
-    {"korean": "설치하다", "pronunciation": "seol-chi-ha-da", "english": "to install; to set up", "tagalog": "mag-install; maglagay", "pos": "동사", "example_ko": "출입구에 안전 표지판을 설치하세요."},
-    {"korean": "운반하다", "pronunciation": "un-ban-ha-da", "english": "to carry; to transport", "tagalog": "maghakot; magdala", "pos": "동사", "example_ko": "무거운 상자는 지게차로 운반합니다."},
-    {"korean": "보관하다", "pronunciation": "bo-gwan-ha-da", "english": "to store; to keep (safe)", "tagalog": "mag-imbak; itago", "pos": "동사", "example_ko": "화학 약품은 서늘한 곳에 보관하세요."},
-    {"korean": "사용하다", "pronunciation": "sa-yong-ha-da", "english": "to use", "tagalog": "gamitin", "pos": "동사", "example_ko": "이 장비는 허가를 받은 사람만 사용할 수 있습니다."},
-    {"korean": "지키다", "pronunciation": "ji-ki-da", "english": "to keep; to follow; to obey (rules, time, promises)", "tagalog": "sundin; tumupad", "pos": "동사", "example_ko": "안전수칙을 반드시 지키세요."},
-    {"korean": "멈추다", "pronunciation": "meom-chu-da", "english": "to stop; to halt", "tagalog": "huminto; ihinto", "pos": "동사", "example_ko": "기계 소리가 이상하면 작업을 즉시 멈추세요."},
-    {"korean": "시작하다", "pronunciation": "si-jak-ha-da", "english": "to start; to begin", "tagalog": "magsimula; simulan", "pos": "동사", "example_ko": "오전 8시에 작업을 시작합니다."},
-    {"korean": "끝내다", "pronunciation": "kkeun-nae-da", "english": "to finish; to complete (something)", "tagalog": "tapusin", "pos": "동사", "example_ko": "오늘 작업을 5시에 끝냈습니다."},
-    {"korean": "전달하다", "pronunciation": "jeon-dal-ha-da", "english": "to deliver; to pass on (a message or document)", "tagalog": "ihatid; ipaabot; ipasa", "pos": "동사", "example_ko": "이 서류를 관리자에게 전달하세요."},
-    {"korean": "기록하다", "pronunciation": "gi-ro-ka-da", "english": "to record; to write down", "tagalog": "itala; isulat", "pos": "동사", "example_ko": "점검 결과를 장부에 기록하세요."},
-    {"korean": "연락하다", "pronunciation": "yeol-la-ka-da", "english": "to contact; to get in touch", "tagalog": "makipag-ugnayan; tumawag; mag-text", "pos": "동사", "example_ko": "문제가 생기면 바로 팀장에게 연락하세요."},
-    {"korean": "버리다", "pronunciation": "beo-ri-da", "english": "to throw away; to discard", "tagalog": "itapon; magtapon", "pos": "동사", "example_ko": "쓰레기는 지정된 곳에 버리세요."}
+    {"korean": "작업하다", "pronunciation": "ja-geop-ha-da", "english": "to work; to perform a task", "tagalog": "magtrabaho; gumawa ng trabaho", "pos": "동사", "example_ko": "현장에서 작업할 때는 안전모를 꼭 착용해야 합니다.", "example_en": "When working at the site, you must always wear a safety helmet."},
+    {"korean": "착용하다", "pronunciation": "cha-gyong-ha-da", "english": "to wear (safety gear, uniform, accessories)", "tagalog": "magsuot (ng safety gear o uniporme)", "pos": "동사", "example_ko": "보안경을 착용하지 않으면 작업장에 들어갈 수 없습니다.", "example_en": "You cannot enter the workplace without wearing safety glasses."},
+    {"korean": "작동하다", "pronunciation": "jak-dong-ha-da", "english": "to operate; to run (of a machine)", "tagalog": "gumana; umandar", "pos": "동사", "example_ko": "이 기계는 빨간 버튼을 누르면 작동합니다.", "example_en": "This machine runs when you press the red button."},
+    {"korean": "점검하다", "pronunciation": "jeom-geom-ha-da", "english": "to inspect; to check", "tagalog": "mag-inspeksyon; suriin", "pos": "동사", "example_ko": "작업을 시작하기 전에 기계를 꼼꼼히 점검하세요.", "example_en": "Inspect the machine thoroughly before starting work."},
+    {"korean": "조심하다", "pronunciation": "jo-sim-ha-da", "english": "to be careful; to watch out", "tagalog": "mag-ingat", "pos": "동사", "example_ko": "바닥이 미끄러우니 조심하세요.", "example_en": "The floor is slippery, so please be careful."},
+    {"korean": "금지하다", "pronunciation": "geum-ji-ha-da", "english": "to prohibit; to forbid", "tagalog": "ipagbawal", "pos": "동사", "example_ko": "작업장 안에서 흡연을 금지합니다.", "example_en": "Smoking is prohibited in the workplace."},
+    {"korean": "확인하다", "pronunciation": "hwa-gin-ha-da", "english": "to check; to confirm; to verify", "tagalog": "tiyakin; suriin; kumpirmahin", "pos": "동사", "example_ko": "출입하기 전에 신분증을 확인하세요.", "example_en": "Check your ID before entering."},
+    {"korean": "보고하다", "pronunciation": "bo-go-ha-da", "english": "to report", "tagalog": "iulat; mag-report", "pos": "동사", "example_ko": "사고가 나면 바로 관리자에게 보고하세요.", "example_en": "If an accident happens, report it to the manager right away."},
+    {"korean": "지시하다", "pronunciation": "ji-si-ha-da", "english": "to instruct; to order; to direct", "tagalog": "mag-utos; magbigay ng tagubilin", "pos": "동사", "example_ko": "관리자가 작업 순서를 지시했습니다.", "example_en": "The manager instructed us on the order of work."},
+    {"korean": "준비하다", "pronunciation": "jun-bi-ha-da", "english": "to prepare; to get ready", "tagalog": "maghanda; ihanda", "pos": "동사", "example_ko": "작업 도구를 미리 준비하세요.", "example_en": "Prepare your work tools in advance."},
+    {"korean": "정리하다", "pronunciation": "jeong-ni-ha-da", "english": "to tidy up; to organize; to clear away", "tagalog": "mag-ayos; magligpit", "pos": "동사", "example_ko": "작업이 끝나면 주변을 깨끗이 정리하세요.", "example_en": "When work is finished, clean and tidy up the area."},
+    {"korean": "교체하다", "pronunciation": "gyo-che-ha-da", "english": "to replace; to swap", "tagalog": "palitan", "pos": "동사", "example_ko": "오래된 부품은 새것으로 교체하세요.", "example_en": "Replace old parts with new ones."},
+    {"korean": "수리하다", "pronunciation": "su-ri-ha-da", "english": "to repair; to fix", "tagalog": "magkumpuni; ayusin", "pos": "동사", "example_ko": "고장 난 기계를 수리했습니다.", "example_en": "We repaired the broken machine."},
+    {"korean": "설치하다", "pronunciation": "seol-chi-ha-da", "english": "to install; to set up", "tagalog": "mag-install; maglagay", "pos": "동사", "example_ko": "출입구에 안전 표지판을 설치하세요.", "example_en": "Install a safety sign at the entrance."},
+    {"korean": "운반하다", "pronunciation": "un-ban-ha-da", "english": "to carry; to transport", "tagalog": "maghakot; magdala", "pos": "동사", "example_ko": "무거운 상자는 지게차로 운반합니다.", "example_en": "Heavy boxes are transported by forklift."},
+    {"korean": "보관하다", "pronunciation": "bo-gwan-ha-da", "english": "to store; to keep (safe)", "tagalog": "mag-imbak; itago", "pos": "동사", "example_ko": "화학 약품은 서늘한 곳에 보관하세요.", "example_en": "Store chemicals in a cool place."},
+    {"korean": "사용하다", "pronunciation": "sa-yong-ha-da", "english": "to use", "tagalog": "gamitin", "pos": "동사", "example_ko": "이 장비는 허가를 받은 사람만 사용할 수 있습니다.", "example_en": "Only authorized people may use this equipment."},
+    {"korean": "지키다", "pronunciation": "ji-ki-da", "english": "to keep; to follow; to obey (rules, time, promises)", "tagalog": "sundin; tumupad", "pos": "동사", "example_ko": "안전수칙을 반드시 지키세요.", "example_en": "Always follow the safety rules."},
+    {"korean": "멈추다", "pronunciation": "meom-chu-da", "english": "to stop; to halt", "tagalog": "huminto; ihinto", "pos": "동사", "example_ko": "기계 소리가 이상하면 작업을 즉시 멈추세요.", "example_en": "If the machine sounds strange, stop work immediately."},
+    {"korean": "시작하다", "pronunciation": "si-jak-ha-da", "english": "to start; to begin", "tagalog": "magsimula; simulan", "pos": "동사", "example_ko": "오전 8시에 작업을 시작합니다.", "example_en": "Work starts at 8 a.m."},
+    {"korean": "끝내다", "pronunciation": "kkeun-nae-da", "english": "to finish; to complete (something)", "tagalog": "tapusin", "pos": "동사", "example_ko": "오늘 작업을 5시에 끝냈습니다.", "example_en": "We finished today's work at 5 o'clock."},
+    {"korean": "전달하다", "pronunciation": "jeon-dal-ha-da", "english": "to deliver; to pass on (a message or document)", "tagalog": "ihatid; ipaabot; ipasa", "pos": "동사", "example_ko": "이 서류를 관리자에게 전달하세요.", "example_en": "Please pass this document to the manager."},
+    {"korean": "기록하다", "pronunciation": "gi-ro-ka-da", "english": "to record; to write down", "tagalog": "itala; isulat", "pos": "동사", "example_ko": "점검 결과를 장부에 기록하세요.", "example_en": "Record the inspection results in the logbook."},
+    {"korean": "연락하다", "pronunciation": "yeol-la-ka-da", "english": "to contact; to get in touch", "tagalog": "makipag-ugnayan; tumawag; mag-text", "pos": "동사", "example_ko": "문제가 생기면 바로 팀장에게 연락하세요.", "example_en": "If a problem comes up, contact the team leader right away."},
+    {"korean": "버리다", "pronunciation": "beo-ri-da", "english": "to throw away; to discard", "tagalog": "itapon; magtapon", "pos": "동사", "example_ko": "쓰레기는 지정된 곳에 버리세요.", "example_en": "Throw away trash in the designated place."}
   ];
 
   /* ---------- Daily quiz (4 MCQs) ---------- */
@@ -324,84 +324,419 @@
     }
   });
 
-  /* ---------- Home: 25-word carousel ---------- */
-  let currentWord = 0;
-  function renderWords() {
-    const strip = $('wordStrip');
-    strip.innerHTML = WORD_DATA.map(function (w, i) {
-      return '<article class="word-card" data-wi="' + i + '">' +
-        '<div class="wc-top"><span class="wc-num">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span class="wc-pos">' + escapeHtml(w.pos) + '</span>' +
-        '<button type="button" class="wc-spk" data-say="' + escapeHtml(w.korean) + '" aria-label="' + escapeHtml(w.korean) + ' 듣기">🔊</button></div>' +
-        '<div class="wc-ko">' + escapeHtml(w.korean) + '</div>' +
-        '<div class="wc-pron">[' + escapeHtml(w.pronunciation) + ']</div>' +
-        '<div class="wc-en"><span class="mini-lang en">EN</span>' + escapeHtml(w.english) + '</div>' +
-        '<div class="wc-tl"><span class="mini-lang tl">TL</span>' + escapeHtml(w.tagalog) + '</div>' +
-        '<div class="wc-ex"><span class="ex-tag">예</span><span>' + escapeHtml(w.example_ko) + '</span>' +
-        '<button type="button" data-say="' + escapeHtml(w.example_ko) + '" aria-label="예문 듣기">🔊</button></div>' +
-        '</article>';
-    }).join('');
-    $('wordPos').textContent = '1 / ' + WORD_DATA.length;
-    updateWordPosFromScroll();
-  }
-  function updateWordPosFromScroll() {
-    const strip = $('wordStrip');
-    const cards = strip.querySelectorAll('.word-card');
-    if (!cards.length) return;
-    const sr = strip.getBoundingClientRect();
-    const center = sr.left + sr.width / 2;
-    let best = 0, bestD = Infinity;
-    cards.forEach(function (c, i) {
-      const r = c.getBoundingClientRect();
-      const d = Math.abs((r.left + r.width / 2) - center);
-      if (d < bestD) { bestD = d; best = i; }
-    });
-    currentWord = best;
-    $('wordPos').textContent = (best + 1) + ' / ' + cards.length;
-  }
-  function scrollToWord(i) {
-    const strip = $('wordStrip');
-    const cards = strip.querySelectorAll('.word-card');
-    if (!cards.length) return;
-    currentWord = Math.max(0, Math.min(cards.length - 1, i));
-    const card = cards[currentWord];
-    const left = card.offsetLeft - strip.offsetLeft - (strip.clientWidth - card.clientWidth) / 2;
-    strip.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
-    $('wordPos').textContent = (currentWord + 1) + ' / ' + cards.length;
-  }
-  let wordScrollRaf = null;
-  function initWords() {
-    renderWords();
-    $('wordStrip').addEventListener('scroll', function () {
-      if (wordScrollRaf) cancelAnimationFrame(wordScrollRaf);
-      wordScrollRaf = requestAnimationFrame(updateWordPosFromScroll);
-    });
-    $('wordPrev').addEventListener('click', function () { scrollToWord(currentWord - 1); });
-    $('wordNext').addEventListener('click', function () { scrollToWord(currentWord + 1); });
-    window.addEventListener('resize', updateWordPosFromScroll);
+  /* =====================================================================
+     TAB 1 · 아침 ① — 문법 × 오늘의 단어 교체 연습 (-아요 / -어요)
+     2,200단어 중 오늘의 동사 6개로 문장을 직접 바꿔 끼워요.
+     ===================================================================== */
+  const SWAP = [
+    {
+      verb: '작업하다', before: '저는 공장에서', correct: '작업해요', wrong: '작업아요',
+      full: '저는 공장에서 작업해요', rule: '하다 → 해요',
+      hint: '‘하다’로 끝나는 동사는 ‘-아요’가 아니라 ‘해요’로 바뀌어요.',
+      en: 'I work at the factory.', tl: 'Nagtatrabaho ako sa pabrika.'
+    },
+    {
+      verb: '착용하다', before: '저는 안전모를', correct: '착용해요', wrong: '착용아요',
+      full: '저는 안전모를 착용해요', rule: '하다 → 해요',
+      hint: '‘하다’로 끝나는 동사는 ‘-아요’가 아니라 ‘해요’로 바뀌어요.',
+      en: 'I wear a safety helmet.', tl: 'Nagsusuot ako ng safety helmet.'
+    },
+    {
+      verb: '작동하다', before: '이 기계는 잘', correct: '작동해요', wrong: '작동아요',
+      full: '이 기계는 잘 작동해요', rule: '하다 → 해요',
+      hint: '‘하다’로 끝나는 동사는 ‘-아요’가 아니라 ‘해요’로 바뀌어요.',
+      en: 'This machine works well.', tl: 'Maayos na gumagana ang makinaryang ito.'
+    },
+    {
+      verb: '가다', before: '저는 지금 회사에', correct: '가요', wrong: '가어요',
+      full: '저는 지금 회사에 가요', rule: 'ㅏ + ㅏ → 가요',
+      hint: '가다의 마지막 모음이 ㅏ예요. ㅏ·ㅗ 뒤에는 -아요! (가 + 아요 = 가요)',
+      en: 'I am going to the company now.', tl: 'Pupunta ako ngayon sa kompanya.'
+    },
+    {
+      verb: '먹다', before: '저는 점심에 밥을', correct: '먹어요', wrong: '먹아요',
+      full: '저는 점심에 밥을 먹어요', rule: 'ㅓ → -어요',
+      hint: '먹다의 모음은 ㅓ예요. ㅏ·ㅗ가 아니면 -어요! (먹 + 어요 = 먹어요)',
+      en: 'I eat a meal at lunchtime.', tl: 'Kumakain ako ng tanghalian.'
+    },
+    {
+      verb: '닦다', before: '저는 작업 후에 바닥을', correct: '닦아요', wrong: '닦어요',
+      full: '저는 작업 후에 바닥을 닦아요', rule: 'ㅏ → -아요',
+      hint: '닦다의 모음은 ㅏ예요. ㅏ·ㅗ 뒤에는 -아요! (닦 + 아요 = 닦아요)',
+      en: 'I wipe the floor after work.', tl: 'Nagpupunas ako ng sahig pagkatapos ng trabaho.'
+    }
+  ];
+
+  let swapIndex = -1;
+  const swapDone = {};
+
+  function swapDoneCount() {
+    return SWAP.filter(function (it) { return swapDone[it.verb]; }).length;
   }
 
-  /* ---------- Home: lunch checklist ---------- */
-  function updateLunch() {
-    const boxes = Array.prototype.slice.call(document.querySelectorAll('[data-lunch]'));
-    const done = boxes.filter(function (b) { return b.checked; }).length;
-    $('lunchCount').textContent = done + ' / ' + boxes.length;
-    $('lunchBar').style.width = (done / boxes.length * 100) + '%';
-    $('lunchDone').hidden = done !== boxes.length;
-    const step = $('stepLunch');
-    if (done === boxes.length) {
-      step.classList.add('is-done');
-      step.textContent = '🍱 점심 복습 ✓';
+  function renderVerbChips() {
+    $('verbChips').innerHTML = SWAP.map(function (item, i) {
+      let cls = 'verb-chip';
+      if (i === swapIndex) cls += ' is-active';
+      if (swapDone[item.verb]) cls += ' is-done';
+      return '<button type="button" class="' + cls + '" data-swap="' + i + '">' +
+        (swapDone[item.verb] ? '✓ ' : '') + escapeHtml(item.verb) + '</button>';
+    }).join('');
+    $('swapCount').textContent = swapDoneCount() + ' / ' + SWAP.length + ' 문장 완성';
+  }
+
+  function selectSwapVerb(i) {
+    swapIndex = i;
+    const item = SWAP[i];
+    renderVerbChips();
+    const box = $('swapSentence');
+    box.className = 'swap-panel';
+    const order = Math.random() < 0.5 ? [item.wrong, item.correct] : [item.correct, item.wrong];
+    box.innerHTML =
+      '<p class="swap-sentence"><span>' + escapeHtml(item.before) + '</span> ' +
+      '<span class="swap-blank" id="swapBlank">' + escapeHtml(item.verb) + '</span></p>' +
+      '<div class="choices" id="swapChoices">' +
+      order.map(function (form) {
+        return '<button type="button" class="choice-btn" data-form="' + escapeHtml(form) + '">' + escapeHtml(form) + '</button>';
+      }).join('') +
+      '</div>' +
+      '<p class="swap-hint" id="swapHint" hidden></p>';
+    box.querySelectorAll('.choice-btn').forEach(function (b) {
+      b.addEventListener('click', function () { chooseSwapForm(i, b); });
+    });
+  }
+
+  function chooseSwapForm(i, btn) {
+    if (i !== swapIndex) return;
+    const item = SWAP[i];
+    if (btn.dataset.form === item.correct) {
+      playDingDong();
+      swapDone[item.verb] = true;
+      renderVerbChips();
+      const box = $('swapSentence');
+      const allDone = swapDoneCount() === SWAP.length;
+      box.innerHTML =
+        '<p class="swap-sentence"><span>' + escapeHtml(item.before) + '</span> ' +
+        '<span class="swap-blank is-filled">' + escapeHtml(item.correct) + '</span></p>' +
+        '<div class="swap-result-top">' +
+        '<span class="swap-rule-pill">' + escapeHtml(item.rule) + '</span>' +
+        '<button type="button" class="btn-listen swap-listen" data-say="' + escapeHtml(item.full) + '">🔊 다시 듣기</button>' +
+        '</div>' +
+        '<div class="swap-mean"><span class="mini-lang en">EN</span>' + escapeHtml(item.en) + '</div>' +
+        '<div class="swap-mean"><span class="mini-lang tl">TL</span>' + escapeHtml(item.tl) + '</div>' +
+        '<p class="swap-msg">' + (allDone
+          ? '🎉 6문장 모두 완성! 이제 아침 ② 플래시카드로 넘어가 볼까요?'
+          : '✅ 문장 완성! 다른 단어를 눌러 또 문장을 만들어 보세요 👆') + '</p>';
+      speakKo(item.full, 0.88);
+      if (allDone) showToast('🎉 문장 6개 완성!', 1800);
     } else {
-      step.classList.remove('is-done');
-      step.textContent = '🍱 점심 복습';
+      playWrongBuzz();
+      btn.classList.add('is-wrong');
+      btn.disabled = true;
+      const hint = $('swapHint');
+      hint.hidden = false;
+      hint.innerHTML = '💡 ' + escapeHtml(item.hint) + ' <b>다시 골라 보세요!</b>';
     }
   }
-  function initLunch() {
-    document.querySelectorAll('[data-lunch]').forEach(function (cb) {
-      cb.addEventListener('change', updateLunch);
+
+  function initSwap() {
+    renderVerbChips();
+    $('verbChips').addEventListener('click', function (e) {
+      const b = e.target.closest('.verb-chip');
+      if (b) selectSwapVerb(Number(b.dataset.swap));
     });
-    updateLunch();
+  }
+
+  /* =====================================================================
+     TAB 1 · 아침 ② — 스피드 플래시카드 (25단어)
+     ===================================================================== */
+  const flash = {
+    deck: [],
+    mastered: 0,
+    awarded: false,
+    flipped: false,
+    done: false
+  };
+
+  function renderFlashCard() {
+    if (!flash.deck.length) return;
+    const w = flash.deck[0];
+    const total = WORD_DATA.length;
+    const pos = Math.min(total, flash.mastered + 1);
+    $('flashPos').textContent = pos + ' / ' + total;
+    $('flashBar').style.width = (pos / total * 100) + '%';
+    $('flashCardEl').classList.remove('is-flipped');
+    flash.flipped = false;
+    $('flashFrontTag').textContent = w.pos || '단어';
+    $('flashKo').textContent = w.korean;
+    $('flashPron').textContent = '[' + w.pronunciation + ']';
+    $('flashEn').textContent = w.english;
+    $('flashTl').textContent = w.tagalog;
+    $('flashEx').textContent = w.example_ko;
+    $('flashExEn').textContent = w.example_en || '';
+  }
+
+  function initFlash() {
+    flash.deck = WORD_DATA.slice();
+    flash.mastered = 0;
+    flash.flipped = false;
+    flash.done = false;
+    $('flashArea').hidden = false;
+    $('flashDone').hidden = true;
+    renderFlashCard();
+  }
+
+  function flashKnow() {
+    if (flash.done || !flash.deck.length) return;
+    flash.deck.shift();
+    flash.mastered += 1;
+    if (!flash.deck.length) { finishFlash(); return; }
+    renderFlashCard();
+  }
+
+  function flashAgain() {
+    if (flash.done || !flash.deck.length) return;
+    if (flash.deck.length === 1) {
+      showToast('이 카드가 마지막 카드예요! ✅ 알아요를 누르면 완료!', 1600);
+      return;
+    }
+    flash.deck.push(flash.deck.shift());
+    showToast('🔄 맨 뒤로 다시 넣었어요', 1100);
+    renderFlashCard();
+  }
+
+  function finishFlash() {
+    flash.done = true;
+    $('flashArea').hidden = true;
+    const done = $('flashDone');
+    done.hidden = false;
+    const fresh = !flash.awarded;
+    if (fresh) {
+      flash.awarded = true;
+      addXp(15);
+    }
+    $('flashXpNote').textContent = fresh ? '+15 XP 적립!' : '연습 완료 — XP는 처음 1회만 적립돼요';
+    playDingDong();
+    spawnConfettiIn($('flashConfetti'));
+  }
+
+  function initFlashEvents() {
+    const card = $('flashCardEl');
+    function flip() {
+      if (flash.done) return;
+      flash.flipped = !flash.flipped;
+      card.classList.toggle('is-flipped', flash.flipped);
+    }
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
+    });
+    $('flashSpk').addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (flash.deck.length) speakKo(flash.deck[0].korean, 0.85);
+    });
+    $('flashExSpk').addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (flash.deck.length) speakKo(flash.deck[0].example_ko, 0.88);
+    });
+    $('flashKnowBtn').addEventListener('click', flashKnow);
+    $('flashAgainBtn').addEventListener('click', flashAgain);
+    $('flashRestartBtn').addEventListener('click', initFlash);
+  }
+
+  /* =====================================================================
+     TAB 1 · 점심 — 30초 3문제 확인 미션 (체크박스 없음)
+     ===================================================================== */
+  const LUNCH_BANK = [
+    {
+      type: 'meaning', tag: '뜻 고르기',
+      prompt: '다음 단어의 뜻으로 알맞은 것은?', word: '착용하다',
+      options: ['to wear (safety gear, uniform, accessories)', 'to replace; to swap', 'to repair; to fix', 'to store; to keep (safe)'],
+      answer: 'to wear (safety gear, uniform, accessories)',
+      hint: '착용하다 = to wear (safety gear, uniform, accessories) · magsuot',
+      en: '착용하다 = to wear (safety gear, uniform, accessories). 교체하다 = to replace, 수리하다 = to repair, 보관하다 = to store.',
+      tl: 'Ang 착용하다 ay “to wear” (ng safety gear o uniporme). Ang 교체하다 ay palitan, 수리하다 ay magkumpuni, 보관하다 ay itago.'
+    },
+    {
+      type: 'blank', tag: '빈칸 채우기',
+      prompt: '빈칸에 알맞은 말을 고르세요.',
+      sentence: '작업을 시작하기 전에 기계를 꼼꼼히 ( __________ ).',
+      options: ['점검하세요', '버리세요', '운반하세요', '지시하세요'],
+      answer: '점검하세요',
+      hint: '점검하다 = to inspect; to check · mag-inspeksyon',
+      en: '점검하다 = to inspect / check. “작업을 시작하기 전에 기계를 꼼꼼히 점검하세요” = Inspect the machine carefully before starting work.',
+      tl: 'Ang 점검하다 ay mag-inspeksyon / suriin. “Bago magsimula ng trabaho, suriing mabuti ang makina.”'
+    },
+    {
+      type: 'meaning', tag: '뜻 고르기',
+      prompt: '다음 단어의 뜻으로 알맞은 것은?', word: '지키다',
+      options: ['to keep; to follow; to obey (rules, time, promises)', 'to stop; to halt', 'to start; to begin', 'to throw away; to discard'],
+      answer: 'to keep; to follow; to obey (rules, time, promises)',
+      hint: '지키다 = to keep; to follow; to obey (rules, time, promises) · sundin',
+      en: '지키다 = to keep, follow, or obey (rules, time, promises). 멈추다 = to stop, 시작하다 = to start, 버리다 = to throw away.',
+      tl: 'Ang 지키다 ay sundin / tumupad (ng panuntunan, oras, pangako). Ang 멈추다 ay huminto, 시작하다 ay magsimula, 버리다 ay itapon.'
+    },
+    {
+      type: 'blank', tag: '빈칸 채우기',
+      prompt: '빈칸에 알맞은 말을 고르세요.',
+      sentence: '작업이 끝나면 주변을 깨끗이 ( __________ ).',
+      options: ['정리하세요', '설치하세요', '보고하세요', '보관하세요'],
+      answer: '정리하세요',
+      hint: '정리하다 = to tidy up; to organize · mag-ayos',
+      en: '정리하다 = to tidy up. “작업이 끝나면 주변을 깨끗이 정리하세요” = When work is finished, clean up the area.',
+      tl: 'Ang 정리하다 ay mag-ayos / magligpit. “Kapag tapos na ang trabaho, linisin at ayusin ang paligid.”'
+    },
+    {
+      type: 'meaning', tag: '뜻 고르기',
+      prompt: '다음 단어의 뜻으로 알맞은 것은?', word: '멈추다',
+      options: ['to stop; to halt', 'to contact; to get in touch', 'to record; to write down', 'to deliver; to pass on'],
+      answer: 'to stop; to halt',
+      hint: '멈추다 = to stop; to halt · huminto',
+      en: '멈추다 = to stop; to halt. 연락하다 = to contact, 기록하다 = to record, 전달하다 = to deliver.',
+      tl: 'Ang 멈추다 ay huminto / ihinto. Ang 연락하다 ay makipag-ugnayan, 기록하다 ay italâ, 전달하다 ay ihatid.'
+    },
+    {
+      type: 'blank', tag: '빈칸 채우기',
+      prompt: '빈칸에 알맞은 말을 고르세요.',
+      sentence: '사고가 나면 바로 관리자에게 ( __________ ).',
+      options: ['보고하세요', '준비하세요', '사용하세요', '버리세요'],
+      answer: '보고하세요',
+      hint: '보고하다 = to report · iulat',
+      en: '보고하다 = to report. “사고가 나면 바로 관리자에게 보고하세요” = If an accident happens, report it to the manager right away.',
+      tl: 'Ang 보고하다 ay iulat / mag-report. “Kapag may aksidente, iulat agad sa manager.”'
+    }
+  ];
+
+  let lunchQuestions = [];
+  let lunchIndex = 0;
+  let lunchLocked = false;
+  let lunchAwarded = false;
+
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function pickLunchQuestions() {
+    const meaning = LUNCH_BANK.filter(function (q) { return q.type === 'meaning'; });
+    const blank = LUNCH_BANK.filter(function (q) { return q.type === 'blank'; });
+    function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    const qs = [pickOne(meaning), pickOne(blank)];
+    const rest = LUNCH_BANK.filter(function (q) { return qs.indexOf(q) === -1; });
+    qs.push(pickOne(rest));
+    return shuffleArr(qs);
+  }
+
+  function renderLunchQuestion() {
+    const q = lunchQuestions[lunchIndex];
+    lunchLocked = false;
+    $('lunchCount').textContent = (lunchIndex + 1) + ' / 3';
+    $('lunchBar').style.width = ((lunchIndex + 1) / 3 * 100) + '%';
+    $('lunchQ').innerHTML =
+      '<span class="q-badge">' + (lunchIndex + 1) + '번 · ' + escapeHtml(q.tag) + '</span>' +
+      (q.word ? '<div class="lunch-word">' + escapeHtml(q.word) + '</div>' : '') +
+      '<p class="q-text">' + escapeHtml(q.prompt) + '</p>' +
+      (q.sentence ? '<p class="lunch-sentence">' + escapeHtml(q.sentence) + '</p>' : '');
+    const box = $('lunchOptions');
+    const letters = ['A', 'B', 'C', 'D'];
+    box.innerHTML = shuffleArr(q.options).map(function (opt, i) {
+      return '<button type="button" class="option" data-opt="' + escapeHtml(opt) + '">' +
+        '<span class="opt-letter">' + letters[i] + '</span><span class="opt-text">' + escapeHtml(opt) + '</span></button>';
+    }).join('');
+    box.querySelectorAll('.option').forEach(function (b) {
+      b.addEventListener('click', function () { chooseLunchOption(b); });
+    });
+    const hint = $('lunchHint');
+    hint.hidden = true;
+    hint.className = 'lunch-hint';
+    hint.innerHTML = '';
+    $('lunchNextBtn').hidden = true;
+  }
+
+  function chooseLunchOption(btn) {
+    if (lunchLocked) return;
+    const q = lunchQuestions[lunchIndex];
+    const chosen = btn.dataset.opt;
+    const hint = $('lunchHint');
+    if (chosen === q.answer) {
+      lunchLocked = true;
+      playDingDong();
+      document.querySelectorAll('#lunchOptions .option').forEach(function (el) {
+        el.disabled = true;
+        if (el.dataset.opt === q.answer) el.classList.add('is-correct');
+        else el.classList.add('is-dim');
+      });
+      hint.hidden = false;
+      hint.className = 'lunch-hint is-good';
+      hint.innerHTML =
+        '<div class="feedback-title">정답이에요! ✅</div>' +
+        '<div class="explain en"><span class="ex-label">EN · ENGLISH</span>' + escapeHtml(q.en) + '</div>' +
+        '<div class="explain tl"><span class="ex-label">TL · TAGALOG</span>' + escapeHtml(q.tl) + '</div>';
+      const next = $('lunchNextBtn');
+      next.hidden = false;
+      next.textContent = lunchIndex === 2 ? '점심 미션 완료! 🎉' : '다음 문제 →';
+    } else {
+      playWrongBuzz();
+      btn.classList.add('is-wrong');
+      btn.disabled = true;
+      hint.hidden = false;
+      hint.className = 'lunch-hint is-bad';
+      hint.innerHTML =
+        '<div class="feedback-title">아쉬워요! 다시 골라 보세요</div>' +
+        '<p class="lunch-hint-text">💡 힌트: ' + escapeHtml(q.hint) + '</p>';
+    }
+  }
+
+  function finishLunch() {
+    $('lunchPlay').hidden = true;
+    const done = $('lunchDone');
+    done.hidden = false;
+    const fresh = !lunchAwarded;
+    if (fresh) {
+      lunchAwarded = true;
+      addXp(10);
+    }
+    $('lunchDoneTitle').textContent = fresh ? '✅ 점심 복습 완료! (+10 XP)' : '✅ 점심 복습 완료! (연습)';
+    $('lunchDoneSub').textContent = fresh
+      ? '오늘의 25단어 중 3문제를 모두 맞혔어요! 오후에도 화이팅!'
+      : '연습 완료 — XP는 처음 1회만 적립돼요.';
+    const step = $('stepLunch');
+    step.classList.add('is-done');
+    step.textContent = '🍱 점심 완료 ✓';
+    playDingDong();
+    spawnConfettiIn($('lunchConfetti'));
+  }
+
+  function startLunchMission() {
+    lunchQuestions = pickLunchQuestions();
+    lunchIndex = 0;
+    lunchLocked = false;
+    $('lunchDone').hidden = true;
+    $('lunchPlay').hidden = false;
+    renderLunchQuestion();
+  }
+
+  function initLunchMission() {
+    startLunchMission();
+    $('lunchNextBtn').addEventListener('click', function () {
+      if (!lunchLocked) return;
+      if (lunchIndex < 2) {
+        lunchIndex += 1;
+        renderLunchQuestion();
+      } else {
+        finishLunch();
+      }
+    });
+    $('lunchRetryBtn').addEventListener('click', function () {
+      startLunchMission();
+      const card = $('lunchCard');
+      const top = card.getBoundingClientRect().top + window.scrollY - 90;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
   }
 
   /* ---------- Home: status text ---------- */
@@ -496,8 +831,8 @@
     }
   });
 
-  function spawnConfetti() {
-    const layer = $('quizConfetti');
+  function spawnConfettiIn(layer) {
+    if (!layer) return;
     layer.innerHTML = '';
     const emojis = ['🔥', '⭐', '🎉', '💚', '⚡', '✨', '🏅'];
     for (let i = 0; i < 16; i++) {
@@ -510,6 +845,9 @@
       layer.appendChild(p);
     }
     setTimeout(function () { layer.innerHTML = ''; }, 4200);
+  }
+  function spawnConfetti() {
+    spawnConfettiIn($('quizConfetti'));
   }
 
   function finishQuiz() {
@@ -1015,8 +1353,10 @@
 
   /* ---------- Init ---------- */
   function init() {
-    initWords();
-    initLunch();
+    initSwap();
+    initFlash();
+    initFlashEvents();
+    initLunchMission();
     initForm();
     renderQuizQuestion();
     renderExamQuestions();
