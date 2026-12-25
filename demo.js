@@ -241,13 +241,23 @@
   function initGrammarSpeaker() {
     const btn = $('grammarSpk');
     if (!btn) return;
+    let cur = null;
     btn.addEventListener('click', function () {
       const u = speakKo(GRAMMAR_SPEECH, 0.78);
       if (!u) return;
+      cur = u;
       btn.classList.add('is-playing');
-      const stop = function () { btn.classList.remove('is-playing'); };
+      let watch = null;
+      const stop = function () {
+        if (cur !== u) return;
+        clearTimeout(watch);
+        cur = null;
+        btn.classList.remove('is-playing');
+      };
       u.onend = stop;
       u.onerror = stop;
+      // Watchdog: some browsers never fire onend without a Korean voice.
+      watch = setTimeout(stop, 6000 + GRAMMAR_SPEECH.length * 300);
     });
   }
 
