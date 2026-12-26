@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="tl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#58CC02">
-  <meta name="description" content="EPS-TOPIK 종합 학습 웹앱 시범 화면 — 문법 단어 교체·스피드 플래시카드·점심 3문제 미션·출석 불꽃·반별 랭킹·게임형 일일 퀴즈·월간 모의고사·시험 신청서 연습">
-  <title>별깨비 EPS-TOPIK — 시범 화면 DEMO</title>
+  <meta name="description" content="EPS-TOPIK demo — Tagalog-first lesson: grammar, speed flashcards, lunch mission, daily quiz, weekly review at exam, at ranggo ng buong klase.">
+  <title>별깨비 EPS-TOPIK — Demo (Tagalog)</title>
   <link rel="stylesheet" href="demo.css">
 </head>
 <body>
@@ -15,12 +15,18 @@
   <div class="topbar-inner">
     <div class="brand-row">
       <div class="brand"><span class="star" aria-hidden="true">🌟</span> 별깨비 EPS-TOPIK <span class="demo-tag">DEMO</span></div>
-      <span class="day-label">Day 3 · 12월 25일 (금)</span>
+      <span class="day-label">Linggo 1 · Araw 3 · Biyernes</span>
     </div>
-    <div class="stat-row" aria-label="학습 현황">
-      <span class="stat-pill stat-streak" id="streakPill" title="연속 출석">🔥 <b id="streakVal">7</b>일 연속 출석</span>
-      <span class="stat-pill stat-xp" id="xpPill" title="경험치">⚡ <b id="xpVal">340</b> XP</span>
-      <span class="stat-pill stat-badge" id="badgePill" title="내 배지">🏅 <span id="badgeVal">별깨비 초급 배지</span></span>
+    <div class="stat-row" aria-label="Progreso ng pag-aaral">
+      <span class="stat-pill stat-streak" id="streakPill" title="Streak — sunod-sunod na araw ng pag-aaral">
+        <span class="pill-main">🔥 <b id="streakVal">7</b> araw</span><small class="pill-en">streak</small>
+      </span>
+      <span class="stat-pill stat-xp" id="xpPill" title="XP — puntos ng karanasan">
+        <span class="pill-main">⚡ <b id="xpVal">340</b> XP</span><small class="pill-en">points</small>
+      </span>
+      <span class="stat-pill stat-badge" id="badgePill" title="Aking badge">
+        <span class="pill-main">🏅 <span id="badgeVal">Baguhang Bituin</span></span><small class="pill-en">badge</small>
+      </span>
     </div>
   </div>
 </header>
@@ -29,71 +35,154 @@
 <main id="main">
 
   <!-- ============================== TAB 1 · HOME ============================== -->
-  <section class="tab-pane is-active" id="tab-home" data-tab="home" aria-label="오늘의 학습">
+  <section class="tab-pane is-active" id="tab-home" data-tab="home" aria-label="Pag-aaral ngayong araw">
 
     <div class="hero-card">
-      <div class="hero-top"><span class="chip-white">DAY 3</span><span class="hero-date">12월 25일 금요일</span></div>
-      <h1>오늘의 학습 <span>10분이면 충분해요!</span></h1>
-      <p class="hero-sub">아침 문법·단어 → 점심 미션 → 저녁 일일 테스트</p>
+      <div class="hero-top"><span class="chip-white">LINGGO 1 · ARAW 3</span><span class="hero-date">Biyernes, Disyembre 25</span></div>
+      <h1>Pag-aaral ngayong araw <span>10 minuto lang, kaya mo!</span></h1>
+      <p class="hero-sub">Gramatika at salita sa umaga → Misyon sa tanghali → Pagsusulit sa gabi</p>
       <div class="hero-steps">
-        <span class="hero-step is-done">☀️ 아침 문법 ✓</span>
-        <span class="hero-step" id="stepLunch">🍱 점심 미션</span>
-        <span class="hero-step" id="stepEvening">🌙 저녁 테스트</span>
+        <span class="hero-step is-done">☀️ Gramatika ✓</span>
+        <span class="hero-step" id="stepLunch">🍱 Misyon sa tanghali</span>
+        <span class="hero-step" id="stepEvening">🌙 Pagsusulit sa gabi</span>
       </div>
     </div>
 
-    <!-- Morning ①: grammar + verb swap practice -->
+    <!-- 1-week cycle strip: Mon–Fri lessons + Saturday Review + Sunday Exam -->
+    <div class="week-card" aria-label="Iskedyul ng linggo: Lunes hanggang Linggo">
+      <div class="week-card-head">
+        <b>🗓️ Linggong iskedyul</b><span>Week cycle</span>
+      </div>
+      <div class="week-strip">
+        <div class="ws-day is-done"><b>Lun</b><i>1</i><small>salita</small></div>
+        <div class="ws-day is-done"><b>Mar</b><i>2</i><small>salita</small></div>
+        <div class="ws-day is-today"><b>Miy</b><i>3</i><small>ngayon</small></div>
+        <div class="ws-day"><b>Huw</b><i>4</i><small>salita</small></div>
+        <div class="ws-day"><b>Biy</b><i>5</i><small>salita</small></div>
+        <button type="button" class="ws-day ws-weekend" data-week-open="review"><b>Sab</b><i>Review</i><small>125 salita</small></button>
+        <button type="button" class="ws-day ws-weekend" data-week-open="exam"><b>Lin</b><i>Exam</i><small>100 pts</small></button>
+      </div>
+      <p class="week-card-note">Lunes–Biyernes: <b>25 salita + 1 gramatika</b> kada araw · Sabado: <b>Week 1 Review</b> · Linggo: <b>Weekly Exam</b></p>
+    </div>
+
+    <!-- Morning ①: detailed grammar + verb swap practice -->
     <div class="card" id="morningCard">
       <div class="card-head">
         <span class="sec-ico" aria-hidden="true">☀️</span>
         <div>
-          <h2>아침 ① · 오늘의 문법</h2>
-          <p class="sec-sub">오늘의 문법: -아요 / -어요 (Polite present tense)</p>
+          <h2>Umaga ① · Gramatika ngayong araw</h2>
+          <p class="sec-sub">Ngayong araw: -아요 / -어요 · Magalang na kasalukuyan (polite present tense)</p>
         </div>
       </div>
 
-      <div class="grammar-title">-아요 / -어요 <span>“I go / I eat / I do” — 존댓말 현재형</span></div>
+      <div class="grammar-title">-아요 / -어요 <span>“Pupunta ako / Kumakain ako / Nagtatrabaho ako” — magalang na kasalukuyan</span></div>
       <div class="grammar-rule">
         <span class="rule-pill rule-a">ㅏ · ㅗ → <b>-아요</b></span>
-        <span class="rule-pill rule-e">다른 모음 → <b>-어요</b></span>
+        <span class="rule-pill rule-e">Ibang patinig → <b>-어요</b></span>
         <span class="rule-pill rule-ha">하다 → <b>해요</b></span>
       </div>
-      <button type="button" class="grammar-spk" id="grammarSpk" aria-label="문법 핵심 설명과 예문을 천천히 들어보기">
-        <span aria-hidden="true">🔊</span> 문법 예문 듣기
+      <button type="button" class="grammar-spk" id="grammarSpk" aria-label="Pakinggan nang mabagal ang paliwanag at mga halimbawa ng gramatika">
+        <span aria-hidden="true">🔊</span> Pakinggan ang paliwanag at mga halimbawa
       </button>
 
-      <div class="lang-box en">
-        <span class="lang-tag">EN · ENGLISH — EASY EXPLANATION</span>
-        <p>Put <b>-아요</b> or <b>-어요</b> at the end of a verb to speak politely in the present tense. Look at the <b>last vowel</b> of the word before the final consonant: if it is <b>ㅏ</b> or <b>ㅗ</b>, add <b>-아요</b>. For any other vowel, add <b>-어요</b>. Verbs ending in <b>하다</b> become <b>해요</b>.</p>
-      </div>
-      <div class="lang-box tl">
-        <span class="lang-tag">TL · TAGALOG — MADALING PAGPALIWANAG</span>
-        <p>Idagdag ang <b>-아요</b> o <b>-어요</b> sa dulo ng pandiwa para maging magalang ang pangungusap sa kasalukuyan. Tingnan ang <b>huling patinig</b> bago ang huling katinig: kung <b>ㅏ</b> o <b>ㅗ</b>, idagdag ang <b>-아요</b>. Sa ibang patinig, <b>-어요</b>. Ang pandiwang nagtatapos sa <b>하다</b> ay nagiging <b>해요</b>.</p>
+      <!-- Detailed Tagalog explanation (main) -->
+      <div class="lang-box tl grammar-explain">
+        <span class="lang-tag">TL · TAGALOG — DETALYADONG PALIWANAG</span>
+        <p><b>Kailan ginagamit?</b> Ginagamit ang <b>-아요 / -어요</b> para magsalita nang magalang tungkol sa kasalukuyang aksyon o kalagayan: “pupunta ako”, “kumakain ako”, “nagtatrabaho ako”.</p>
+        <p><b>Paano gawin? 3 hakbang lang:</b></p>
+        <ol class="grammar-steps">
+          <li><b>Alisin ang “다”</b> sa dulo ng pandiwa para makuha ang ugat (stem). <span class="ko-inline">가다 → 가</span>, <span class="ko-inline">먹다 → 먹</span>, <span class="ko-inline">작업하다 → 작업하</span></li>
+          <li><b>Tingnan ang huling patinig ng ugat.</b> Kapag <b>ㅏ</b> o <b>ㅗ</b> → idagdag ang <b>-아요</b>. Kapag <b>ibang patinig</b> (ㅓ, ㅜ, ㅡ, ㅣ, ㅐ, ㅔ…) → idagdag ang <b>-어요</b>. Kapag nagtatapos sa <b>하</b> → <b>해요</b>.</li>
+          <li><b>Pagsamahin at bigkasin.</b> Kapag nagtatagpo ang dalawang patinig, madalas pinagsasama sila: <span class="ko-inline">가 + 아요 → 가요</span>.</li>
+        </ol>
+        <p><b>Halimbawa ng hakbang:</b> <span class="ko-inline">먹다</span> → ugat <span class="ko-inline">먹</span> → huling patinig <b>ㅓ</b> (hindi ㅏ o ㅗ) → <span class="ko-inline">먹 + 어요 = 먹어요</span>.</p>
       </div>
 
-      <div class="examples" id="grammarExamples" aria-label="문법 예문 — 눌러서 들어보세요">
+      <!-- Caution & exceptions -->
+      <div class="lang-box caution">
+        <span class="lang-tag">⚠️ MAG-INGAT! · MAHAHALAGANG PALIWANAG AT EKSEPSYON</span>
+        <ul class="grammar-caution-list">
+          <li><b>Tingnan ang ugat, hindi ang buong salita.</b> Sa <span class="ko-inline">먹다</span>, ang titignan ay <b>ㅓ</b> ng <span class="ko-inline">먹</span>, kaya <span class="ko-inline">먹어요</span>.</li>
+          <li><b>Pagsasanib ng patinig (contraction):</b> <span class="ko-inline">가 + 아요 → 가요</span>, <span class="ko-inline">오 + 아요 → 와요</span>, <span class="ko-inline">보 + 아요 → 봐요</span>, <span class="ko-inline">주 + 어요 → 줘요</span>, <span class="ko-inline">마시 + 어요 → 마셔요</span>, <span class="ko-inline">배우 + 어요 → 배워요</span>.</li>
+          <li><b>Ang patinig na ㅡ ay nawawala:</b> <span class="ko-inline">쓰다 → 써요</span>, <span class="ko-inline">크다 → 커요</span>, <span class="ko-inline">바쁘다 → 바빠요</span>.</li>
+          <li><b>Mga iregular (eksepsyon sa patinig):</b> <span class="ko-inline">춥다 → 추워요</span>, <span class="ko-inline">덥다 → 더워요</span>, <span class="ko-inline">어렵다 → 어려워요</span> (ㅂ → 우). <span class="ko-inline">듣다 → 들어요</span>, <span class="ko-inline">걷다 → 걸어요</span> (ㄷ → ㄹ). <span class="ko-inline">빨갛다 → 빨개요</span>. Pero <b>regular</b> ang <span class="ko-inline">좋다 → 좋아요</span>, <span class="ko-inline">입다 → 입어요</span>, <span class="ko-inline">잡다 → 잡아요</span>.</li>
+          <li><b>Mga pandiwang may 하다:</b> tanggalin ang <b>하다</b> at palitan ng <b>해요</b>. <span class="ko-inline">작업하다 → 작업해요</span>, <span class="ko-inline">공부하다 → 공부해요</span>, <span class="ko-inline">전화하다 → 전화해요</span>. <b>Huwag</b> sabihing <span class="ko-inline">작업하아요</span>!</li>
+          <li><b>Hindi ito para sa pangngalan (noun):</b> <span class="ko-inline">학생이에요</span> (Araw 2), hindi <span class="ko-inline">학생아요</span>.</li>
+        </ul>
+      </div>
+
+      <!-- 4 comparison pairs (TL + EN meaning) -->
+      <div class="compare-head">
+        <h3>🔍 Paghahambing ng halimbawa</h3>
+        <span>4 na pares · tagalog + English</span>
+      </div>
+      <div class="compare-grid" id="compareGrid">
+        <div class="compare-pair">
+          <div class="compare-pair-title">Pares 1 · ㅏ laban sa ㅓ</div>
+          <div class="cmp-row is-ok"><span class="cmp-ico">✓</span><div><b class="ko-inline">가다 → 가요</b><span class="cmp-tl">Pupunta ako. <small>I go.</small></span><span class="cmp-why">ㅏ → -아요 (가 + 아요 = 가요)</span></div></div>
+          <div class="cmp-row is-no"><span class="cmp-ico">✗</span><div><b class="ko-inline">가어요 / 가아요</b><span class="cmp-tl">Mali — ㅏ ang patinig, kaya -아요 at pinagsasama ang ㅏㅏ.</span></div></div>
+          <div class="cmp-row is-ok"><span class="cmp-ico">✓</span><div><b class="ko-inline">먹다 → 먹어요</b><span class="cmp-tl">Kumakain ako. <small>I eat.</small></span><span class="cmp-why">ㅓ → -어요 (먹 + 어요)</span></div></div>
+          <div class="cmp-row is-no"><span class="cmp-ico">✗</span><div><b class="ko-inline">먹아요</b><span class="cmp-tl">Mali — ㅓ ang patinig, hindi ㅏ o ㅗ.</span></div></div>
+        </div>
+        <div class="compare-pair">
+          <div class="compare-pair-title">Pares 2 · ㅗ laban sa ㅜ</div>
+          <div class="cmp-row is-ok"><span class="cmp-ico">✓</span><div><b class="ko-inline">좋다 → 좋아요</b><span class="cmp-tl">Mabuti / maganda. <small>It is good.</small></span><span class="cmp-why">ㅗ → -아요 (좋 + 아요)</span></div></div>
+          <div class="cmp-row is-no"><span class="cmp-ico">✗</span><div><b class="ko-inline">좋어요</b><span class="cmp-tl">Mali — ㅗ ang patinig, kaya -아요.</span></div></div>
+          <div class="cmp-row is-ok"><span class="cmp-ico">✓</span><div><b class="ko-inline">배우다 → 배워요</b><span class="cmp-tl">Nag-aaral ako. <small>I learn.</small></span><span class="cmp-why">ㅜ → -어요, ㅜ+ㅓ → ㅝ (배워요)</span></div></div>
+          <div class="cmp-row is-no"><span class="cmp-ico">✗</span><div><b class="ko-inline">배우어요 / 배우아요</b><span class="cmp-tl">Mali — hindi pinagsama ang ㅜ+ㅓ.</span></div></div>
+        </div>
+        <div class="compare-pair">
+          <div class="compare-pair-title">Pares 3 · ㅏ laban sa ㅣ</div>
+          <div class="cmp-row is-ok"><span class="cmp-ico">✓</span><div><b class="ko-inline">닦다 → 닦아요</b><span class="cmp-tl">Nagpupunas ako. <small>I wipe.</small></span><span class="cmp-why">ㅏ → -아요 (닦 + 아요)</span></div></div>
+          <div class="cmp-row is-no"><span class="cmp-ico">✗</span><div><b class="ko-inline">닦어요</b><span class="cmp-tl">Mali — ㅏ ang patinig ng 닦.</span></div></div>
+          <div class="cmp-row is-ok"><span class="cmp-ico">✓</span><div><b class="ko-inline">마시다 → 마셔요</b><span class="cmp-tl">Umiinom ako. <small>I drink.</small></span><span class="cmp-why">ㅣ → -어요, ㅣ+ㅓ → ㅕ (마셔요)</span></div></div>
+          <div class="cmp-row is-no"><span class="cmp-ico">✗</span><div><b class="ko-inline">마시아요 / 마시어요</b><span class="cmp-tl">Mali — ibang patinig ang ㅣ, kaya -어요.</span></div></div>
+        </div>
+        <div class="compare-pair">
+          <div class="compare-pair-title">Pares 4 · 하다 laban sa regular</div>
+          <div class="cmp-row is-ok"><span class="cmp-ico">✓</span><div><b class="ko-inline">작업하다 → 작업해요</b><span class="cmp-tl">Nagtatrabaho ako. <small>I work.</small></span><span class="cmp-why">하다 → 해요</span></div></div>
+          <div class="cmp-row is-no"><span class="cmp-ico">✗</span><div><b class="ko-inline">작업하아요 / 작업하어요</b><span class="cmp-tl">Mali — huwag idagdag ang -아요 sa 하다.</span></div></div>
+          <div class="cmp-row is-ok"><span class="cmp-ico">✓</span><div><b class="ko-inline">기다리다 → 기다려요</b><span class="cmp-tl">Naghihintay ako. <small>I wait.</small></span><span class="cmp-why">ㅣ → -어요, ㅣ+ㅓ → ㅕ (기다려요)</span></div></div>
+          <div class="cmp-row is-no"><span class="cmp-ico">✗</span><div><b class="ko-inline">기다리어요</b><span class="cmp-tl">Hindi pinagsama ang ㅣ+ㅓ.</span></div></div>
+        </div>
+      </div>
+
+      <!-- Clickable examples with pronunciation -->
+      <div class="examples" id="grammarExamples" aria-label="Mga halimbawa ng gramatika — pindutin para marinig">
         <button type="button" class="example" data-say="가요">
           <span class="ex-ko">가다 → 가요</span>
-          <span class="ex-en">go → I go</span>
-          <span class="ex-tl">pumunta → pumupunta ako</span>
+          <span class="ex-tl">Pupunta ako</span>
+          <span class="ex-en">I go</span>
           <span class="ex-spk" aria-hidden="true">🔊</span>
         </button>
         <button type="button" class="example" data-say="먹어요">
           <span class="ex-ko">먹다 → 먹어요</span>
-          <span class="ex-en">eat → I eat</span>
-          <span class="ex-tl">kumain → kumakain ako</span>
-          <span class="ex-spk" aria-hidden="true">🔊</span>
-        </button>
-        <button type="button" class="example" data-say="해요">
-          <span class="ex-ko">하다 → 해요</span>
-          <span class="ex-en">do → I do</span>
-          <span class="ex-tl">gawin → ginagawa ko</span>
+          <span class="ex-tl">Kumakain ako</span>
+          <span class="ex-en">I eat</span>
           <span class="ex-spk" aria-hidden="true">🔊</span>
         </button>
         <button type="button" class="example" data-say="좋아요">
           <span class="ex-ko">좋다 → 좋아요</span>
-          <span class="ex-en">good → It is good</span>
-          <span class="ex-tl">mabuti → maganda / ayos</span>
+          <span class="ex-tl">Mabuti / maganda</span>
+          <span class="ex-en">It is good</span>
+          <span class="ex-spk" aria-hidden="true">🔊</span>
+        </button>
+        <button type="button" class="example" data-say="해요">
+          <span class="ex-ko">하다 → 해요</span>
+          <span class="ex-tl">Ginagawa ko</span>
+          <span class="ex-en">I do</span>
+          <span class="ex-spk" aria-hidden="true">🔊</span>
+        </button>
+        <button type="button" class="example" data-say="와요">
+          <span class="ex-ko">오다 → 와요</span>
+          <span class="ex-tl">Dumarating ako</span>
+          <span class="ex-en">I come</span>
+          <span class="ex-spk" aria-hidden="true">🔊</span>
+        </button>
+        <button type="button" class="example" data-say="마셔요">
+          <span class="ex-ko">마시다 → 마셔요</span>
+          <span class="ex-tl">Umiinom ako</span>
+          <span class="ex-en">I drink</span>
           <span class="ex-spk" aria-hidden="true">🔊</span>
         </button>
       </div>
@@ -101,13 +190,13 @@
       <!-- Grammar × today's words swap -->
       <div class="swap-block" id="grammarSwap">
         <div class="sub-head">
-          <h3>🔁 문법 × 오늘의 단어 교체 연습</h3>
-          <span class="swap-count" id="swapCount">0 / 6 문장 완성</span>
+          <h3>🔁 Gramatika × Salita ngayon</h3>
+          <span class="swap-count" id="swapCount">0 / 6 pangungusap</span>
         </div>
-        <p class="swap-desc">단어를 누르면 빈칸에 들어가요. 알맞은 <b>-아요 / -어요</b> 형태를 골라 문장을 완성해 보세요!</p>
-        <div class="verb-chips" id="verbChips" role="group" aria-label="오늘의 동사 선택"></div>
+        <p class="swap-desc">Pindutin ang isang salita, pagkatapos piliin ang tamang anyo ng <b>-아요 / -어요</b> para mabuo ang pangungusap!</p>
+        <div class="verb-chips" id="verbChips" role="group" aria-label="Pumili ng pandiwa ngayon"></div>
         <div class="swap-panel" id="swapSentence" aria-live="polite">
-          <p class="swap-empty">위에서 단어를 하나 골라 보세요 👆</p>
+          <p class="swap-empty">Pumili ng salita sa itaas 👆</p>
         </div>
       </div>
     </div>
@@ -117,8 +206,8 @@
       <div class="card-head">
         <span class="sec-ico" aria-hidden="true">⚡</span>
         <div>
-          <h2>아침 ② · 스피드 플래시카드</h2>
-          <p class="sec-sub">오늘의 단어 25개 · 한 화면에 뜻까지 바로, 1초에 휙휙 넘겨요</p>
+          <h2>Umaga ② · Mabilis na Flashcard</h2>
+          <p class="sec-sub">25 salita ngayon · may kahulugan agad sa isang screen, mabilis na paglipat</p>
         </div>
       </div>
 
@@ -129,17 +218,17 @@
         </div>
 
         <div class="flash-stage">
-          <div class="flash-card" id="flashCardEl" aria-label="오늘의 단어 카드">
+          <div class="flash-card" id="flashCardEl" aria-label="Flashcard ng salita ngayon">
             <div class="flash-head">
               <span class="flash-tag" id="flashFrontTag">동사</span>
               <div class="flash-ko" id="flashKo">작업하다</div>
               <div class="flash-pron-row">
                 <span class="flash-pron" id="flashPron">[ja-geop-ha-da]</span>
-                <button type="button" class="flash-spk" id="flashSpk">🔊 발음</button>
+                <button type="button" class="flash-spk" id="flashSpk">🔊 Bigkas</button>
               </div>
             </div>
             <div class="flash-tl-box">
-              <div class="flash-tl-label"><span class="fb-lang tl">TL</span> 타갈로그어 뜻</div>
+              <div class="flash-tl-label"><span class="fb-lang tl">TL</span> Kahulugan sa Tagalog</div>
               <div class="flash-tl" id="flashTl"></div>
             </div>
             <div class="flash-en-row">
@@ -147,8 +236,8 @@
             </div>
             <div class="fb-ex">
               <div class="fb-ex-head">
-                <span class="fb-ex-tag">예문</span>
-                <button type="button" class="fb-ex-audio" id="flashExSpk">🔊 예문</button>
+                <span class="fb-ex-tag">Halimbawa</span>
+                <button type="button" class="fb-ex-audio" id="flashExSpk">🔊 Halimbawa</button>
               </div>
               <p class="fb-ex-ko" id="flashEx"></p>
               <p class="fb-ex-en" id="flashExEn"></p>
@@ -157,28 +246,28 @@
         </div>
 
         <div class="flash-actions">
-          <button type="button" class="btn-flash again" id="flashAgainBtn">🔄 헷갈려요 (다시)</button>
-          <button type="button" class="btn-flash know" id="flashKnowBtn">✅ 알아요 (다음)</button>
+          <button type="button" class="btn-flash again" id="flashAgainBtn">🔄 Nalilito ako (ulit)</button>
+          <button type="button" class="btn-flash know" id="flashKnowBtn">✅ Alam ko (susunod)</button>
         </div>
       </div>
 
       <div class="flash-done" id="flashDone" hidden>
         <div class="confetti-layer" id="flashConfetti" aria-hidden="true"></div>
         <div class="fd-emoji" aria-hidden="true">🎉</div>
-        <h3>25단어 플래시카드 완성!</h3>
-        <p>오늘의 단어 25개를 모두 훑었어요. 헷갈린 단어는 다시 한 번!</p>
-        <span class="xp-pill-big" id="flashXpNote">+15 XP 적립!</span>
-        <div><button type="button" class="btn btn-ghost btn-block" id="flashRestartBtn">🔄 다시 하기 (연습)</button></div>
+        <h3>Tapos na ang 25 flashcard!</h3>
+        <p>Na-scan mo na lahat ng 25 salita ngayon. Balikan ang mga nakalimutan!</p>
+        <span class="xp-pill-big" id="flashXpNote">+15 XP naidagdag!</span>
+        <div><button type="button" class="btn btn-ghost btn-block" id="flashRestartBtn">🔄 Ulitin (practice)</button></div>
       </div>
     </div>
 
-    <!-- Lunch: 30-second 3-question mission (no checkboxes) -->
+    <!-- Lunch: 30-second 3-question mission -->
     <div class="card" id="lunchCard">
       <div class="card-head">
         <span class="sec-ico" aria-hidden="true">🍱</span>
         <div>
-          <h2>점심 · 30초 3문제 확인 미션</h2>
-          <p class="sec-sub">체크박스 없음! 오늘의 25단어 중 3문제를 맞혀야 완료</p>
+          <h2>Tanghali · 30-segundong Misyon (3 tanong)</h2>
+          <p class="sec-sub">Walang checkbox! Kailangang tama ang 3 tanong mula sa 25 salita ngayon</p>
         </div>
       </div>
 
@@ -190,15 +279,15 @@
         <div id="lunchQ"><!-- question rendered by demo.js --></div>
         <div class="options" id="lunchOptions"></div>
         <div class="lunch-hint" id="lunchHint" hidden></div>
-        <button type="button" class="btn btn-primary btn-lg btn-block" id="lunchNextBtn" hidden>다음 문제 →</button>
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="lunchNextBtn" hidden>Susunod na tanong →</button>
       </div>
 
       <div class="lunch-done" id="lunchDone" hidden>
         <div class="confetti-layer" id="lunchConfetti" aria-hidden="true"></div>
         <div class="lunch-done-emoji" aria-hidden="true">🎉</div>
-        <h3 id="lunchDoneTitle">✅ 점심 복습 완료! (+10 XP)</h3>
-        <p id="lunchDoneSub">오늘의 25단어 중 3문제를 모두 맞혔어요! 오후에도 화이팅!</p>
-        <button type="button" class="btn btn-ghost btn-block" id="lunchRetryBtn">🔁 다시 풀기 (연습)</button>
+        <h3 id="lunchDoneTitle">✅ Tapos na ang misyon sa tanghali! (+10 XP)</h3>
+        <p id="lunchDoneSub">Tama ang lahat ng 3 tanong mula sa 25 salita ngayon! Lakasan pa ang loob sa hapon!</p>
+        <button type="button" class="btn btn-ghost btn-block" id="lunchRetryBtn">🔁 Ulitin (practice)</button>
       </div>
     </div>
 
@@ -207,22 +296,22 @@
       <div class="card-head">
         <span class="sec-ico" aria-hidden="true">🌙</span>
         <div>
-          <h2>저녁 · 일일 테스트</h2>
-          <p class="sec-sub">자기 전 4문항 · 약 2분 · 맞힐 때마다 +10 XP</p>
+          <h2>Gabi · Pang-araw-araw na Pagsusulit</h2>
+          <p class="sec-sub">4 na tanong bago matulog · mga 2 minuto · +10 XP bawat tamang sagot</p>
         </div>
       </div>
-      <p class="evening-desc">오늘 배운 문법과 단어를 <b>게임처럼</b> 풀어보세요. 선택하면 바로 초록/빨강으로 알려주고, 틀린 문제는 영어·타갈로그어로 설명해 줘요.</p>
-      <button type="button" class="btn btn-primary btn-lg btn-block" id="goQuizBtn" data-go="quiz">🎮 일일 테스트 시작하기 →</button>
-      <p class="evening-status" id="eveningStatus">아직 오늘의 테스트를 안 풀었어요.</p>
+      <p class="evening-desc">Gawin nating parang laro ang gramatika at mga salita ngayon. Kapag pumili ka ng sagot, agad na berde o pula ang kulay — at kapag mali, may <b>makapal na paliwanag si Teacher</b> sa Tagalog at Ingles.</p>
+      <button type="button" class="btn btn-primary btn-lg btn-block" id="goQuizBtn" data-go="quiz">🎮 Simulan ang Pagsusulit →</button>
+      <p class="evening-status" id="eveningStatus">Hindi pa nasasagutan ang pagsusulit ngayong araw.</p>
     </div>
 
   </section>
 
   <!-- ============================== TAB 2 · DAILY QUIZ ============================== -->
-  <section class="tab-pane" id="tab-quiz" data-tab="quiz" aria-label="일일 퀴즈">
+  <section class="tab-pane" id="tab-quiz" data-tab="quiz" aria-label="Pang-araw-araw na pagsusulit">
     <div class="tab-head">
-      <h1>🎮 일일 퀴즈</h1>
-      <p>4지선다 4문항 · 맞히면 <b>+10 XP</b> · 틀리면 영어·타갈로그어 해설</p>
+      <h1>🎮 Pang-araw-araw na Pagsusulit</h1>
+      <p>4 na tanong na multiple choice · <b>+10 XP</b> kapag tama · may paliwanag si Teacher kapag mali</p>
     </div>
 
     <div id="quizPlay">
@@ -231,16 +320,18 @@
         <span class="quiz-count" id="quizCount">1 / 4</span>
       </div>
       <div class="card quiz-card">
-        <span class="q-badge" id="quizTag">Q1 · 오늘의 문법</span>
+        <span class="q-badge" id="quizTag">Tanong 1 · Gramatika</span>
         <h2 class="q-text" id="quizQuestion">…</h2>
+        <p class="q-en" id="quizQEn"></p>
         <div class="options" id="quizOptions"></div>
+        <div class="teacher-slot" id="quizTeacher" hidden></div>
         <div class="feedback" id="quizFeedback" hidden>
           <div class="feedback-title" id="quizFeedbackTitle"></div>
           <p class="feedback-answer" id="quizFeedbackAnswer"></p>
           <div class="explain en"><span class="ex-label">EN · ENGLISH</span><span id="quizExplainEn"></span></div>
           <div class="explain tl"><span class="ex-label">TL · TAGALOG</span><span id="quizExplainTl"></span></div>
         </div>
-        <button type="button" class="btn btn-primary btn-lg btn-block" id="quizNextBtn" hidden>다음 문제 →</button>
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="quizNextBtn" hidden>Susunod na tanong →</button>
       </div>
     </div>
 
@@ -248,106 +339,106 @@
       <div class="card result-card">
         <div class="confetti-layer" id="quizConfetti" aria-hidden="true"></div>
         <div class="result-emoji" aria-hidden="true">🔥</div>
-        <h2 class="result-title" id="quizResultTitle">8일 연속 출석 달성!</h2>
-        <p class="result-sub" id="quizResultSub">오늘도 해냈어요! 내일도 불꽃을 지켜요.</p>
+        <h2 class="result-title" id="quizResultTitle">8 araw na sunod-sunod na pagpasok!</h2>
+        <p class="result-sub" id="quizResultSub">Nagawa mo ulit ngayon! Panatilihin ang apoy bukas.</p>
         <div class="result-stats">
-          <div><b id="quizScoreVal">4 / 4</b><span>정답</span></div>
-          <div><b id="quizXpVal">+50 XP</b><span>오늘 획득</span></div>
+          <div><b id="quizScoreVal">4 / 4</b><span>Tama</span></div>
+          <div><b id="quizXpVal">+50 XP</b><span>Nakuha ngayon</span></div>
         </div>
         <div class="wrong-review" id="quizReview"></div>
         <div class="result-actions">
-          <button type="button" class="btn btn-ghost" id="quizRetryBtn">다시 풀기</button>
-          <button type="button" class="btn btn-primary" data-go="exam">모의고사 도전 →</button>
+          <button type="button" class="btn btn-ghost" id="quizRetryBtn">Ulitin (practice)</button>
+          <button type="button" class="btn btn-primary" data-go="exam">Subukan ang Mock Exam →</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============================== TAB 3 · MONTHLY EXAM ============================== -->
-  <section class="tab-pane" id="tab-exam" data-tab="exam" aria-label="월간 모의고사">
+  <section class="tab-pane" id="tab-exam" data-tab="exam" aria-label="Buwanang mock exam">
     <div class="tab-head">
-      <h1>📝 월간 모의고사</h1>
-      <p>12월 · 실제 EPS-TOPIK 유형 4문항 · 100점 만점 · <b>합격 목표 80점</b></p>
+      <h1>📝 Buwanang Mock Exam</h1>
+      <p>Disyembre · 4 na tanong na tulad ng EPS-TOPIK · 100 puntos · <b>target na pumasa: 80</b></p>
     </div>
 
     <div class="card exam-info">
       <div class="exam-info-row">
-        <span>🎧 듣기 2문항</span><span>📖 읽기 2문항</span><span>⏱ 추천 5분</span>
+        <span>🎧 Pakinig 2</span><span>📖 Pagbasa 2</span><span>⏱ 5 minuto</span>
       </div>
-      <p>듣기 문제는 <b>🔊 듣기 재생</b>을 누르면 한국어 문장을 <b>2회</b> 들려드려요. 시험처럼 집중해서 들어보세요. 채점하면 점수·성장 그래프·오답 해설이 바로 나와요.</p>
+      <p>Pindutin ang <b>🔊 Pakinggan</b> para marinig nang <b>2 beses</b> ang pangungusap sa Korean. Magsanay na parang tunay na exam. Pagkatapos i-check, agad lalabas ang puntos, growth graph, at paliwanag ng Teacher sa mga mali.</p>
     </div>
 
     <div id="examQuestions"></div>
 
-    <button type="button" class="btn btn-primary btn-lg btn-block" id="examGradeBtn">채점하기</button>
+    <button type="button" class="btn btn-primary btn-lg btn-block" id="examGradeBtn">I-check ang mga sagot</button>
     <p class="exam-warn" id="examWarn" hidden></p>
 
     <div id="examResult" hidden></div>
   </section>
 
   <!-- ============================== TAB 4 · APPLICATION FORM ============================== -->
-  <section class="tab-pane" id="tab-form" data-tab="form" aria-label="시험 신청서 연습">
+  <section class="tab-pane" id="tab-form" data-tab="form" aria-label="Pagsasanay sa application form">
     <div class="tab-head">
-      <h1>📋 시험 신청서 연습</h1>
-      <p>실제 EPS-TOPIK 응시원서처럼 써 보고, 오류를 자동으로 점검받아요</p>
+      <h1>📋 Pagsasanay sa Application Form</h1>
+      <p>Gayahin ang tunay na EPS-TOPIK application form at awtomatikong i-check ang mga mali</p>
     </div>
 
     <div class="card">
-      <p class="form-tip">💡 시험장에서 당황하지 않도록 <b>여권과 똑같이</b> 대문자로 쓰는 연습을 해요. 실제 접수는 DMW EPS 포털(eps.dmw.gov.ph)에서 합니다.</p>
+      <p class="form-tip">💡 Para hindi ka magulo sa exam center, magsanay na sumulat ng <b>MALALAKING TITIK (uppercase)</b> na kapareho ng passport. Ang tunay na registration ay sa DMW EPS portal (eps.dmw.gov.ph).</p>
 
       <div class="form-error-box" id="formErrorBox" hidden>
-        <h3 id="formErrorTitle">고쳐야 할 곳이 있어요</h3>
+        <h3 id="formErrorTitle">May mga dapat ayusin</h3>
         <ul id="formErrorList"></ul>
       </div>
-      <div class="form-ok-box" id="formOkBox" hidden>✅ 모든 항목이 올바릅니다! 수험표를 확인하세요.</div>
+      <div class="form-ok-box" id="formOkBox" hidden>✅ Tama lahat ng entry! Tingnan ang admission ticket.</div>
 
       <div class="field" id="field-name">
-        <label class="f-label" for="inpName">영문 성명 <span class="f-en">FULL NAME (SURNAME, GIVEN NAME)</span></label>
+        <label class="f-label" for="inpName">Buong Pangalan (English) <span class="f-en">FULL NAME (SURNAME, GIVEN NAME)</span></label>
         <input type="text" id="inpName" placeholder="DELA CRUZ, MARIA" autocapitalize="characters" autocomplete="off" spellcheck="false">
-        <span class="f-hint">성(SURNAME) 먼저 → 쉼표(,) → 이름(GIVEN NAME) 순서. 예: DELA CRUZ, MARIA</span>
+        <span class="f-hint">SURNAME muna → koma (,) → GIVEN NAME. Halimbawa: DELA CRUZ, MARIA</span>
         <span class="f-error" id="err-name"></span>
       </div>
 
       <div class="field" id="field-passport">
-        <label class="f-label" for="inpPassport">여권번호 <span class="f-en">PASSPORT NUMBER</span></label>
+        <label class="f-label" for="inpPassport">Numero ng Passport <span class="f-en">PASSPORT NUMBER</span></label>
         <input type="text" id="inpPassport" placeholder="P1234567A" maxlength="9" autocapitalize="characters" autocomplete="off" spellcheck="false">
-        <span class="f-hint">필리핀 여권 9자리 — 영문1+숫자7+영문1 (P1234567A) 또는 영문2+숫자7 (EB1234567)</span>
+        <span class="f-hint">9 na karakter: 1 letra + 7 numero + 1 letra (P1234567A) o 2 letra + 7 numero (EB1234567)</span>
         <span class="f-error" id="err-passport"></span>
       </div>
 
       <div class="field" id="field-dob">
-        <label class="f-label" for="inpDob">생년월일 <span class="f-en">DATE OF BIRTH</span></label>
+        <label class="f-label" for="inpDob">Petsa ng Kapanganakan <span class="f-en">DATE OF BIRTH</span></label>
         <input type="date" id="inpDob" min="1960-01-01" max="2015-12-31">
-        <span class="f-hint">EPS-TOPIK 응시 자격: 만 18~38세</span>
+        <span class="f-hint">Edad na katanggap-tanggap sa EPS-TOPIK: 18–38 taong gulang</span>
         <span class="f-error" id="err-dob"></span>
       </div>
 
       <div class="field" id="field-industry">
-        <label class="f-label" for="selIndustry">응시 업종 <span class="f-en">INDUSTRY</span></label>
+        <label class="f-label" for="selIndustry">Sektor <span class="f-en">INDUSTRY</span></label>
         <select id="selIndustry">
-          <option value="">선택하세요</option>
-          <option value="Manufacturing — 제조업">Manufacturing — 제조업</option>
-          <option value="Agriculture — 농업">Agriculture — 농업</option>
-          <option value="Construction — 건설업">Construction — 건설업</option>
+          <option value="">Pumili</option>
+          <option value="Manufacturing — paggawa sa pabrika">Manufacturing — paggawa sa pabrika</option>
+          <option value="Agriculture — pagsasaka">Agriculture — pagsasaka</option>
+          <option value="Construction — konstruksiyon">Construction — konstruksiyon</option>
         </select>
         <span class="f-error" id="err-industry"></span>
       </div>
 
       <div class="field" id="field-region">
-        <label class="f-label" for="selRegion">시험 지역 <span class="f-en">TEST REGION</span></label>
+        <label class="f-label" for="selRegion">Lugar ng Pagsusulit <span class="f-en">TEST REGION</span></label>
         <select id="selRegion">
-          <option value="">선택하세요</option>
-          <option value="Metro Manila — 메트로 마닐라">Metro Manila — 메트로 마닐라</option>
-          <option value="La Union — 라우니온">La Union — 라우니온</option>
-          <option value="Cebu — 세부">Cebu — 세부</option>
-          <option value="Davao — 다바오">Davao — 다바오</option>
+          <option value="">Pumili</option>
+          <option value="Metro Manila — Maynila">Metro Manila — Maynila</option>
+          <option value="La Union — La Union">La Union — La Union</option>
+          <option value="Cebu — Cebu">Cebu — Cebu</option>
+          <option value="Davao — Davao">Davao — Davao</option>
         </select>
         <span class="f-error" id="err-region"></span>
       </div>
 
       <div class="form-actions">
-        <button type="button" class="btn btn-ghost" id="formSampleBtn">예시 입력</button>
-        <button type="button" class="btn btn-primary btn-lg" id="formCheckBtn">📋 신청서 점검하기</button>
+        <button type="button" class="btn btn-ghost" id="formSampleBtn">Halimbawang sagot</button>
+        <button type="button" class="btn btn-primary btn-lg" id="formCheckBtn">📋 I-check ang form</button>
       </div>
     </div>
 
@@ -355,31 +446,136 @@
   </section>
 
   <!-- ============================== TAB 5 · CLASS RANKING ============================== -->
-  <section class="tab-pane" id="tab-rank" data-tab="rank" aria-label="우리 반 랭킹">
+  <section class="tab-pane" id="tab-rank" data-tab="rank" aria-label="Ranggo ng buong klase">
     <div class="tab-head">
-      <h1>🏆 우리 반 랭킹</h1>
-      <p>1월반 그룹방 · 이번 주 TOP 7 · <b>월요일 6시에 초기화</b></p>
+      <h1>🏆 Ranggo ng Buong Klase</h1>
+      <p>Linggo 1 · <b>buong klase</b> · nag-re-reset tuwing Lunes 6:00 AM</p>
     </div>
 
     <div class="card my-rank-card">
-      <div><span>내 순위</span><b id="myRankBig">3위</b></div>
-      <div><span>내 XP</span><b id="myXpBig">340 XP</b></div>
-      <div><span>다음 순위까지</span><b id="myGap">140 XP</b></div>
+      <div><span>Aking puwesto</span><b id="myRankBig">ika-3</b></div>
+      <div><span>Aking XP</span><b id="myXpBig">340 XP</b></div>
+      <div><span>Agwat sa nauna</span><b id="myGap">140 XP</b></div>
     </div>
-    <p class="rank-note">🎮 일일 퀴즈 · 📝 모의고사를 풀면 XP가 쌓이고 순위가 바로 바뀌어요!</p>
+    <p class="rank-note">🎮 Kumpletuhin ang daily quiz at 📝 mock exam para dumami ang XP at umangat ang puwesto!</p>
+    <p class="rank-privacy">🔒 Protektado ang pangalan: unang dalawang titik at inisyal lang ng apelyido ang nakikita (hal. <b>Em*** A.</b>). <span>Names are slightly masked for privacy.</span></p>
+    <div class="rank-list-head"><b>Buong klase</b><span id="rankCount">15 mag-aaral</span></div>
     <div class="rank-list" id="rankList"></div>
+  </section>
+
+  <!-- ============================== TAB 6 · WEEK CYCLE ============================== -->
+  <section class="tab-pane" id="tab-week" data-tab="week" aria-label="Linggong review at exam">
+    <div class="tab-head">
+      <h1>🗓️ Linggong Iskedyul — Linggo 1</h1>
+      <p>Lunes–Biyernes: <b>25 salita + 1 gramatika</b> kada araw · Sabado: <b>Week 1 Review</b> · Linggo: <b>Weekly Exam</b></p>
+    </div>
+
+    <div class="week-seg" role="tablist" aria-label="Sabado o Linggo">
+      <button type="button" class="week-seg-btn is-active" id="weekSegReview" data-week-tab="review" role="tab" aria-selected="true">Sabado · Review<small>Week 1 Review</small></button>
+      <button type="button" class="week-seg-btn" id="weekSegExam" data-week-tab="exam" role="tab" aria-selected="false">Linggo · Exam<small>Weekly Exam</small></button>
+    </div>
+
+    <!-- Saturday: Week 1 Review -->
+    <div id="weekReviewPane">
+      <div class="card review-hero">
+        <div class="review-hero-top"><span class="q-badge">SABADO · WEEK 1 REVIEW</span><span class="review-tag">Balik-aral</span></div>
+        <h2>125 salita · 5 gramatika — isang pasada!</h2>
+        <p>Balikan ang lahat ng natutunan mula Lunes hanggang Biyernes: 5 araw × 25 salita = <b>125 salita</b>, at 5 na gramatika. Pindutin ang araw para makita ang listahan, o simulan ang 10 random na tanong.</p>
+        <div class="review-stats">
+          <div><b>125</b><span>salita</span></div>
+          <div><b>5</b><span>gramatika</span></div>
+          <div><b>5</b><span>araw</span></div>
+        </div>
+      </div>
+
+      <div class="card review-list-card">
+        <div class="review-day-chips" id="reviewDayChips" role="group" aria-label="Pumili ng araw o gramatika"></div>
+        <div class="review-day-head">
+          <h3 id="reviewDayTitle">Araw 1 · -아요 / -어요</h3>
+          <span id="reviewDayCount">25 salita</span>
+        </div>
+        <div class="review-words" id="reviewWords"></div>
+        <div class="review-grammar" id="reviewGrammar" hidden></div>
+      </div>
+
+      <div class="card review-quiz-card" id="reviewQuizCard">
+        <div class="card-head">
+          <span class="sec-ico" aria-hidden="true">📝</span>
+          <div>
+            <h2>Magsanay: 10 random na tanong</h2>
+            <p class="sec-sub">Mula sa 125 salita at 5 gramatika · may paliwanag si Teacher kapag mali</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="reviewQuizStartBtn">📝 Simulan ang Review Quiz (10 tanong)</button>
+
+        <div id="reviewQuizPlay" hidden>
+          <div class="quiz-top">
+            <div class="quiz-progress"><i id="reviewProgressBar"></i></div>
+            <span class="quiz-count" id="reviewCount">1 / 10</span>
+          </div>
+          <span class="q-badge" id="reviewTag">Tanong 1</span>
+          <h2 class="q-text" id="reviewQuestion">…</h2>
+          <p class="q-en" id="reviewQEn"></p>
+          <div class="options" id="reviewOptions"></div>
+          <div class="teacher-slot" id="reviewTeacher" hidden></div>
+          <div class="feedback" id="reviewFeedback" hidden>
+            <div class="feedback-title" id="reviewFeedbackTitle"></div>
+            <p class="feedback-answer" id="reviewFeedbackAnswer"></p>
+            <div class="explain en"><span class="ex-label">EN · ENGLISH</span><span id="reviewExplainEn"></span></div>
+            <div class="explain tl"><span class="ex-label">TL · TAGALOG</span><span id="reviewExplainTl"></span></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="reviewNextBtn" hidden>Susunod na tanong →</button>
+        </div>
+
+        <div id="reviewQuizResult" hidden>
+          <div class="result-card review-result-card">
+            <div class="result-emoji" aria-hidden="true">🌟</div>
+            <h2 class="result-title" id="reviewResultTitle">Tapos ang Week 1 Review!</h2>
+            <p class="result-sub" id="reviewResultSub"></p>
+            <div class="result-stats">
+              <div><b id="reviewScoreVal">0 / 10</b><span>Tama</span></div>
+              <div><b id="reviewXpVal">+0 XP</b><span>Nakuha</span></div>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="btn btn-ghost" id="reviewRetryBtn">Ulitin ang Review Quiz</button>
+              <button type="button" class="btn btn-primary" data-week-tab="exam">Linggo · Weekly Exam →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sunday: Weekly Exam -->
+    <div id="weekExamPane" hidden>
+      <div class="card review-hero exam-hero">
+        <div class="review-hero-top"><span class="q-badge">LINGGO · WEEKLY EXAM</span><span class="review-tag">Linggong pagsusulit</span></div>
+        <h2>Weekly Exam — 10 tanong · 100 puntos</h2>
+        <p>Sukatin ang natutunan sa buong Linggo 1. Saklaw nito ang <b>5 gramatika</b> (Araw 1–5) at mga <b>salita</b> mula sa 125. Ang puntos na makukuha ay <b>kasama sa linggong ranggo</b> — makikita mo ang bagong puwesto pagkatapos i-check.</p>
+        <div class="review-stats">
+          <div><b>10</b><span>tanong</span></div>
+          <div><b>100</b><span>puntos</span></div>
+          <div><b>80</b><span>passing</span></div>
+        </div>
+      </div>
+
+      <div id="weekExamQuestions"></div>
+      <button type="button" class="btn btn-primary btn-lg btn-block" id="weekExamGradeBtn">I-check ang Weekly Exam</button>
+      <p class="exam-warn" id="weekExamWarn" hidden></p>
+      <div id="weekExamResult" hidden></div>
+    </div>
   </section>
 
 </main>
 
 <!-- ============================== BOTTOM NAVIGATION ============================== -->
-<nav class="bottom-nav" aria-label="주요 메뉴">
+<nav class="bottom-nav" aria-label="Pangunahing menu">
   <div class="bottom-nav-inner" id="bottomNav">
-    <button type="button" class="nav-btn is-active" data-go="home"><span class="nav-ic" aria-hidden="true">🏠</span><span>오늘</span></button>
-    <button type="button" class="nav-btn" data-go="quiz"><span class="nav-ic" aria-hidden="true">🎮</span><span>퀴즈</span></button>
-    <button type="button" class="nav-btn" data-go="exam"><span class="nav-ic" aria-hidden="true">📝</span><span>모의고사</span></button>
-    <button type="button" class="nav-btn" data-go="form"><span class="nav-ic" aria-hidden="true">📋</span><span>신청서</span></button>
-    <button type="button" class="nav-btn" data-go="rank"><span class="nav-ic" aria-hidden="true">🏆</span><span>랭킹</span></button>
+    <button type="button" class="nav-btn is-active" data-go="home"><span class="nav-ic" aria-hidden="true">🏠</span><span>Ngayon</span><small class="nav-en">Today</small></button>
+    <button type="button" class="nav-btn" data-go="quiz"><span class="nav-ic" aria-hidden="true">🎮</span><span>Quiz</span><small class="nav-en">Daily</small></button>
+    <button type="button" class="nav-btn" data-go="exam"><span class="nav-ic" aria-hidden="true">📝</span><span>Mock</span><small class="nav-en">Monthly</small></button>
+    <button type="button" class="nav-btn" data-go="form"><span class="nav-ic" aria-hidden="true">📋</span><span>Form</span><small class="nav-en">Practice</small></button>
+    <button type="button" class="nav-btn" data-go="rank"><span class="nav-ic" aria-hidden="true">🏆</span><span>Ranggo</span><small class="nav-en">Ranking</small></button>
+    <button type="button" class="nav-btn" data-go="week"><span class="nav-ic" aria-hidden="true">🗓️</span><span>Linggo</span><small class="nav-en">Week</small></button>
   </div>
 </nav>
 

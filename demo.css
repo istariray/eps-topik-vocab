@@ -1363,3 +1363,211 @@ main {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
 }
+
+/* =====================================================================
+   v5 — Tagalog-first UI, detailed grammar, teacher bubble, week cycle
+   ===================================================================== */
+
+/* ---- header stat pills: TL main + small EN secondary ---- */
+.stat-pill { flex-direction: column; align-items: flex-start; gap: 0; line-height: 1.08; }
+.stat-pill .pill-main { display: inline-flex; align-items: center; gap: 3px; }
+.stat-pill .pill-en { font-size: 8px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; opacity: .72; padding-left: 1px; }
+
+/* ---- 1-week cycle strip under the hero ---- */
+.week-card {
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 10px 9px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 0 #E5EEE6;
+}
+.week-card-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 2px 6px; }
+.week-card-head b { font-size: 13px; font-weight: 900; }
+.week-card-head span { font-size: 10px; font-weight: 800; color: var(--muted); letter-spacing: .03em; text-transform: uppercase; }
+.week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.ws-day {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border: 1.5px solid var(--line); background: #FBFDFB; color: var(--ink);
+  border-radius: 11px; padding: 6px 1px 5px; min-height: 58px;
+  font-family: inherit; font-size: 10px; font-weight: 800; line-height: 1.1;
+}
+.ws-day b { font-size: 11px; font-weight: 900; }
+.ws-day i { font-style: normal; font-size: 12px; font-weight: 900; color: var(--green-d); }
+.ws-day small { font-size: 8px; font-weight: 700; color: var(--muted); }
+.ws-day.is-done { background: var(--green-bg); border-color: #C9E8AC; }
+.ws-day.is-today { background: var(--blue); border-color: var(--blue-d); color: #fff; box-shadow: 0 2px 0 var(--blue-d); }
+.ws-day.is-today i, .ws-day.is-today small { color: #fff; }
+.ws-day.ws-weekend { cursor: pointer; background: var(--orange-l); border-color: #FFD79E; box-shadow: 0 2px 0 #F3C378; }
+.ws-day.ws-weekend i { color: #A05200; }
+.ws-day.ws-weekend:active { transform: translateY(2px); box-shadow: none; }
+.ws-day.ws-weekend b { color: #A05200; }
+.week-card-note { margin: 8px 2px 0; font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+.week-card-note b { color: var(--green-d); }
+
+/* ---- detailed grammar card ---- */
+.grammar-explain p { margin: 5px 0 0; }
+.grammar-steps { margin: 4px 0 4px; padding-left: 18px; }
+.grammar-steps li { margin-bottom: 4px; font-size: 12.5px; line-height: 1.5; }
+.ko-inline { font-weight: 900; color: #2C4A3C; white-space: nowrap; }
+.lang-box.caution { background: #FFF4F0; border: 1.5px solid #FFCFC0; }
+.lang-box.caution .lang-tag { color: #B24C24; }
+.grammar-caution-list { margin: 4px 0 0; padding-left: 17px; }
+.grammar-caution-list li { margin-bottom: 5px; font-size: 12px; line-height: 1.5; color: #5C3423; }
+
+.compare-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 12px 2px 6px; }
+.compare-head h3 { margin: 0; font-size: 14px; font-weight: 900; }
+.compare-head span { font-size: 10px; font-weight: 700; color: var(--muted); }
+.compare-grid { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.compare-pair { border: 2px solid var(--line); border-radius: 13px; padding: 8px 9px 7px; background: #FBFDFB; }
+.compare-pair-title { font-size: 10.5px; font-weight: 900; color: #0A76AD; letter-spacing: .02em; margin-bottom: 4px; }
+.cmp-row { display: flex; align-items: flex-start; gap: 6px; padding: 5px 6px; border-radius: 9px; margin-bottom: 4px; }
+.cmp-row:last-child { margin-bottom: 0; }
+.cmp-row.is-ok { background: #F1FAE8; border: 1.5px solid #CDEBAE; }
+.cmp-row.is-no { background: #FFF1F1; border: 1.5px solid #F8C9C9; }
+.cmp-ico { flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 900; margin-top: 1px; }
+.cmp-row.is-ok .cmp-ico { background: var(--green); color: #fff; }
+.cmp-row.is-no .cmp-ico { background: var(--red); color: #fff; }
+.cmp-row > div { min-width: 0; }
+.cmp-row b { display: block; font-size: 13px; line-height: 1.35; white-space: normal; }
+.cmp-row.is-no b { color: #A32E2E; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.cmp-tl { display: block; font-size: 11.5px; font-weight: 700; color: #43564C; line-height: 1.4; }
+.cmp-tl small { font-weight: 600; color: var(--muted); }
+.cmp-why { display: block; font-size: 10.5px; font-weight: 800; color: #2C7A1A; margin-top: 1px; }
+.cmp-row.is-no .cmp-tl { color: #7A3B3B; }
+
+/* English helper line under a Tagalog question */
+.q-en { margin: -6px 0 10px; font-size: 11.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+#lunchQ .q-en { margin: -4px 0 9px; }
+.exam-q-text.en { margin-top: -4px; font-size: 11.5px; font-weight: 600; }
+.exam-q-prompt + .q-en { margin: 4px 0 10px; }
+
+/* ---- Teacher speech bubble on wrong answers ---- */
+.teacher-slot { margin-top: 11px; }
+.teacher-bubble {
+  display: flex; align-items: flex-start; gap: 9px;
+  margin-top: 10px; padding: 9px 10px 10px;
+  background: #FFF8E8; border: 2px solid #F3D28A;
+  border-radius: 16px 16px 16px 6px;
+  animation: pop 0.3s ease;
+  position: relative;
+}
+.teacher-face {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+  background: #fff; border: 2px solid #F3C378; display: grid; place-items: center;
+  font-size: 24px; box-shadow: 0 2px 0 #F0D79A;
+}
+.teacher-say { flex: 1; min-width: 0; }
+.teacher-name {
+  display: inline-block; font-size: 10px; font-weight: 900; color: #8A5A00;
+  background: #FFE9BD; border-radius: 999px; padding: 1px 7px; margin-bottom: 3px;
+}
+.teacher-tl { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.5; color: #5A3C00; }
+.teacher-en { margin: 5px 0 0; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: #6B6450; }
+.teacher-en .mini-lang { vertical-align: 1px; }
+.teacher-compare { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.teacher-compare span { font-size: 11.5px; font-weight: 900; border-radius: 8px; padding: 2px 8px; }
+.teacher-compare .tc-no { background: #FFE4E4; color: #B72F2F; text-decoration: line-through; }
+.teacher-compare .tc-ok { background: #E4F7D2; color: #2C7A1A; }
+.lunch-hint .teacher-bubble { background: #FFFDF6; }
+.review-item .teacher-bubble { margin-top: 7px; }
+
+/* ---- ranking: privacy note + list head ---- */
+.rank-privacy {
+  margin: 0 2px 10px; padding: 8px 10px; border-radius: 11px;
+  background: #F2F8FF; border: 1.5px solid #D8EBFB;
+  font-size: 11.5px; font-weight: 700; color: #2B5876; line-height: 1.45;
+}
+.rank-privacy span { display: block; font-weight: 600; color: var(--muted); font-size: 10.5px; }
+.rank-list-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 3px 6px; }
+.rank-list-head b { font-size: 14px; font-weight: 900; }
+.rank-list-head span { font-size: 11px; font-weight: 800; color: var(--muted); }
+
+/* ---- Week tab: segmented switch ---- */
+.week-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 12px; }
+.week-seg-btn {
+  border: 2px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 14px; padding: 9px 6px; font-family: inherit;
+  font-size: 13.5px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 3px 0 var(--line); line-height: 1.2;
+}
+.week-seg-btn small { display: block; font-size: 9.5px; font-weight: 700; color: var(--muted); margin-top: 1px; }
+.week-seg-btn.is-active { background: var(--blue); border-color: var(--blue-d); color: #fff; box-shadow: 0 3px 0 var(--blue-d); }
+.week-seg-btn.is-active small { color: rgba(255, 255, 255, .85); }
+.week-seg-btn:active { transform: translateY(2px); box-shadow: none; }
+
+/* ---- Week review ---- */
+.review-hero { padding: 13px 14px 12px; }
+.review-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.review-hero-top .q-badge { margin-bottom: 0; }
+.review-tag { font-size: 10.5px; font-weight: 900; color: #A05200; background: var(--orange-l); border-radius: 999px; padding: 2px 8px; }
+.review-hero h2 { margin: 6px 0 4px; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; }
+.review-hero p { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.5; }
+.review-stats { display: flex; gap: 7px; margin-top: 10px; }
+.review-stats > div { flex: 1; text-align: center; background: var(--green-bg); border: 2px solid #D3EEBA; border-radius: 12px; padding: 6px 2px; }
+.review-stats b { display: block; font-size: 18px; font-weight: 900; color: #2C7A1A; line-height: 1.1; }
+.review-stats span { font-size: 10px; font-weight: 800; color: var(--muted); }
+.exam-hero .review-stats > div { background: var(--blue-l); border-color: #A8DDF8; }
+.exam-hero .review-stats b { color: #0A6E9E; }
+
+.review-day-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.review-day-chip {
+  border: 2px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 12px; padding: 7px 9px; font-family: inherit;
+  font-size: 12.5px; font-weight: 900; cursor: pointer; box-shadow: 0 3px 0 var(--line);
+  line-height: 1.15; text-align: left;
+}
+.review-day-chip small { display: block; font-size: 8.5px; font-weight: 700; color: var(--muted); margin-top: 1px; }
+.review-day-chip.is-active { background: var(--green); border-color: var(--green-d); color: #fff; box-shadow: 0 3px 0 var(--green-d); }
+.review-day-chip.is-active small { color: rgba(255, 255, 255, .85); }
+.review-day-chip-grammar.is-active { background: var(--orange); border-color: var(--orange-d); box-shadow: 0 3px 0 var(--orange-d); }
+.review-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.review-day-head h3 { margin: 0; font-size: 14.5px; font-weight: 900; }
+.review-day-head span { font-size: 10.5px; font-weight: 900; color: var(--green-d); background: var(--green-l); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.review-words { display: flex; flex-direction: column; gap: 5px; }
+.rw-row { display: flex; align-items: flex-start; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 8px; background: #FBFDFB; }
+.rw-say {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
+  border: none; background: var(--blue-l); color: #0A76AD; font-size: 14px;
+  cursor: pointer; box-shadow: 0 2px 0 #BFE5F8;
+}
+.rw-say:active { transform: translateY(2px); box-shadow: none; }
+.rw-main { flex: 1; min-width: 0; }
+.rw-top { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.rw-top b { font-size: 15px; }
+.rw-pron { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.rw-tl { font-size: 12.5px; font-weight: 800; color: #8F5D00; line-height: 1.35; }
+.rw-en { font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+.rw-num { flex: 0 0 auto; font-size: 10px; font-weight: 900; color: #B4C2BA; }
+
+.review-grammar { display: flex; flex-direction: column; gap: 8px; }
+.review-grammar-card { border: 2px solid #FFE0A8; border-radius: 13px; padding: 9px 10px; background: #FFFBF1; }
+.rg-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rg-day { font-size: 10px; font-weight: 900; color: #fff; background: var(--orange); border-radius: 999px; padding: 1px 7px; }
+.rg-head b { font-size: 15px; }
+.rg-sub { margin: 2px 0 5px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.rg-rules { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.rg-examples { display: flex; flex-direction: column; gap: 3px; }
+.rg-ex { display: flex; flex-direction: column; }
+.rg-ex b { font-size: 13px; }
+.rg-ex span { font-size: 11.5px; font-weight: 600; color: #43564C; }
+.rg-ex small { color: var(--muted); font-weight: 600; }
+.rg-tips { margin: 6px 0 0; font-size: 11.5px; font-weight: 600; color: #6B5600; line-height: 1.45; }
+
+.review-quiz-card .quiz-top { margin-top: 4px; }
+.review-result-card { box-shadow: none; border: none; padding: 8px 0 0; margin: 0; }
+.weekly-rank-msg { margin: 0 0 8px; font-size: 14px; font-weight: 900; color: #2C7A1A; line-height: 1.4; }
+
+/* ---- bottom nav with 6 items -> compact ---- */
+.bottom-nav-inner { height: var(--nav-h); }
+.nav-btn { font-size: 10px; gap: 1px; padding: 5px 0 3px; }
+.nav-btn .nav-en { font-size: 7.5px; font-weight: 700; color: #A9B8AF; letter-spacing: .02em; line-height: 1; }
+.nav-btn.is-active .nav-en { color: var(--green-d); opacity: .8; }
+.nav-btn .nav-ic { font-size: 19px; }
+
+@media (max-width: 360px) {
+  .ws-day { min-height: 52px; }
+  .ws-day small { display: none; }
+  .week-strip { gap: 3px; }
+  .nav-en { display: none; }
+}
