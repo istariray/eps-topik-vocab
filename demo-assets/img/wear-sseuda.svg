@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cap illustration for 쓰다">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF4E0"/><stop offset="1" stop-color="#FFE2B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="url(#bg)"/>
+  <circle cx="100" cy="104" r="74" fill="#FFFFFF" opacity=".55"/>
+  <!-- cap dome -->
+  <path d="M50 110 q0-58 56-58 q56 0 56 58 z" fill="#1CB0F6" stroke="#1490CC" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M106 52 v58" stroke="#1490CC" stroke-width="4"/>
+  <path d="M76 54 q34 16 34 56" fill="none" stroke="#1490CC" stroke-width="4" opacity=".6"/>
+  <circle cx="106" cy="50" r="6" fill="#FFC800" stroke="#D9A400" stroke-width="3"/>
+  <!-- visor -->
+  <path d="M50 110 h112 q14 0 14 12 q0 10-16 10 H64 q-14 0-14-22z" fill="#1490CC" stroke="#0F76A8" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M156 126 q10 2 12 10" fill="none" stroke="#0F76A8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="106" cy="86" r="12" fill="#FFFFFF" stroke="#1490CC" stroke-width="4"/>
+  <path d="M106 80 v6 l4 4" fill="none" stroke="#1490CC" stroke-width="3" stroke-linecap="round"/>
+  <!-- sparkle -->
+  <path d="M42 56 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z" fill="#FFC800"/>
+</svg>

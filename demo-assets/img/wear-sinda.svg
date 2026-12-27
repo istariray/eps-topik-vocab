@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Shoes illustration for 신다">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAF9DC"/><stop offset="1" stop-color="#D3F2B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="url(#bg)"/>
+  <circle cx="100" cy="104" r="74" fill="#FFFFFF" opacity=".55"/>
+  <!-- back shoe -->
+  <path d="M116 92 q14-4 22 10 l16 26 q4 10-6 14 h-44 q-10 0-10-10 l2-28 q1-9 20-12z" fill="#FF9600" stroke="#D97E00" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M98 132 h52" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <!-- front shoe -->
+  <path d="M46 96 q16-5 24 10 l16 24 q5 10-6 15 H34 q-11 0-11-11 l2-27 q1-9 21-11z" fill="#58CC02" stroke="#46A302" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M20 134 h60" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <path d="M58 100 l-6 18 M72 104 l-4 16 M86 112 l-4 14" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <!-- motion -->
+  <path d="M62 58 q38 8 78 0" fill="none" stroke="#9AA8A0" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+</svg>

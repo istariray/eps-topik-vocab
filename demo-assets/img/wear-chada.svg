@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Wristwatch illustration for 차다">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAF9DC"/><stop offset="1" stop-color="#D3F2B8"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="28" fill="url(#bg)"/>
+  <circle cx="100" cy="104" r="74" fill="#FFFFFF" opacity=".55"/>
+  <!-- straps -->
+  <rect x="80" y="24" width="40" height="48" rx="10" fill="#FF4B4B" stroke="#D93A3A" stroke-width="5"/>
+  <rect x="80" y="128" width="40" height="48" rx="10" fill="#FF4B4B" stroke="#D93A3A" stroke-width="5"/>
+  <path d="M88 34 h24 M88 46 h24 M88 58 h24 M88 150 h24 M88 162 h24 M88 174 h24" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+  <!-- watch body -->
+  <circle cx="100" cy="100" r="44" fill="#FFFFFF" stroke="#1CB0F6" stroke-width="8"/>
+  <circle cx="100" cy="100" r="32" fill="#E7F6FF"/>
+  <path d="M100 78 v22 l16 10" fill="none" stroke="#1490CC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="100" cy="100" r="4" fill="#1490CC"/>
+  <rect x="138" y="92" width="10" height="16" rx="4" fill="#1CB0F6"/>
+  <!-- sparkle -->
+  <path d="M42 50 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z" fill="#FFC800"/>
+</svg>
