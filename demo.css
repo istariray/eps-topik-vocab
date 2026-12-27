@@ -233,6 +233,7 @@ body.hide-rom .rom { display: none !important; }
 .wm-exam { background: var(--blue-l); border-color: #BDE6FF; }
 
 /* ---------------- Roadmap ---------------- */
+#roadmapView { padding-bottom: 70px; }
 .rm-progress-card { padding: 12px 14px; }
 .rm-prog-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 9px; }
 .rm-prog-row div { display: flex; flex-direction: column; align-items: center; gap: 1px; }
@@ -285,6 +286,11 @@ body.hide-rom .rom { display: none !important; }
 .rm-step.is-done .rm-step-state { color: var(--green-d); }
 .rm-step.is-current .rm-step-state { color: var(--orange-d); }
 .rm-locked-card { text-align: center; color: var(--muted); font-size: 12px; font-weight: 700; padding: 13px; background: #F8FBF7; border: 2px dashed #D7E8CE; border-radius: 16px; margin-bottom: 12px; }
+.rm-collapsed { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 10px 12px; margin-bottom: 12px; }
+.rm-collapsed > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.rm-collapsed .rm-unit-tag { align-self: flex-start; margin-bottom: 2px; }
+.rm-collapsed b { font-size: 13.5px; font-weight: 900; }
+.rm-collapsed span:not(.rm-unit-tag) { font-size: 10.5px; color: var(--muted); font-weight: 700; }
 
 /* ---------------- Lesson ---------------- */
 .lesson-head { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }

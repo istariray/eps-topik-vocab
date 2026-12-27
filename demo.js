@@ -734,6 +734,7 @@
       showRom: true,
       progress: {},
       skipWeek0: false,
+      showW0: false,
       wrong: [],
       examHistory: [],
       examDraft: null,
@@ -1015,18 +1016,31 @@
 
     const w0Done = LESSON_ORDER.slice(0, 4).filter(function (id) { return !!state.progress[id]; }).length;
     const w1Done = LESSON_ORDER.slice(4).filter(function (id) { return !!state.progress[id]; }).length;
+    const w0Expanded = !state.skipWeek0 || !!state.showW0;
 
     let html = '';
-    html += '<div class="rm-unit is-w0" id="rmUnitW0">' +
-      '<div class="rm-unit-head">' +
-        '<span class="rm-unit-tag">WEEK 0 · 왕초보 한글 떼기</span>' +
-        '<h2>🔤 Hangul Starter — simulan dito</h2>' +
-        '<p>Katinig (자음) · Patinig (모음) · Batchim (받침) · Bilang (숫자). Kung alam mo na magbasa ng Hangul, laktawan agad!</p>' +
-        '<div class="rm-unit-meta"><span>' + w0Done + ' / 4 tapos' + (state.skipWeek0 ? ' · nilaktawan' : '') + '</span>' +
-          '<button type="button" class="btn btn-ghost btn-sm rm-skip-btn" data-skip-w0>' + (state.skipWeek0 ? '⬇️ Pumunta sa Week 1' : '⏭️ Laktawan → Linggo 1') + '</button></div>' +
-      '</div>' +
-      '<div class="rm-path">' + LESSON_ORDER.slice(0, 4).map(function (id, i) { return rmStepHtml(id, i, false); }).join('') + '</div>' +
-    '</div>';
+    if (w0Expanded) {
+      html += '<div class="rm-unit is-w0" id="rmUnitW0">' +
+        '<div class="rm-unit-head">' +
+          '<span class="rm-unit-tag">WEEK 0 · 왕초보 한글 떼기</span>' +
+          '<h2>🔤 Hangul Starter — simulan dito</h2>' +
+          '<p>Katinig (자음) · Patinig (모음) · Batchim (받침) · Bilang (숫자). Kung alam mo na magbasa ng Hangul, laktawan agad!</p>' +
+          '<div class="rm-unit-meta"><span>' + w0Done + ' / 4 tapos' + (state.skipWeek0 ? ' · nilaktawan' : '') + '</span>' +
+            (state.skipWeek0
+              ? '<button type="button" class="btn btn-ghost btn-sm rm-skip-btn" data-toggle-w0>↑ Itago ang Week 0</button>'
+              : '<button type="button" class="btn btn-ghost btn-sm rm-skip-btn" data-skip-w0>⏭️ Laktawan → Linggo 1</button>') +
+          '</div>' +
+        '</div>' +
+        '<div class="rm-path">' + LESSON_ORDER.slice(0, 4).map(function (id, i) { return rmStepHtml(id, i, false); }).join('') + '</div>' +
+      '</div>';
+    } else {
+      html += '<div class="rm-collapsed" id="rmUnitW0">' +
+        '<div><span class="rm-unit-tag">WEEK 0 · 한글 떼기</span>' +
+          '<b>Nilaktawan ang Week 0' + (w0Done ? ' (' + w0Done + '/4 tapos)' : '') + '</b>' +
+          '<span>Katinig · Patinig · Batchim · Bilang — 4 na aralin</span></div>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-toggle-w0>Ipakita ang Week 0</button>' +
+      '</div>';
+    }
 
     html += '<div class="rm-unit is-w1" id="rmUnitW1">' +
       '<div class="rm-unit-head">' +
@@ -2005,11 +2019,18 @@
     $('roadmapView').addEventListener('click', function (e) {
       if (e.target.closest('[data-skip-w0]')) {
         state.skipWeek0 = true;
+        state.showW0 = false;
         saveState();
         renderRoadmap();
         const w1 = $('rmUnitW1');
         if (w1) scrollToEl(w1);
         showToast('⏭️ Week 0 nilaktawan — simulan ang Araw 1!');
+        return;
+      }
+      if (e.target.closest('[data-toggle-w0]')) {
+        state.showW0 = !state.showW0;
+        saveState();
+        renderRoadmap();
       }
     });
     $('lessonBackBtn').addEventListener('click', closeLesson);
