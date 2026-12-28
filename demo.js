@@ -76,6 +76,26 @@
       '<div class="tb-body"><div class="tb-name">⭐ Teacher Byeol · Paliwanag</div>' +
       '<p class="tb-tl">' + tl + '</p>' + (en ? '<p class="tb-en">' + en + '</p>' : '') + '</div></div>';
   }
+  /* v6.1 — option display (text or picture) + wrong-answer traps (TL/EN) */
+  function optDisplay(q, oi) {
+    if (oi == null || oi < 0) return '<span class="opt-none">(walang sagot)</span>';
+    let s = '';
+    if (q.optionImages && q.optionImages[oi]) s += '<img class="er-opt-img" src="' + q.optionImages[oi] + '" alt="">';
+    s += '<span>' + (q.options && q.options[oi] != null ? q.options[oi] : '') + '</span>';
+    return s;
+  }
+  function trapsHtml(q) {
+    if (!q || !q.traps || !q.traps.length) return '';
+    let h = '<div class="er-traps"><div class="er-traps-head">🪤 오답 함정 3 · Mga bitag sa maling sagot</div><ul>';
+    q.traps.forEach(function (t) {
+      const label = (q.options && q.options[t.i] != null) ? q.options[t.i] : ('Option ' + (t.i + 1));
+      h += '<li><b>' + '①②③④'[t.i] + ' ' + label + '</b>' +
+        '<span class="trap-tl">' + t.tl + '</span>' +
+        '<span class="trap-en">' + t.en + '</span></li>';
+    });
+    h += '</ul></div>';
+    return h;
+  }
 
   /* ============================================================
      STUDENT CODES / LOGIN
@@ -437,6 +457,8 @@
       explainTl: "있어요 (nandito) → <b>-에</b>: 집에 있어요.",
       explainEn: "집에 있어요 = I am at home." }
   };
+  /* v6.1: merge the Full 40-exam question bank + upgraded Mini 10 (same ids override) */
+  if (window.EPS_EXAM_DATA) Object.assign(QUESTIONS, window.EPS_EXAM_DATA);
 
   /* ============================================================
      LESSON DEFINITIONS (slides + quiz)
@@ -658,9 +680,23 @@
   };
 
   const LUNCH_IDS = ['d1-q4', 'd2-q2', 'd3-q4'];
-  const EXAM_FULL_IDS = ['ex-l1', 'ex-l2', 'ex-l3', 'ex-l4', 'ex-l5', 'ex-r1', 'ex-r2', 'ex-r3', 'ex-r4', 'ex-r5'];
-  const EXAM_SECONDS = 600;
+
+  /* ---- v6.1 official exam metadata (from demo-exam-data.js) ---- */
+  const EXAM_META = window.EPS_EXAM_META || {};
+  const EXAM_FULL_IDS = EXAM_META.fullIds || ['ex-r1', 'ex-r2', 'ex-r3', 'ex-r4', 'ex-r5', 'ex-l1', 'ex-l2', 'ex-l3', 'ex-l4', 'ex-l5'];
+  const EXAM_MINI_IDS = EXAM_META.miniIds || ['ex-r1', 'ex-r2', 'ex-r3', 'ex-r4', 'ex-r5', 'ex-l1', 'ex-l2', 'ex-l3', 'ex-l4', 'ex-l5'];
+  const EXAM_FULL_SECONDS = EXAM_META.fullSeconds || 3000;
+  const EXAM_MINI_SECONDS = EXAM_META.miniSeconds || 750;
+  const PASS_MANUF = EXAM_META.passManuf || 60;
+  const PASS_OTHER = EXAM_META.passOther || 45;
+  const CLINIC_DATA = EXAM_META.clinic || [];
   const SPECIAL_LECTURE_IDS = ['d2-q2', 'd3-q2', 'd2-q3', 'd1-q5', 'ex-l3'];
+
+  /* Official score: 100-point scale and 200-point conversion */
+  function score100Of(correct, total) { return Math.round(correct / Math.max(1, total) * 100); }
+  function entry100(e) { if (!e) return 0; if (e.score100 != null) return e.score100; return Math.round((e.score || 0) / 2); }
+  function entry200(e) { if (!e) return 0; if (e.score200 != null) return e.score200; return (e.score || 0); }
+  function modeLabel(mode) { return mode === 'full40' ? 'Full 40' : (mode === 'mini' ? 'Mini 10' : (mode === 'weak' ? 'Weak only' : 'Exam')); }
 
   /* ============================================================
      RANKING / TEACHER MOCK DATA
@@ -690,34 +726,40 @@
     return shown + '***' + (initial ? ' ' + initial : '');
   }
 
+  /* v6.1: scores on the official 100-point scale (200-point conversion shown alongside) */
   const ROSTER = [
-    { code: null, name: 'Maria S.', batch: 'Batch A', emoji: '👩', present: true, lastSeen: 'Ngayon', score: 170, prev: 140, weak: '문법 · -에/-에서' },
-    { code: null, name: 'Juan P.', batch: 'Batch A', emoji: '🧑', present: true, lastSeen: 'Ngayon', score: 160, prev: 150, weak: '어휘 · 착용 동사' },
-    { code: null, name: 'Angelo G.', batch: 'Batch A', emoji: '👦', present: false, lastSeen: '2 araw ang nakalipas', score: 120, prev: 110, weak: '어휘 · 착용 동사' },
-    { code: null, name: 'Rosa D.', batch: 'Batch A', emoji: '👧', present: true, lastSeen: 'Ngayon', score: 140, prev: 130, weak: '문법 · -아요/-어요' },
-    { code: null, name: 'Jose M.', batch: 'Batch A', emoji: '🧑', present: false, lastSeen: 'Kahapon', score: 110, prev: 105, weak: '듣기 · 장소' },
-    { code: null, name: 'Karla L.', batch: 'Batch A', emoji: '👩‍🦱', present: true, lastSeen: 'Ngayon', score: 150, prev: 120, weak: '문법 · -에/-에서' },
-    { code: 'GDI-EMILY', name: 'Emily A.', batch: 'Batch A', emoji: '👩', present: true, lastSeen: 'Ngayon', score: 130, prev: 100, weak: '어휘 · 착용 동사' },
-    { code: null, name: 'Carlo R.', batch: 'Batch B', emoji: '👦', present: true, lastSeen: 'Ngayon', score: 145, prev: 135, weak: '문법 · -아요/-어요' },
-    { code: null, name: 'Mika T.', batch: 'Batch B', emoji: '👩', present: true, lastSeen: 'Ngayon', score: 135, prev: 125, weak: '어휘 · 착용 동사' },
-    { code: null, name: 'Nina V.', batch: 'Batch B', emoji: '👨', present: false, lastSeen: '3 araw ang nakalipas', score: 100, prev: 100, weak: '듣기 · 장소' },
-    { code: null, name: 'Paolo B.', batch: 'Batch B', emoji: '🧑', present: true, lastSeen: 'Ngayon', score: 125, prev: 100, weak: '문법 · -에/-에서' },
-    { code: null, name: 'Jenny C.', batch: 'Batch B', emoji: '👧', present: true, lastSeen: 'Ngayon', score: 165, prev: 90, weak: '어휘 · 착용 동사' },
-    { code: 'GDI-RM', name: 'RM', batch: 'Batch B', emoji: '🧑', present: true, lastSeen: 'Ngayon', score: 120, prev: 110, weak: '문법 · -아요/-어요' },
-    { code: null, name: 'Danny H.', batch: 'Batch B', emoji: '👨', present: false, lastSeen: '4 araw ang nakalipas', score: 95, prev: 95, weak: '문법 · -아요/-어요' }
+    { code: null, name: 'Maria S.', batch: 'Batch A', emoji: '👩', present: true, lastSeen: 'Ngayon', score: 85, prev: 70, weak: '듣기 · 응답 고르기' },
+    { code: null, name: 'Juan P.', batch: 'Batch A', emoji: '🧑', present: true, lastSeen: 'Ngayon', score: 80, prev: 75, weak: '읽기 · 연결어미' },
+    { code: null, name: 'Angelo G.', batch: 'Batch A', emoji: '👦', present: false, lastSeen: '2 araw ang nakalipas', score: 60, prev: 55, weak: '듣기 · 숫자·날짜' },
+    { code: null, name: 'Rosa D.', batch: 'Batch A', emoji: '👧', present: true, lastSeen: 'Ngayon', score: 70, prev: 65, weak: '읽기 · 내용 일치' },
+    { code: null, name: 'Jose M.', batch: 'Batch A', emoji: '🧑', present: false, lastSeen: 'Kahapon', score: 55, prev: 52, weak: '듣기 · 소리 구별' },
+    { code: null, name: 'Karla L.', batch: 'Batch A', emoji: '👩‍🦱', present: true, lastSeen: 'Ngayon', score: 75, prev: 60, weak: '읽기 · 연결어미' },
+    { code: 'GDI-EMILY', name: 'Emily A.', batch: 'Batch A', emoji: '👩', present: true, lastSeen: 'Ngayon', score: 65, prev: 50, weak: '듣기 · 숫자·날짜' },
+    { code: null, name: 'Carlo R.', batch: 'Batch B', emoji: '👦', present: true, lastSeen: 'Ngayon', score: 72, prev: 67, weak: '읽기 · 실용자료' },
+    { code: null, name: 'Mika T.', batch: 'Batch B', emoji: '👩', present: true, lastSeen: 'Ngayon', score: 68, prev: 62, weak: '듣기 · 응답 고르기' },
+    { code: null, name: 'Nina V.', batch: 'Batch B', emoji: '👨', present: false, lastSeen: '3 araw ang nakalipas', score: 50, prev: 50, weak: '읽기 · 산업안전' },
+    { code: null, name: 'Paolo B.', batch: 'Batch B', emoji: '🧑', present: true, lastSeen: 'Ngayon', score: 62, prev: 50, weak: '읽기 · 연결어미' },
+    { code: null, name: 'Jenny C.', batch: 'Batch B', emoji: '👧', present: true, lastSeen: 'Ngayon', score: 82, prev: 45, weak: '듣기 · 숫자·날짜' },
+    { code: 'GDI-RM', name: 'RM', batch: 'Batch B', emoji: '🧑', present: true, lastSeen: 'Ngayon', score: 60, prev: 55, weak: '듣기 · 응답 고르기' },
+    { code: null, name: 'Danny H.', batch: 'Batch B', emoji: '👨', present: false, lastSeen: '4 araw ang nakalipas', score: 48, prev: 48, weak: '읽기 · 내용 일치' }
   ];
-  const TOP_WRONG = [
-    { label: '껴요 (장갑을 끼다)', cat: '어휘 · 착용 동사', wrong: 24 },
-    { label: '공장에서 일해요 (-에서)', cat: '문법 · -에/-에서', wrong: 19 },
-    { label: '써요 (모자를 쓰다)', cat: '어휘 · 착용 동사', wrong: 16 },
-    { label: '와요 (오다 + -아요)', cat: '문법 · -아요/-어요', wrong: 13 },
-    { label: '식당에서 먹어요 (듣기)', cat: '듣기 · 장소', wrong: 11 }
-  ];
-  const WEAK_TYPES = {
-    A: [{ cat: '어휘 · 착용 동사', pct: 38 }, { cat: '문법 · -에/-에서', pct: 26 }, { cat: '문법 · -아요/-어요', pct: 24 }, { cat: '듣기 · 장소', pct: 12 }],
-    B: [{ cat: '어휘 · 착용 동사', pct: 33 }, { cat: '문법 · -에/-에서', pct: 30 }, { cat: '문법 · -아요/-어요', pct: 20 }, { cat: '듣기 · 장소', pct: 17 }],
-    ALL: [{ cat: '어휘 · 착용 동사', pct: 36 }, { cat: '문법 · -에/-에서', pct: 28 }, { cat: '문법 · -아요/-어요', pct: 22 }, { cat: '듣기 · 장소', pct: 14 }]
+  /* Wrong-Answer Clinic Day source list (class-wide most-missed Full 40 items) */
+  const TOP_WRONG = CLINIC_DATA.length
+    ? CLINIC_DATA.map(function (c) {
+        const q = QUESTIONS[c.qid] || {};
+        return { qid: c.qid, label: c.label, cat: q.cat || '실전 40문항', wrong: c.wrong };
+      })
+    : [
+        { label: '껴요 (장갑을 끼다)', cat: '어휘 · 착용 동사', wrong: 24 },
+        { label: '공장에서 일해요 (-에서)', cat: '문법 · -에/-에서', wrong: 19 }
+      ];
+  const WEAK_TYPES = EXAM_META.weakTypes || {
+    A: [{ cat: '듣기 · 응답 고르기', pct: 31 }, { cat: '읽기 · 연결어미', pct: 24 }],
+    B: [{ cat: '듣기 · 숫자·날짜', pct: 27 }, { cat: '읽기 · 연결어미', pct: 25 }],
+    ALL: [{ cat: '듣기 · 응답 고르기', pct: 27 }, { cat: '읽기 · 연결어미', pct: 24 }]
   };
+  let clinicSize = 10;
+  let clinicSetIds = [];
 
   /* ============================================================
      STATE
@@ -911,7 +953,7 @@
     document.querySelectorAll('#bottomNav .nav-btn').forEach(function (b) {
       b.classList.toggle('is-active', b.dataset.go === tab);
     });
-    if (tab !== 'exam') clearExamTimer();
+    if (tab !== 'exam') { clearExamTimer(); stopExamAudio(); }
     if (tab === 'today') { updateTodayStatus(); }
     if (tab === 'roadmap') { if ($('lessonView').hidden) renderRoadmap(); }
     if (tab === 'exam') {
@@ -962,7 +1004,7 @@
     const doneCount = LESSON_ORDER.filter(function (id) { return !!state.progress[id]; }).length;
     const last = state.examHistory.length ? state.examHistory[state.examHistory.length - 1] : null;
     $('hsLessons').textContent = '📘 ' + doneCount + ' / ' + LESSON_ORDER.length + ' aralin';
-    $('hsExam').textContent = last ? '📝 ' + last.score + ' / 200' : '📝 Wala pang exam';
+    $('hsExam').textContent = last ? '📝 ' + entry100(last) + ' / 100 (' + entry200(last) + ' / 200)' : '📝 Wala pang exam';
     $('hsReview').textContent = '🔁 ' + state.wrong.length + ' mali';
     const lunchEl = $('lunchStatus');
     if (state.lunchDate === todayKey()) {
@@ -974,8 +1016,10 @@
     }
     const exEl = $('examStatus');
     if (last) {
-      exEl.textContent = 'Huling exam: ' + last.score + ' / 200 · ' + last.date + (last.score >= 80 ? ' · PASADO ✓' : '');
-      exEl.classList.toggle('is-ok', last.score >= 80);
+      const s100 = entry100(last), s200 = entry200(last);
+      const okM = s100 >= PASS_MANUF, okO = s100 >= PASS_OTHER;
+      exEl.textContent = 'Huling exam: ' + s100 + ' / 100 (' + s200 + ' / 200) · ' + last.date + (okM ? ' · 제조업 하한 ✓' : (okO ? ' · 45 하한 ✓' : ''));
+      exEl.classList.toggle('is-ok', okO || okM);
     } else {
       exEl.textContent = 'Wala pang exam na natapos.';
       exEl.classList.remove('is-ok');
@@ -1121,12 +1165,16 @@
         html += '<span class="q-badge' + (q.type === 'block' ? ' is-block' : '') + '">' + esc(q.cat) + (q.type === 'block' ? ' · BLOCK BUO' : ' · 4-CHOICE') + '</span>';
         html += '<h2 class="q-text">' + q.promptTl + '</h2>';
         html += '<p class="q-en">' + q.promptEn + '</p>';
+        if (q.passage) html += '<div class="q-passage">' + q.passage + '</div>';
         if (q.image) html += '<img class="q-image" src="' + q.image + '" alt="question illustration">';
         if (q.audioKey) html += '<div class="q-audio-row"><button type="button" class="spk-btn" data-audio="' + q.audioKey + '">🔊 Pakinggan</button></div>';
         if (q.type === 'choice') {
-          html += '<div class="options">';
+          html += '<div class="options' + (q.optionImages ? ' is-pics' : '') + '">';
           this.order.forEach(function (oi, k) {
-            html += '<button type="button" class="option" data-opt="' + oi + '"><span class="opt-key">' + 'ABCD'[k] + '</span><span>' + q.options[oi] + '</span></button>';
+            const lbl = q.optionImages
+              ? ('<img class="opt-img" src="' + q.optionImages[oi] + '" alt=""><span class="opt-label">' + q.options[oi] + '</span>')
+              : ('<span>' + q.options[oi] + '</span>');
+            html += '<button type="button" class="option" data-opt="' + oi + '"><span class="opt-key">' + '①②③④'[k] + '</span>' + lbl + '</button>';
           });
           html += '</div>';
         } else {
@@ -1219,9 +1267,9 @@
         } else {
           this.wrongIds.push(q.id || q._id);
           fb.className = 'runner-feedback is-no';
-          fb.innerHTML = '❌ <b>Mali.</b> Tamang sagot: <b>' + esc(correctText(q)) + '</b>';
+          fb.innerHTML = '❌ <b>Mali.</b> Tamang sagot: <b>' + correctText(q) + '</b>';
           fb.hidden = false;
-          if (tb) { tb.hidden = false; tb.innerHTML = teacherBubble(q.explainTl, q.explainEn); }
+          if (tb) { tb.hidden = false; tb.innerHTML = teacherBubble(q.explainTl, q.explainEn) + trapsHtml(q); }
           addWrong(q.id || q._id, yourText);
         }
         if (nextBtn) {
@@ -1466,10 +1514,18 @@
      ============================================================ */
   function audioRowFor(q) {
     if (!q.audioKey) return '';
-    let html = '<div class="er-audio-row"><button type="button" class="spk-btn spk-mini" data-audio="' + q.audioKey + '">🔊 Pakinggan</button>' +
-      '<button type="button" class="slow-btn" data-audio="' + q.audioKey + '" data-rate="0.8">🐢 0.8x mabagal</button></div>';
+    let html;
+    if (q.optionAudio && q.optionAudio.length) {
+      html = '<div class="er-audio-row"><button type="button" class="spk-btn spk-mini" data-exam-seq="' + q.id + '" data-rate="1">🔊 Pakinggan (tanong + ①~④)</button>' +
+        '<button type="button" class="slow-btn" data-exam-seq="' + q.id + '" data-rate="0.8">🐢 0.8x mabagal</button></div>';
+    } else {
+      html = '<div class="er-audio-row"><button type="button" class="spk-btn spk-mini" data-audio="' + q.audioKey + '">🔊 Pakinggan</button>' +
+        '<button type="button" class="slow-btn" data-audio="' + q.audioKey + '" data-rate="0.8">🐢 0.8x mabagal</button></div>';
+    }
     if (q.scriptKo) {
-      html += '<div class="er-script"><b>🎧 ' + esc(q.scriptKo) + '</b><span>' + esc(q.scriptTl) + '</span></div>';
+      html += '<div class="er-script"><b>🎧 ' + esc(q.scriptKo).replace(/\n/g, '<br>') + '</b>' +
+        '<span>' + esc(q.scriptTl || '') + '</span>' +
+        (q.scriptEn ? '<span class="er-script-en">' + esc(q.scriptEn) + '</span>' : '') + '</div>';
     }
     return html;
   }
@@ -1478,9 +1534,11 @@
       '<div class="ri-head"><span class="q-badge">' + esc(q.cat) + '</span><span class="ri-when">' + (w.at ? new Date(w.at).toLocaleDateString('en-CA') : '') + '</span></div>' +
       '<p class="ri-prompt">' + q.promptTl + '</p>' +
       '<p class="ri-prompt-en">' + q.promptEn + '</p>' +
-      '<div class="ri-answer"><span class="ri-your">Sagot mo: ' + esc(w.your || '(walang sagot)') + '</span><span class="ri-correct">Tama: ' + esc(correctText(q)) + '</span></div>' +
+      (q.passage ? '<div class="q-passage">' + q.passage + '</div>' : '') +
+      (q.image ? '<img class="q-image ri-img" src="' + q.image + '" alt="">' : '') +
+      '<div class="ri-answer"><span class="ri-your">Sagot mo: ' + (w.your || '(walang sagot)') + '</span><span class="ri-correct">Tama: ' + correctText(q) + '</span></div>' +
       audioRowFor(q) +
-      teacherBubble(q.explainTl, q.explainEn) +
+      teacherBubble(q.explainTl, q.explainEn) + trapsHtml(q) +
       '<div class="ri-actions">' +
         '<button type="button" class="btn btn-primary btn-sm" data-review-retry="' + w.qid + '">🔁 Ulitin</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-review-remove="' + w.qid + '">✓ Alam ko na</button>' +
@@ -1506,11 +1564,55 @@
   }
 
   /* ============================================================
-     UBT MOCK EXAM
+     UBT MOCK EXAM · v6.1
+     - Full 40 (Reading 1–20 → Listening 21–40) · 50:00
+     - Weekly Mini 10 (Reading 1–5 + Listening 21–25) · 12:30
+     - Weak-only retry
+     Official scoring: 100 pts (2.5 pts/item in 40) + 200-pt conversion.
+     Pass floor: Manufacturing 60/100 (=120/200) · Other industries 45/100 (=90/200)
      ============================================================ */
   let examTimerId = null;
+  let examAudioToken = 0;
+  let examAudioEl = null;
+  let examAudioTimer = null;
+  let examAudioPlaying = false;
+
   function clearExamTimer() {
     if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+  }
+  function stopExamAudio() {
+    examAudioToken++;
+    examAudioPlaying = false;
+    if (examAudioTimer) { clearTimeout(examAudioTimer); examAudioTimer = null; }
+    if (examAudioEl) { try { examAudioEl.pause(); } catch (e) { /* noop */ } examAudioEl = null; }
+    if (sharedAudio) { try { sharedAudio.pause(); } catch (e) { /* noop */ } }
+    document.querySelectorAll('#examQuestion .option.is-speaking').forEach(function (el) { el.classList.remove('is-speaking'); });
+    document.querySelectorAll('[data-exam-seq].is-playing').forEach(function (el) { el.classList.remove('is-playing'); });
+    updateExamNavState();
+    updateExamAudioUi();
+  }
+  function examLockedBack(d, q) {
+    return !!(d && (d.mode === 'full40' || d.mode === 'mini') && q && q.kind === 'listening');
+  }
+  function updateExamNavState() {
+    const d = state && state.examDraft;
+    if (!d || !$('examPlay') || $('examPlay').hidden) return;
+    const q = QUESTIONS[d.qids[d.idx]];
+    const lockedBack = examLockedBack(d, q);
+    const prev = $('examPrevBtn'), next = $('examNextBtn');
+    if (prev) {
+      prev.disabled = d.idx === 0 || lockedBack || examAudioPlaying;
+      prev.textContent = lockedBack ? '🔒 Naka-lock sa reading' : '← Balik';
+    }
+    if (next) {
+      next.disabled = examAudioPlaying;
+      const nextQ = d.idx < d.total - 1 ? QUESTIONS[d.qids[d.idx + 1]] : null;
+      if (d.idx === d.total - 1) next.textContent = 'Isumite ang sagot ✓';
+      else if (q && q.kind === 'reading' && nextQ && nextQ.kind === 'listening') next.textContent = '🎧 Simulan ang pakikinig →';
+      else next.textContent = 'Susunod →';
+    }
+    const dots = $('examDots');
+    if (dots) dots.classList.toggle('is-many', d.total > 20);
   }
   function startExamTimer() {
     clearExamTimer();
@@ -1536,18 +1638,19 @@
     $('examResult').hidden = true;
     const d = state.examDraft;
     $('examResumeBtn').hidden = !d;
-    if (d) $('examResumeBtn').textContent = '⏸ Ituloy ang hindi natapos na exam (' + (d.idx + 1) + ' / ' + d.total + ')';
-    const hist = state.examHistory.slice(-5).reverse();
+    if (d) $('examResumeBtn').textContent = '⏸ Ituloy ang exam (' + (d.idx + 1) + ' / ' + d.total + ' · ' + modeLabel(d.mode) + ')';
+    const hist = state.examHistory.slice(-6).reverse();
     $('examIntroHistory').textContent = hist.length
-      ? ('Huling score: ' + hist[0].score + ' / 200 · ' + hist.length + ' attempt' + (hist.length > 1 ? 's' : ''))
-      : 'Wala pang attempt. Simulan ang unang mock exam!';
+      ? ('Huling score: ' + entry100(hist[0]) + ' / 100 (' + entry200(hist[0]) + ' / 200) · ' + hist.length + ' recent attempt' + (hist.length > 1 ? 's' : ''))
+      : 'Wala pang attempt. Simulan ang Full 40 (50:00) o ang Mini 10 (12:30)!';
     let html = '';
     if (state.lastExamResult) {
-      html += '<button type="button" class="btn btn-ghost btn-block" id="examLastResultBtn" style="margin-top:8px">📊 Tingnan ang huling resulta (' + state.lastExamResult.score + ' / 200)</button>';
+      html += '<button type="button" class="btn btn-ghost btn-block" id="examLastResultBtn" style="margin-top:8px">📊 Tingnan ang huling resulta (' + entry100(state.lastExamResult) + '/100 · ' + entry200(state.lastExamResult) + '/200)</button>';
     }
     if (hist.length) {
       html += '<div class="exam-history-mini">' + hist.map(function (h) {
-        return '<div class="eh-row"><span>' + h.date + ' · ' + h.correct + '/' + h.total + (h.mode === 'weak' ? ' · weak' : '') + '</span><b class="' + (h.score >= 80 ? 'is-pass' : 'is-fail') + '">' + h.score + ' / 200</b></div>';
+        const s100 = entry100(h), s200 = entry200(h);
+        return '<div class="eh-row"><span>' + h.date + ' · ' + h.correct + '/' + h.total + ' · ' + modeLabel(h.mode) + '</span><b class="' + (s100 >= PASS_MANUF ? 'is-pass' : (s100 >= PASS_OTHER ? 'is-pass-other' : 'is-fail')) + '">' + s100 + '/100 · ' + s200 + '/200</b></div>';
       }).join('') + '</div>';
     }
     $('examHistoryBox').innerHTML = html;
@@ -1556,23 +1659,29 @@
     if (!state) return;
     let qids;
     let seconds;
+    let examMode = mode;
     if (mode === 'weak') {
       const src = entry || state.lastExamResult;
-      if (!src) { showToast('Wala pang exam result.'); return; }
+      if (!src || !src.qids) { showToast('Wala pang exam result.'); return; }
       qids = src.qids.filter(function (qid) { return src.answers[qid] !== QUESTIONS[qid].answer; });
       if (!qids.length) { showToast('Walang mali — perfect ka na! 🎉'); return; }
-      seconds = Math.max(120, qids.length * 60);
+      seconds = Math.max(120, Math.round(qids.length * 75));
+    } else if (mode === 'mini') {
+      qids = EXAM_MINI_IDS.slice();
+      seconds = EXAM_MINI_SECONDS;
     } else {
+      examMode = 'full40';
       qids = EXAM_FULL_IDS.slice();
-      seconds = EXAM_SECONDS;
+      seconds = EXAM_FULL_SECONDS;
     }
     const orders = {};
     const answers = {};
     qids.forEach(function (qid) {
-      orders[qid] = shuffleArr(QUESTIONS[qid].options.map(function (_, i) { return i; }));
+      orders[qid] = QUESTIONS[qid].options.map(function (_, i) { return i; });
       answers[qid] = null;
     });
-    state.examDraft = { mode: mode, qids: qids, total: qids.length, orders: orders, answers: answers, idx: 0, remaining: seconds, totalSeconds: seconds, plays: {}, startedAt: Date.now() };
+    stopExamAudio();
+    state.examDraft = { mode: examMode, qids: qids, total: qids.length, orders: orders, answers: answers, idx: 0, remaining: seconds, totalSeconds: seconds, plays: {}, startedAt: Date.now() };
     saveState();
     showExamPlay();
     window.scrollTo(0, 0);
@@ -1587,37 +1696,61 @@
   function renderExamQuestion() {
     const d = state && state.examDraft;
     if (!d) return;
+    stopExamAudio();
     const qid = d.qids[d.idx];
     const q = QUESTIONS[qid];
     const timer = $('examTimer');
     timer.textContent = '⏱ ' + fmtTime(d.remaining);
     timer.classList.toggle('is-low', d.remaining <= 60);
     $('examProgress').textContent = (d.idx + 1) + ' / ' + d.total;
-    $('examBarMode').textContent = d.mode === 'weak' ? 'WEAK ONLY' : 'UBT · 200점';
+    $('examBarMode').textContent = d.mode === 'weak' ? 'WEAK ONLY' : (d.mode === 'mini' ? 'MINI 10 · 12:30' : 'FULL 40 · 50:00');
     let dots = '';
     d.qids.forEach(function (id, i) {
       const answered = d.answers[id] != null;
-      dots += '<span class="exam-dot' + (i === d.idx ? ' is-now' : (answered ? ' is-done' : '')) + '"></span>';
+      const kind = QUESTIONS[id].kind === 'listening' ? 'listening' : 'reading';
+      dots += '<span class="exam-dot ' + kind + (i === d.idx ? ' is-now' : (answered ? ' is-done' : '')) + '"></span>';
     });
     $('examDots').innerHTML = dots;
+    $('examDots').classList.toggle('is-many', d.total > 20);
     const isList = q.kind === 'listening';
+    const hasOptAudio = !!(q.optionAudio && q.optionAudio.length === 4);
+    const optClass = (q.optionImages ? ' is-pics' : '') + (q.hideOptionText ? ' is-audio-opts' : '');
     let html = '';
-    html += '<div class="exam-q-top"><span class="exam-kind ' + (isList ? 'listening' : 'reading') + '">' + (isList ? '🎧 듣기 · LISTENING' : '📖 읽기 · READING') + '</span><span class="exam-q-cat">' + esc(q.cat) + '</span></div>';
+    html += '<div class="exam-q-top">' +
+      '<span class="exam-q-no">No. ' + (q.num || (d.idx + 1)) + '</span>' +
+      '<span class="exam-kind ' + (isList ? 'listening' : 'reading') + '">' + (isList ? '🎧 듣기 · LISTENING' : '📖 읽기 · READING') + '</span>' +
+      '<span class="exam-q-cat">' + esc(q.cat) + '</span></div>';
     html += '<h2 class="exam-prompt">' + q.promptTl + '</h2>';
     html += '<p class="exam-prompt-en">' + q.promptEn + '</p>';
+    if (q.passage) html += '<div class="exam-passage">' + q.passage + '</div>';
+    if (q.image) html += '<img class="exam-q-img" src="' + q.image + '" alt="illustration">';
     if (isList) {
-      html += '<div class="exam-audio-box"><button type="button" class="exam-audio-btn" data-exam-play>🔊 Pakinggan</button><span class="exam-audio-left" data-exam-left></span></div>';
+      html += '<div class="exam-audio-box"><button type="button" class="exam-audio-btn" data-exam-play>🔊 Pakinggan</button><span class="exam-audio-left" data-exam-left></span>';
+      if (hasOptAudio) html += '<p class="exam-audio-hint">🎧 Ang tanong at ang apat na pagpipilian (①~④) ay babasahin isa-isa. Isang pindot = isang buong play.</p>';
+      html += '</div>';
     }
-    html += '<div class="options">';
+    html += '<div class="options' + optClass + '">';
     d.orders[qid].forEach(function (oi, k) {
       const sel = d.answers[qid] === oi;
-      html += '<button type="button" class="option' + (sel ? ' is-selected' : '') + '" data-exam-opt="' + oi + '"><span class="opt-key">' + 'ABCD'[k] + '</span><span>' + q.options[oi] + '</span></button>';
+      let body;
+      if (q.optionImages) body = '<img class="opt-img" src="' + q.optionImages[oi] + '" alt="pagpipilian ' + (k + 1) + '">';
+      else if (q.hideOptionText) body = '<span class="opt-audio-only">🔊 Pakinggan ang pagpipilian ' + '①②③④'[k] + '</span>';
+      else body = '<span>' + q.options[oi] + '</span>';
+      html += '<button type="button" class="option' + (sel ? ' is-selected' : '') + (q.hideOptionText ? ' is-audio-only' : '') + '" data-exam-opt="' + oi + '"><span class="opt-key">' + '①②③④'[k] + '</span>' + body + '</button>';
     });
     html += '</div>';
     $('examQuestion').innerHTML = html;
-    $('examPrevBtn').disabled = d.idx === 0;
-    $('examNextBtn').textContent = d.idx === d.total - 1 ? 'Isumite ang sagot ✓' : 'Susunod →';
     $('examWarn').hidden = true;
+    const nextQ = d.idx < d.total - 1 ? QUESTIONS[d.qids[d.idx + 1]] : null;
+    if (!isList && nextQ && nextQ.kind === 'listening' && (d.mode === 'full40' || d.mode === 'mini')) {
+      $('examWarn').hidden = false;
+      $('examWarn').textContent = '⚠️ Kapag lumipat ka sa listening, hindi na makakabalik sa reading (tulad ng totoong UBT).';
+    }
+    if (examLockedBack(d, q)) {
+      $('examWarn').hidden = false;
+      $('examWarn').textContent = '🔒 Listening section — naka-lock na ang reading part.';
+    }
+    updateExamNavState();
     updateExamAudioUi();
   }
   function updateExamAudioUi() {
@@ -1629,15 +1762,78 @@
     if (!btn || !leftEl) return;
     const used = d.plays[qid] || 0;
     const left = Math.max(0, 2 - used);
-    btn.disabled = left <= 0;
+    if (examAudioPlaying) {
+      btn.disabled = true;
+      btn.textContent = '🔊 Tumutugtog…';
+    } else if (left <= 0) {
+      btn.disabled = true;
+      btn.textContent = '✅ Replay tapos (2 / 2)';
+    } else {
+      btn.disabled = false;
+      btn.textContent = '🔊 Pakinggan (' + (used + 1) + ' / 2)';
+    }
     leftEl.textContent = left > 0
       ? ('Pwede pang pakinggan: ' + left + ' / 2')
       : 'Wala nang play — 2 beses lang sa exam mode. (Script: pagkatapos i-submit)';
+  }
+  /* Play the question track, then (29–33 type) each ①~④ choice track in order. */
+  function playListeningSequence(qid, rate, opts) {
+    opts = opts || {};
+    const q = QUESTIONS[qid];
+    if (!q || !q.audioKey) return;
+    const token = ++examAudioToken;
+    if (examAudioTimer) { clearTimeout(examAudioTimer); examAudioTimer = null; }
+    if (examAudioEl) { try { examAudioEl.pause(); } catch (e) { /* noop */ } examAudioEl = null; }
+    if (sharedAudio) { try { sharedAudio.pause(); } catch (e) { /* noop */ } }
+    const tracks = [{ key: q.audioKey, opt: null }];
+    if (q.optionAudio && q.optionAudio.length) {
+      q.optionAudio.forEach(function (k, i) { tracks.push({ key: k, opt: i }); });
+    }
+    if (!opts.review) {
+      examAudioPlaying = true;
+      updateExamNavState();
+      updateExamAudioUi();
+    }
+    if (opts.btn) opts.btn.classList.add('is-playing');
+    function clearHighlight() {
+      document.querySelectorAll('#examQuestion .option.is-speaking').forEach(function (el) { el.classList.remove('is-speaking'); });
+    }
+    function finish() {
+      clearHighlight();
+      if (examAudioPlaying) { examAudioPlaying = false; updateExamNavState(); updateExamAudioUi(); }
+      if (opts.btn) opts.btn.classList.remove('is-playing');
+    }
+    function playAt(i) {
+      if (token !== examAudioToken) return;
+      if (i >= tracks.length) { finish(); return; }
+      const tr = tracks[i];
+      clearHighlight();
+      if (tr.opt != null) {
+        const ob = document.querySelector('#examQuestion .option[data-exam-opt="' + tr.opt + '"]');
+        if (ob) ob.classList.add('is-speaking');
+      }
+      const a = new Audio('demo-assets/audio/' + tr.key + '.mp3');
+      try { a.playbackRate = rate || 1; } catch (e) { /* noop */ }
+      examAudioEl = a;
+      let advanced = false;
+      function next() {
+        if (advanced) return;
+        advanced = true;
+        if (token !== examAudioToken) return;
+        examAudioTimer = setTimeout(function () { playAt(i + 1); }, 420);
+      }
+      a.addEventListener('ended', next);
+      a.addEventListener('error', next);
+      const p = a.play();
+      if (p && p.catch) p.catch(function () { next(); });
+    }
+    playAt(0);
   }
   function submitExam(auto) {
     const d = state && state.examDraft;
     if (!d) return;
     clearExamTimer();
+    stopExamAudio();
     let correct = 0;
     const wrong = [];
     d.qids.forEach(function (qid) {
@@ -1647,7 +1843,8 @@
       else wrong.push({ qid: qid, a: a });
     });
     const total = d.total;
-    const score = Math.round(correct / total * 200);
+    const s100 = score100Of(correct, total);
+    const s200 = s100 * 2;
     const weakMap = {};
     wrong.forEach(function (w) {
       const cat = QUESTIONS[w.qid].cat;
@@ -1658,16 +1855,16 @@
       id: 'ex-' + Date.now(),
       date: todayKey(),
       iso: new Date().toISOString(),
-      score: score, correct: correct, total: total, mode: d.mode,
+      score: s200, score100: s100, score200: s200, correct: correct, total: total, mode: d.mode,
       qids: d.qids.slice(), answers: Object.assign({}, d.answers), weak: weak, auto: !!auto
     };
     wrong.forEach(function (w) {
       const q = QUESTIONS[w.qid];
       addWrong(w.qid, w.a == null ? '(walang sagot)' : q.options[w.a]);
     });
-    const xpGain = correct * 5 + (score >= 80 ? 20 : 0);
+    const xpGain = correct * 5 + (s100 >= PASS_MANUF ? 20 : 0);
     state.xp += xpGain;
-    state.examHistory.push({ date: entry.date, iso: entry.iso, score: score, correct: correct, total: total, mode: d.mode, weak: weak });
+    state.examHistory.push({ date: entry.date, iso: entry.iso, score: s200, score100: s100, score200: s200, correct: correct, total: total, mode: d.mode, weak: weak });
     if (state.examHistory.length > 20) state.examHistory = state.examHistory.slice(-20);
     state.lastExamResult = entry;
     state.examDraft = null;
@@ -1682,80 +1879,109 @@
     $('examPlay').hidden = true;
     $('examResult').hidden = false;
     $('examResult').innerHTML = renderExamResultHtml(entry);
-    if (xpGain != null) showToast('📝 ' + entry.score + ' / 200 · +' + xpGain + ' XP');
+    if (xpGain != null) showToast('📝 ' + entry100(entry) + ' / 100 (' + entry200(entry) + ' / 200) · +' + xpGain + ' XP');
     window.scrollTo(0, 0);
   }
   function scoreChartSvg(hist) {
     const pts = hist.slice(-8);
-    const W = 320, H = 160, pl = 34, pr = 14, pt = 18, pb = 26;
+    const W = 320, H = 160, pl = 38, pr = 14, pt = 18, pb = 26;
     const iw = W - pl - pr, ih = H - pt - pb;
     const n = pts.length;
     function px(i) { return n === 1 ? pl + iw / 2 : pl + (i * iw / (n - 1)); }
     function py(s) { return pt + (1 - Math.min(200, Math.max(0, s)) / 200) * ih; }
     let s = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Score growth chart">';
-    [0, 80, 200].forEach(function (v) {
+    [0, 90, 120, 200].forEach(function (v) {
       const yy = py(v);
-      s += '<line x1="' + pl + '" y1="' + yy + '" x2="' + (W - pr) + '" y2="' + yy + '" stroke="' + (v === 80 ? '#FF8A8A' : '#E1EBE2') + '" stroke-width="' + (v === 80 ? 1.5 : 1) + '"' + (v === 80 ? ' stroke-dasharray="4 4"' : '') + '/>';
-      s += '<text x="' + (pl - 5) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="9" font-weight="700" fill="' + (v === 80 ? '#D93A3A' : '#8A9A92') + '">' + v + '</text>';
+      const strong = v === 120;
+      s += '<line x1="' + pl + '" y1="' + yy + '" x2="' + (W - pr) + '" y2="' + yy + '" stroke="' + (strong ? '#FF8A8A' : (v === 90 ? '#FFB980' : '#E1EBE2')) + '" stroke-width="' + (strong ? 1.6 : 1) + '"' + (strong || v === 90 ? ' stroke-dasharray="4 4"' : '') + '/>';
+      s += '<text x="' + (pl - 5) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="8.5" font-weight="700" fill="' + (strong ? '#D93A3A' : (v === 90 ? '#C46A00' : '#8A9A92')) + '">' + v + '</text>';
     });
     if (n > 1) {
-      const line = pts.map(function (p, i) { return (i ? 'L' : 'M') + px(i).toFixed(1) + ' ' + py(p.score).toFixed(1); }).join(' ');
+      const line = pts.map(function (p, i) { return (i ? 'L' : 'M') + px(i).toFixed(1) + ' ' + py(entry200(p)).toFixed(1); }).join(' ');
       s += '<path d="' + line + '" fill="none" stroke="#58CC02" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
       s += '<path d="' + line + ' L ' + px(n - 1).toFixed(1) + ' ' + py(0).toFixed(1) + ' L ' + px(0).toFixed(1) + ' ' + py(0).toFixed(1) + ' Z" fill="#58CC02" opacity=".1"/>';
     }
     pts.forEach(function (p, i) {
-      const x = px(i), y = py(p.score);
+      const yv = entry200(p);
+      const x = px(i), y = py(yv);
       s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="#fff" stroke="#58CC02" stroke-width="3"/>';
-      s += '<text x="' + x.toFixed(1) + '" y="' + (y - 9).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="900" fill="#1F2D27">' + p.score + '</text>';
-      s += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#8A9A92">#' + (i + 1) + '</text>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (y - 9).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="900" fill="#1F2D27">' + yv + '</text>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#8A9A92">#' + (i + 1) + '</text>';
     });
     s += '</svg>';
     if (n === 1) s += '<p class="sub" style="margin-top:4px">Unang exam — dito mo makikita ang pag-angat mo sa susunod na attempt.</p>';
     return s;
   }
   function renderExamResultHtml(entry) {
-    const pass = entry.score >= 80;
-    const remain = Math.max(0, 80 - entry.score);
-    const over = entry.score - 80;
+    const s100 = entry100(entry);
+    const s200 = entry200(entry);
+    const passM = s100 >= PASS_MANUF;
+    const passO = s100 >= PASS_OTHER;
+    const remainM = Math.max(0, PASS_MANUF - s100);
+    const overM = s100 - PASS_MANUF;
+    const is40 = entry.total === 40;
+    const ptsLabel = is40 ? '2.5점/문항 · 40문항' : (entry.total === 10 ? '10점/문항 · 10문항' : '100점 환산');
+    const verdict = passM
+      ? '✅ PASADO — 제조업 하한 이상 (+' + overM + ')'
+      : (passO ? '🟡 PASADO sa 그 외 업종 하한 45/100 — kulang sa 제조업 60/100' : '⚠️ Kulang pa ng ' + remainM + ' puntos sa 제조업 하한');
     let html = '';
-    html += '<div class="result-hero ' + (pass ? 'is-pass' : 'is-fail') + '">' +
-      '<div class="result-kicker">UBT MOCK EXAM RESULT · ' + entry.date + '</div>' +
-      '<div class="result-score">' + entry.score + '<small> / 200</small></div>' +
-      '<span class="result-verdict">' + (pass ? '✅ PASADO — +' + over + ' sa cut-off' : '⚠️ Kulang pa ng ' + remain + ' puntos') + '</span>' +
-      '<p class="result-sub">' + entry.correct + ' / ' + entry.total + ' tamang sagot · 예상 커트라인 80 / 200' + (entry.auto ? ' · auto-submit (time up)' : '') + '</p>' +
+    html += '<div class="result-hero ' + (passM ? 'is-pass' : (passO ? 'is-pass-other' : 'is-fail')) + '">' +
+      '<div class="result-kicker">UBT MOCK EXAM RESULT · ' + modeLabel(entry.mode) + ' · ' + entry.date + '</div>' +
+      '<div class="result-score">' + s100 + '<small> / 100</small></div>' +
+      '<div class="result-score200">200점 환산 <b>' + s200 + ' / 200</b></div>' +
+      '<span class="result-verdict">' + verdict + '</span>' +
+      '<p class="result-sub">' + entry.correct + ' / ' + entry.total + ' tamang sagot · 100점 만점 (' + ptsLabel + ') · 200점 환산 ' + s200 + ' / 200' + (entry.auto ? ' · auto-submit (time up)' : '') + '</p>' +
     '</div>';
-    html += '<div class="card">' +
-      '<div class="pg-labels"><span>0</span><span>80 · passing</span><span>200</span></div>' +
-      '<div class="pass-gauge"><div class="pg-fill" style="width:' + Math.min(100, entry.score / 2) + '%"></div><div class="pg-mark" style="left:40%"><span>80</span></div></div>' +
-      '<p class="gauge-note ' + (pass ? 'is-pass' : 'is-fail') + '">' + (pass
-        ? '🎉 Lampas ka na sa 예상 커트라인 80점 ng +' + over + ' puntos.'
-        : '🎯 Kulang pa ng ' + remain + ' puntos para maabot ang 예상 커트라인 80점.') + '</p>' +
+    html += '<div class="card pass-card">' +
+      '<div class="pass-line-note">공식 합격 하한(일반 EPS-TOPIK) · <b>제조업 120 / 200 (60 / 100)</b> · 그 외 업종 <b>90 / 200 (45 / 100)</b></div>' +
+      '<div class="pg-labels"><span>0</span><span>45 · 그 외</span><span>60 · 제조업</span><span>100</span></div>' +
+      '<div class="pass-gauge">' +
+        '<div class="pg-fill" style="width:' + Math.min(100, s100) + '%"></div>' +
+        '<div class="pg-mark is-other" style="left:45%"><span>45</span></div>' +
+        '<div class="pg-mark is-manuf" style="left:60%"><span>60</span></div>' +
+      '</div>' +
+      '<div class="pass-legend"><span><i class="pl-dot other"></i>그 외 업종 45 / 100 · 90 / 200</span><span><i class="pl-dot manuf"></i>제조업 60 / 100 · 120 / 200</span></div>' +
+      '<p class="gauge-note ' + (passM ? 'is-pass' : (passO ? 'is-other-pass' : 'is-fail')) + '">' + (passM
+        ? '🎉 Lampas ka sa 제조업 하한 60/100 (120/200) ng +' + overM + ' puntos. Tandaan: relative ranking — mas mataas, mas malaki ang tsansa.'
+        : (passO
+          ? '🟡 Pasado ka sa 45/100 (90/200) ng 그 외 업종, pero kulang pa ng ' + remainM + ' puntos sa 제조업 60/100 (120/200).'
+          : '🎯 Kulang pa ng ' + remainM + ' puntos para sa 제조업 하한 60/100 (120/200) at ' + Math.max(0, PASS_OTHER - s100) + ' puntos sa 45/100 (90/200).')) + '</p>' +
     '</div>';
-    html += '<div class="chart-card"><h3>📈 Pag-angat ng Score</h3><p class="sub">Bawat attempt · 200 puntos · red line = 80</p>' + scoreChartSvg(state.examHistory) + '</div>';
+    html += '<div class="chart-card"><h3>📈 Pag-angat ng Score</h3><p class="sub">Bawat attempt · 200-point conversion · red line = 120 (제조업 60/100) · orange = 90 (그 외 45/100)</p>' + scoreChartSvg(state.examHistory) + '</div>';
     html += weakHtml(entry);
     html += '<div class="result-actions">' +
       (entry.correct < entry.total ? '<button type="button" class="btn btn-orange btn-lg" data-exam-weak>🎯 약점만 다시 풀기 (' + (entry.total - entry.correct) + ' tanong)</button>' : '') +
       '<div class="result-actions-row">' +
-        '<button type="button" class="btn btn-primary" data-exam-retry>🔄 Bagong Mock Exam</button>' +
-        '<button type="button" class="btn btn-ghost" data-go="review">🔁 Review basket</button>' +
+        '<button type="button" class="btn btn-primary" data-exam-retry>🔄 Full 40 ulit</button>' +
+        '<button type="button" class="btn btn-ghost" data-exam-mini-retry>🗓️ Mini 10</button>' +
       '</div>' +
+      '<button type="button" class="btn btn-ghost" data-go="review">🔁 Review basket</button>' +
     '</div>';
     html += '<div class="exam-review-card card"><h3>📘 오답 노트 · Paliwanag ng bawat tanong</h3>' +
-      '<p class="sub" style="font-size:11px;color:var(--muted)">Kapag mali: paliwanag ni Teacher Byeol. Sa pakikinig: pindutin ang 🐢 0.8x para mabagal na pakikinig at buksan ang script.</p>';
+      '<p class="sub" style="font-size:11px;color:var(--muted)">Bawat tanong: ✅ tamang sagot na may dahilan + 🪤 3 traps sa Tagalog/English. Sa pakikinig: pindutin ang 🐢 0.8x para mabagal na pakikinig at buksan ang script.</p>';
     entry.qids.forEach(function (qid, i) {
       const q = QUESTIONS[qid];
       const a = entry.answers[qid];
       const ok = a === q.answer;
       html += '<div class="er-item ' + (ok ? 'is-right' : 'is-wrong') + '">' +
-        '<div class="er-head"><span class="er-num">' + (i + 1) + '</span><span class="exam-kind ' + (q.kind === 'listening' ? 'listening' : 'reading') + '">' + (q.kind === 'listening' ? '🎧 듣기' : '📖 읽기') + '</span><span class="exam-q-cat">' + esc(q.cat) + '</span></div>' +
+        '<div class="er-head"><span class="er-num">' + (q.num || (i + 1)) + '</span><span class="exam-kind ' + (q.kind === 'listening' ? 'listening' : 'reading') + '">' + (q.kind === 'listening' ? '🎧 듣기' : '📖 읽기') + '</span><span class="exam-q-cat">' + esc(q.cat) + '</span></div>' +
         '<p class="er-prompt">' + q.promptTl + '</p>' +
-        '<div class="er-answers"><span class="er-your">Sagot mo: ' + (a == null ? '(walang sagot)' : esc(q.options[a])) + '</span><span class="er-correct">Tama: ' + esc(q.options[q.answer]) + '</span></div>';
+        (q.passage ? '<div class="er-passage">' + q.passage + '</div>' : '') +
+        (q.image ? '<img class="exam-q-img er-img" src="' + q.image + '" alt="">' : '') +
+        '<div class="er-answers"><span class="er-your">Sagot mo: ' + optDisplay(q, a) + '</span><span class="er-correct">Tama: ' + optDisplay(q, q.answer) + '</span></div>';
       if (q.kind === 'listening') {
-        html += '<div class="er-script"><b>🎧 ' + esc(q.scriptKo) + '</b><span>' + esc(q.scriptTl) + '</span></div>' +
-          '<div class="er-audio-row"><button type="button" class="spk-btn spk-mini" data-audio="' + q.audioKey + '">🔊 Pakinggan</button>' +
-          '<button type="button" class="slow-btn" data-audio="' + q.audioKey + '" data-rate="0.8">🐢 0.8x mabagal</button></div>';
+        html += '<div class="er-script"><b>🎧 ' + esc(q.scriptKo || '').replace(/\n/g, '<br>') + '</b>' +
+          '<span>' + esc(q.scriptTl || '') + '</span>' +
+          (q.scriptEn ? '<span class="er-script-en">' + esc(q.scriptEn) + '</span>' : '') + '</div>' +
+          '<div class="er-audio-row">' +
+            '<button type="button" class="spk-btn spk-mini" data-exam-seq="' + qid + '" data-rate="1">' + (q.optionAudio && q.optionAudio.length ? '🔊 Pakinggan (tanong + ①~④)' : '🔊 Pakinggan') + '</button>' +
+            '<button type="button" class="slow-btn" data-exam-seq="' + qid + '" data-rate="0.8">🐢 0.8x mabagal</button>' +
+          '</div>';
       }
-      html += ok ? ('<p class="er-explain">✅ ' + q.explainTl + '</p>') : teacherBubble(q.explainTl, q.explainEn);
+      html += '<p class="er-explain">' + (ok ? '✅ ' : '❌ ') + '<b>정답 근거:</b> ' + q.explainTl + '</p>' +
+        '<p class="er-explain-en">' + q.explainEn + '</p>';
+      html += trapsHtml(q);
+      if (!ok) html += teacherBubble(q.explainTl, q.explainEn);
       html += '</div>';
     });
     html += '</div>';
@@ -1766,7 +1992,7 @@
       return '<div class="weak-card"><h3>🎯 Weak Types TOP 3</h3><p class="sub">Walang mali sa exam na ito — perfect! 🎉</p></div>';
     }
     const max = entry.weak[0].count;
-    let html = '<div class="weak-card"><h3>🎯 Weak Types TOP 3</h3><p class="sub">Batay sa mga mali mo sa exam na ito</p>';
+    let html = '<div class="weak-card"><h3>🎯 Weak Types TOP 3</h3><p class="sub">Batay sa mga mali mo sa exam na ito · official type names</p>';
     entry.weak.slice(0, 3).forEach(function (w, i) {
       html += '<div class="weak-row"><span class="weak-rank">' + (i + 1) + '</span>' +
         '<div class="weak-body"><div class="weak-label"><span>' + esc(w.cat) + '</span><small>' + w.count + ' mali</small></div>' +
@@ -1841,24 +2067,27 @@
       live.lastSeen = 'Ngayon (live)';
       live.live = true;
       if (last) {
-        live.score = last.score;
+        live.score = entry100(last);
         if (last.weak && last.weak[0]) live.weak = last.weak[0].cat;
       }
     } else if (state.role !== 'teacher' && state.role !== 'guest' && last) {
-      list.push({ name: state.name, batch: state.batch === 'Batch B' ? 'Batch B' : 'Batch A', emoji: state.emoji || '🧑', present: true, lastSeen: 'Ngayon (live)', score: last.score, prev: last.score, weak: (last.weak && last.weak[0]) ? last.weak[0].cat : '—', live: true });
+      const sc = entry100(last);
+      list.push({ name: state.name, batch: state.batch === 'Batch B' ? 'Batch B' : 'Batch A', emoji: state.emoji || '🧑', present: true, lastSeen: 'Ngayon (live)', score: sc, prev: sc, weak: (last.weak && last.weak[0]) ? last.weak[0].cat : '—', live: true });
     }
     return list;
   }
   function topWrongView() {
     const arr = TOP_WRONG.map(function (t) { return Object.assign({}, t); });
     (state.wrong || []).forEach(function (w) {
+      const hit = arr.find(function (t) { return t.qid && t.qid === w.qid; });
+      if (hit) { hit.wrong += 1; hit.live = true; return; }
       const q = QUESTIONS[w.qid];
-      if (!q) return;
-      const hit = arr.find(function (t) { return t.cat === q.cat; });
-      if (hit) { hit.wrong += 1; hit.live = true; }
+      if (!q || !q.cat) return;
+      const byCat = arr.find(function (t) { return !t.qid && t.cat === q.cat; });
+      if (byCat) { byCat.wrong += 1; byCat.live = true; }
     });
     arr.sort(function (a, b) { return b.wrong - a.wrong; });
-    return arr.slice(0, 5);
+    return arr;
   }
   function teacherWeakList(batch) {
     if (batch === 'A') return WEAK_TYPES.A;
@@ -1888,8 +2117,30 @@
     html += '<div class="t-summary">' +
       '<div class="t-stat is-blue"><b>' + f.length + '</b><span>Mag-aaral</span></div>' +
       '<div class="t-stat is-green"><b>' + present + ' / ' + f.length + '</b><span>Pumasok ngayon</span></div>' +
-      '<div class="t-stat"><b>' + avg + '</b><span>Avg / 200</span></div>' +
+      '<div class="t-stat"><b>' + avg + '</b><span>Avg / 100 <i style="font-style:normal;font-weight:700;color:var(--muted)">(' + (avg * 2) + '/200)</i></span></div>' +
     '</div>';
+
+    /* ===== Wrong-Answer Clinic Day (v6.1, strengthened) ===== */
+    html += '<div class="t-card clinic-card" id="wrongClinicCard">' +
+      '<div class="t-card-head"><h2>🏥 Wrong-Answer Clinic Day · 오답 클리닉 데이</h2><span class="demo-note">v6.1 NEW</span></div>' +
+      '<p class="card-desc">Pagkatapos ng monthly <b>Full 40</b> exam, isang araw na focused clinic: tingnan ang <b>class top 5~10 most wrong</b> at pindutin lang ang generate para makuha agad ang clinic special set na ready i-run sa klase.</p>' +
+      '<div class="t-card-head" style="margin-top:8px"><h2>🔥 Class Top 10 Most Wrong · 최다 오답 TOP 10</h2><small>buong klase · Full 40</small></div>';
+    html += topWrong.slice(0, 10).map(function (t, i) {
+      const inSet = clinicSetIds.indexOf(t.qid) >= 0;
+      return '<div class="tw-row' + (inSet ? ' is-in-clinic' : '') + '"><span class="tw-rank">' + (i + 1) + '</span>' +
+        '<div class="tw-body"><div class="tw-label">' + esc(t.label) + (t.live ? ' <span style="font-size:9px;color:var(--blue-d);font-weight:900">+live</span>' : '') + '</div><span class="tw-cat">' + esc(t.cat) + '</span>' +
+        '<div class="tw-bar"><i style="width:' + Math.round(t.wrong / maxWrong * 100) + '%"></i></div></div>' +
+        '<span class="tw-count">' + t.wrong + '<small>mali</small></span></div>';
+    }).join('');
+    html += '<div class="clinic-controls">' +
+      '<div class="clinic-size-row"><span>Laki ng clinic set:</span>' +
+        '<button type="button" class="clinic-size-btn' + (clinicSize === 5 ? ' is-active' : '') + '" data-clinic-size="5">TOP 5</button>' +
+        '<button type="button" class="clinic-size-btn' + (clinicSize === 10 ? ' is-active' : '') + '" data-clinic-size="10">TOP 10</button>' +
+      '</div>' +
+      '<button type="button" class="btn btn-primary btn-lg btn-block" id="makeClinicBtn">⚡ Gumawa ng Clinic Special Set (TOP ' + clinicSize + ')</button>' +
+      '<div class="sl-result" id="clinicResult">' + clinicResultHtml() + '</div>' +
+    '</div>';
+    html += '</div>';
 
     html += '<div class="t-card"><div class="t-card-head"><h2>🔴 Hindi pumasok ngayon · 오늘 미출석자</h2><small>' + absent.length + ' / ' + f.length + '</small></div>';
     if (absent.length) {
@@ -1906,18 +2157,9 @@
       html += '<div class="improver-card"><div class="imp-top"><h2>📈 성적 상승 1등 · Pinakamalaking pag-angat</h2><span class="demo-note">TOP IMPROVER</span></div>' +
         '<div class="improver-name"><span class="imp-ava">' + (improver.emoji || '👧') + '</span>' +
           '<div><b>' + esc(improver.name) + (improver.live ? ' <span class="live-badge" style="font-size:8.5px;font-weight:900;color:#fff;background:var(--blue);border-radius:999px;padding:1px 4px;vertical-align:middle">LIVE</span>' : '') + '</b>' +
-          '<small>' + improver.batch + ' · ' + improver.prev + ' → ' + improver.score + ' / 200</small></div>' +
+          '<small>' + improver.batch + ' · ' + improver.prev + ' → ' + improver.score + ' / 100 (' + (improver.score * 2) + ' / 200)</small></div>' +
           '<span class="imp-delta">+' + delta + '</span></div></div>';
     }
-
-    html += '<div class="t-card"><div class="t-card-head"><h2>🔥 Class Top 5 Most Wrong · 최다 오답 TOP 5</h2><small>buong klase</small></div>';
-    html += topWrong.map(function (t, i) {
-      return '<div class="tw-row"><span class="tw-rank">' + (i + 1) + '</span>' +
-        '<div class="tw-body"><div class="tw-label">' + esc(t.label) + (t.live ? ' <span style="font-size:9px;color:var(--blue-d);font-weight:900">+live</span>' : '') + '</div><span class="tw-cat">' + esc(t.cat) + '</span>' +
-        '<div class="tw-bar"><i style="width:' + Math.round(t.wrong / maxWrong * 100) + '%"></i></div></div>' +
-        '<span class="tw-count">' + t.wrong + '<small>mali</small></span></div>';
-    }).join('');
-    html += '</div>';
 
     html += '<div class="t-card"><div class="t-card-head"><h2>🎯 Weak types · 취약 유형</h2><small>' + esc(batchLabel) + '</small></div><div class="weak-bars">' +
       weak.map(function (w) {
@@ -1926,34 +2168,42 @@
       }).join('') +
     '</div></div>';
 
-    html += '<div class="t-card t-actions-card" id="specialLectureCard"><div class="t-card-head"><h2>🧑‍🏫 Special Lecture Set · 보충 특강</h2><small>시뮬레이션</small></div>' +
-      '<p class="card-desc">Gumawa ng <b>5-tanong na special lecture set</b> mula sa pinakamadalas na mali ng klase — isang pindutan lang, ready na para sa susunod na klase.</p>' +
-      '<button type="button" class="btn btn-primary btn-lg btn-block" id="makeLectureBtn">⚡ Gumawa ng Special Lecture Set (최다 오답 보충 특강)</button>' +
-      '<div class="sl-result" id="specialLectureResult"></div>' +
-    '</div>';
-
     html += '<div class="t-card"><div class="t-card-head"><h2>👥 Group status · ' + esc(batchLabel) + '</h2><small>' + f.length + ' mag-aaral</small></div>';
     html += f.map(function (r) {
       return '<div class="roster-row"><span class="roster-ava">' + (r.emoji || '🧑') + '</span>' +
         '<div class="roster-main"><div class="roster-name"><span class="present-dot' + (r.present ? '' : ' is-absent') + '"></span>' + esc(r.name) + (r.live ? '<span class="live-badge">LIVE</span>' : '') + '</div>' +
         '<div class="roster-meta">' + r.batch + ' · ' + esc(r.weak) + '</div></div>' +
-        '<div class="roster-right">' + r.score + '<small>/ 200' + (r.present ? ' · ✓ pumasok' : ' · absent') + '</small></div></div>';
+        '<div class="roster-right">' + r.score + '<small>/ 100 · ' + (r.score * 2) + '/200' + (r.present ? ' · ✓ pumasok' : ' · absent') + '</small></div></div>';
     }).join('');
     html += '</div>';
     $('teacherView').innerHTML = html;
   }
-  function makeSpecialLecture() {
-    const box = $('specialLectureResult');
-    if (!box) return;
-    const items = SPECIAL_LECTURE_IDS.map(function (id) { return QUESTIONS[id]; }).filter(Boolean);
-    let html = '<div class="sl-head"><b>✅ Special Lecture Set — ready!</b><span>5 tanong · ~6 min</span></div>';
-    html += '<p class="card-desc" style="font-size:11.5px;margin:0 0 4px">Ginawa mula sa <b>Class Top 5 Most Wrong</b> ng klase: 착용 동사 · -에/-에서 · -아요/-어요 · 듣기.</p>';
+  function clinicResultHtml() {
+    if (!clinicSetIds.length) return '';
+    const items = clinicSetIds.map(function (id) { return QUESTIONS[id]; }).filter(Boolean);
+    if (!items.length) return '';
+    let html = '<div class="sl-head"><b>✅ Clinic Special Set — ready!</b><span>' + items.length + ' tanong · ~' + Math.max(4, Math.round(items.length * 1.2)) + ' min</span></div>';
+    html += '<p class="card-desc" style="font-size:11.5px;margin:0 0 4px">Ginawa mula sa <b>Class Top ' + items.length + ' Most Wrong</b> ng Full 40 exam — handa na para sa isang araw na 오답 클리닉.</p>';
     html += items.map(function (q, i) {
-      return '<div class="sl-item"><b>' + (i + 1) + '</b><div><span style="font-weight:800">' + esc(q.cat) + '</span><small>' + q.promptTl.replace(/<[^>]+>/g, '') + '</small></div></div>';
+      return '<div class="sl-item"><b>' + (i + 1) + '</b><div><span style="font-weight:800">No. ' + (q.num || '?') + ' · ' + esc(q.cat) + '</span><small>' + String(q.promptTl || '').replace(/<[^>]+>/g, ' ').trim() + '</small></div></div>';
     }).join('');
-    html += '<button type="button" class="btn btn-orange btn-block" data-run-lecture style="margin-top:9px">▶ Simulan ang Special Lecture (5 tanong)</button>';
-    box.innerHTML = html;
-    showToast('⚡ Ginawa ang Special Lecture Set!');
+    html += '<button type="button" class="btn btn-orange btn-lg btn-block" data-run-clinic style="margin-top:9px">▶ Simulan ang Wrong-Answer Clinic Day (' + items.length + ' tanong)</button>';
+    return html;
+  }
+  function makeClinicSet() {
+    const list = topWrongView().slice(0, clinicSize);
+    clinicSetIds = list.map(function (t) { return t.qid; }).filter(function (id) { return id && QUESTIONS[id]; });
+    const box = $('clinicResult');
+    if (box) box.innerHTML = clinicResultHtml();
+    // refresh the TOP list highlight without losing scroll
+    renderTeacher();
+    showToast('🏥 Ginawa ang Clinic Special Set (TOP ' + clinicSetIds.length + ')!');
+  }
+  function runClinicSet() {
+    if (!clinicSetIds.length) makeClinicSet();
+    const qs = clinicSetIds.map(function (id) { return QUESTIONS[id]; }).filter(Boolean);
+    if (!qs.length) { showToast('Walang tanong sa clinic set.'); return; }
+    openQuizModal('🏥 Wrong-Answer Clinic Day · ' + qs.length + ' tanong', qs, { titleDone: 'Tapos ang Clinic Day!' });
   }
 
   /* ============================================================
@@ -1996,6 +2246,8 @@
       if (go) { switchTab(go.dataset.go); return; }
       const open = e.target.closest('[data-open-lesson]');
       if (open) { openLesson(open.dataset.openLesson); return; }
+      const seqBtn = e.target.closest('[data-exam-seq]');
+      if (seqBtn) { playListeningSequence(seqBtn.dataset.examSeq, Number(seqBtn.dataset.rate || 1), { review: true, btn: seqBtn }); return; }
       const spkBtn = e.target.closest('[data-audio]');
       if (spkBtn) { playAudio(spkBtn.dataset.audio, Number(spkBtn.dataset.rate || 1), spkBtn); return; }
     });
@@ -2052,7 +2304,8 @@
     });
 
     /* Exam */
-    $('examStartBtn').addEventListener('click', function () { startExam('full'); });
+    $('examStartBtn').addEventListener('click', function () { startExam('full40'); });
+    $('examStartMiniBtn').addEventListener('click', function () { startExam('mini'); });
     $('examResumeBtn').addEventListener('click', function () { if (state && state.examDraft) { showExamPlay(); } });
     $('examHistoryBox').addEventListener('click', function (e) {
       if (e.target.closest('#examLastResultBtn') && state && state.lastExamResult) {
@@ -2077,18 +2330,18 @@
       }
       if (e.target.closest('[data-exam-play]')) {
         const qid = d.qids[d.idx];
-        const q = QUESTIONS[qid];
         const used = d.plays[qid] || 0;
-        if (used >= 2) return;
+        if (used >= 2 || examAudioPlaying) return;
         d.plays[qid] = used + 1;
         saveState();
-        playAudio(q.audioKey, 1, e.target.closest('[data-exam-play]'));
-        updateExamAudioUi();
+        playListeningSequence(qid, 1, { review: false });
       }
     });
     $('examPrevBtn').addEventListener('click', function () {
       const d = state && state.examDraft;
-      if (!d || d.idx <= 0) return;
+      if (!d || d.idx <= 0 || examAudioPlaying) return;
+      const q = QUESTIONS[d.qids[d.idx]];
+      if (examLockedBack(d, q)) return;
       d.idx--;
       saveState();
       renderExamQuestion();
@@ -2096,7 +2349,7 @@
     });
     $('examNextBtn').addEventListener('click', function () {
       const d = state && state.examDraft;
-      if (!d) return;
+      if (!d || examAudioPlaying) return;
       if (d.idx < d.total - 1) {
         d.idx++;
         saveState();
@@ -2108,11 +2361,13 @@
     });
     $('examResult').addEventListener('click', function (e) {
       if (e.target.closest('[data-exam-weak]')) { startExam('weak', state.lastExamResult); return; }
-      if (e.target.closest('[data-exam-retry]')) { startExam('full'); return; }
+      if (e.target.closest('[data-exam-retry]')) { startExam('full40'); return; }
+      if (e.target.closest('[data-exam-mini-retry]')) { startExam('mini'); return; }
     });
     $('examAbortBtn').addEventListener('click', function () {
       if (!state || !state.examDraft) return;
       clearExamTimer();
+      stopExamAudio();
       state.examDraft = null;
       saveState();
       renderExamIntro();
@@ -2147,11 +2402,10 @@
     $('teacherView').addEventListener('click', function (e) {
       const chip = e.target.closest('[data-teacher-batch]');
       if (chip) { teacherBatch = chip.dataset.teacherBatch; renderTeacher(); return; }
-      if (e.target.closest('#makeLectureBtn')) { makeSpecialLecture(); return; }
-      if (e.target.closest('[data-run-lecture]')) {
-        const qs = SPECIAL_LECTURE_IDS.map(function (id) { return QUESTIONS[id]; }).filter(Boolean);
-        openQuizModal('Special Lecture Set · 5 tanong', qs, { titleDone: 'Tapos ang Special Lecture!' });
-      }
+      const csize = e.target.closest('[data-clinic-size]');
+      if (csize) { clinicSize = Number(csize.dataset.clinicSize) || 10; clinicSetIds = []; renderTeacher(); return; }
+      if (e.target.closest('#makeClinicBtn') || e.target.closest('#makeLectureBtn')) { makeClinicSet(); return; }
+      if (e.target.closest('[data-run-clinic]') || e.target.closest('[data-run-lecture]')) { runClinicSet(); }
     });
 
     /* Quiz modal */

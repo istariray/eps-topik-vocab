@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#58CC02">
-  <meta name="description" content="별깨비 EPS-TOPIK v6 — Tagalog-first Korean lessons, Bunpo-style roadmap with checkpoints, block building quiz, real MP3 audio, mobile UBT mock exam and teacher class dashboard.">
-  <title>별깨비 EPS-TOPIK — v6 (Tagalog · UBT Mock · Teacher)</title>
+  <meta name="description" content="별깨비 EPS-TOPIK v6.1 — Tagalog-first Korean lessons, Bunpo-style roadmap with checkpoints, block building quiz, real MP3 audio, official-format 40-question UBT mock exam (50:00) + weekly mini test (12:30), official 60/100 pass line and teacher Wrong-Answer Clinic Day.">
+  <title>별깨비 EPS-TOPIK — v6.1 (Tagalog · 40-Question UBT · Teacher Clinic)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="demo.css">
 </head>
 <body>
@@ -14,7 +15,7 @@
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
     <div class="brand-row">
-      <div class="brand"><span class="star" aria-hidden="true">🌟</span> 별깨비 EPS-TOPIK <span class="demo-tag">v6 DEMO</span></div>
+      <div class="brand"><span class="star" aria-hidden="true">🌟</span> 별깨비 EPS-TOPIK <span class="demo-tag">v6.1 DEMO</span></div>
       <div class="top-actions">
         <button type="button" class="eye-btn is-on" id="eyeToggle" aria-pressed="true" title="I-toggle ang romanisasyon (발음)">👁️<span class="eye-txt">발음</span></button>
         <button type="button" class="user-chip" id="userChip" title="Palitan ang student code">
@@ -120,10 +121,10 @@
         <span class="sec-ico" aria-hidden="true">🌙</span>
         <div>
           <h2>Gabi · UBT Mock Exam</h2>
-          <p class="sec-sub">10 tanong · 200 puntos · 10 minuto · 1 screen bawat tanong</p>
+          <p class="sec-sub">실전 40문항 (50:00) · 주간 미니 10문항 (12:30) · 100점/200점 · 1 screen bawat tanong</p>
         </div>
       </div>
-      <p class="card-desc">Pagbabasa + pakikinig na tulad ng totoong <b>UBT</b>. Sa exam mode, <b>2 beses lang</b> pwedeng pakinggan ang audio. Pagkatapos i-submit: awtomatikong check, passing gauge, growth graph, at <b>weak types TOP 3</b>.</p>
+      <p class="card-desc">Tulad ng totoong <b>UBT</b>: <b>40 tanong · 50:00</b> (Pagbasa 1–20 → Pakikinig 21–40) o linggong <b>mini 10 tanong · 12:30</b>. Sa exam mode, <b>2 beses lang</b> pwedeng pakinggan ang audio (29–33: babasahin ang ①~④). Opisyal na selyo: <b>100 puntos</b> (2.5/문항) at <b>200-point conversion</b> · <b>제조업 60/100 = 120/200</b>, 그 외 업종 45/100 = 90/200.</p>
       <button type="button" class="btn btn-primary btn-lg btn-block" id="goExamBtn">📝 Simulan ang Mock Exam →</button>
       <p class="mini-status" id="examStatus">Wala pang exam na natapos.</p>
     </div>
@@ -142,7 +143,7 @@
         <button type="button" class="wm-item" data-open-lesson="w1-d2"><b>Araw 2</b><span>착용 동사 8</span></button>
         <button type="button" class="wm-item" data-open-lesson="w1-d3"><b>Araw 3</b><span>-에 / -에서</span></button>
         <button type="button" class="wm-item wm-gate" data-open-lesson="w1-checkpoint"><b>Checkpoint</b><span>Week 1 실력 테스트</span></button>
-        <button type="button" class="wm-item wm-exam" data-go="exam"><b>UBT Exam</b><span>10 tanong · 200점</span></button>
+        <button type="button" class="wm-item wm-exam" data-go="exam"><b>UBT Exam</b><span>40문항 50:00 · 미니 12:30</span></button>
       </div>
     </div>
   </section>
@@ -197,24 +198,31 @@
     <div id="examIntro">
       <div class="tab-head">
         <h1>📝 UBT Mock Exam</h1>
-        <p>Mini EPS-TOPIK style · <b>5 Pakikinig + 5 Pagbasa = 10 tanong</b> · <b>200 puntos</b> · 10 minuto</p>
+        <p>Opisyal na format: <b>40 tanong · 50:00</b> (Pagbasa 1–20 + Pakikinig 21–40) · <b>100 puntos</b> (2.5 bawat isa) · 200-point conversion. Linggong mini: <b>10 tanong · 12:30</b>.</p>
       </div>
       <div class="card exam-info">
         <div class="exam-info-row">
-          <span>🎧 Pakikinig 5</span><span>📖 Pagbasa 5</span><span>⏱ 10 min</span><span>🎯 80 / 200</span>
+          <span>📖 Pagbasa 20</span><span>🎧 Pakikinig 20</span><span>⏱ 50:00</span><span>🎯 제조업 60/100</span><span>🎯 그 외 45/100</span>
         </div>
         <ul class="exam-rules">
-          <li><b>1 screen = 1 tanong</b> — may timer at <b>1 / 10</b> na nasa itaas habang nagsasagot.</li>
-          <li><b>Pakikinig:</b> 2 beses lang pwedeng pakinggan ang audio (tulad ng totoong UBT).</li>
-          <li>Pagkatapos i-submit: <b>awtomatikong check</b>, <b>passing gauge</b>, <b>growth graph</b>, <b>weak types TOP 3</b> at <b>“weak lang ang ulitin”</b> button.</li>
-          <li>Sa <b>오답 노트</b> pagkatapos: 0.8x mabagal na pakikinig + Korean/Tagalog na script.</li>
+          <li><b>Full 40:</b> Pagbasa 1–20 muna, pagkatapos Pakikinig 21–40. Kapag nakapasok na sa pakikinig, hindi na babalik sa pagbasa (tulad ng totoong UBT).</li>
+          <li><b>Pakikinig:</b> 2 beses lang pwedeng pakinggan ang bawat tanong. Sa 29–33, ①~④ na pagpipilian ay babasahin isa-isa (nakatago ang teksto habang nagsasagot).</li>
+          <li><b>Opisyal na score:</b> 100 puntos (2.5 bawat tanong sa 40-item) at 200-point conversion na sabay na ipinapakita. <b>제조업 합격 하한 60/100 = 120/200</b>; <b>그 외 업종 45/100 = 90/200</b>. Relative ranking — kailangan pa ring mataas sa iba.</li>
+          <li>Pagkatapos i-submit: awtomatikong check, passing gauge, growth graph, weak types TOP 3, <b>오답 해설 (정답 근거 + 3 traps sa TL/EN)</b>, 0.8x + script, at “weak lang ang ulitin”.</li>
         </ul>
         <p class="mini-status" id="examIntroHistory">Wala pang attempt.</p>
       </div>
+      <div class="card exam-start-card" id="examFullCard">
+        <h2>🎯 실전 40문항 모의고사 · Full Mock Exam</h2>
+        <p>Pagbasa 1–20 + Pakikinig 21–40 · <b>50:00</b> · 40 tanong · 100 puntos (2.5/문항) · 200점 환산 병기 · 합격 하한 60/100 (120/200)</p>
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="examStartBtn">🚀 Simulan ang Full 40 (50:00)</button>
+      </div>
+      <div class="card exam-start-card" id="examMiniCard">
+        <h2>🗓️ 주간 미니 테스트 · Weekly Mini Test</h2>
+        <p>Pagbasa 5 + Pakikinig 5 = 10 tanong · <b>12:30</b> (1.25 min / tanong) · 100점 / 200점 환산</p>
+        <button type="button" class="btn btn-orange btn-lg btn-block" id="examStartMiniBtn">📝 Simulan ang Mini 10 (12:30)</button>
+      </div>
       <div class="card exam-start-card">
-        <h2 id="examStartTitle">Handa ka na ba?</h2>
-        <p>Kakailanganin ang lahat ng natutunan sa Week 1: -아요/-어요, 착용 동사 8, -에/-에서.</p>
-        <button type="button" class="btn btn-primary btn-lg btn-block" id="examStartBtn">🚀 Simulan ang Mock Exam (10 tanong)</button>
         <button type="button" class="btn btn-ghost btn-block" id="examResumeBtn" hidden>⏸ Ituloy ang hindi natapos na exam</button>
         <div id="examHistoryBox"></div>
       </div>
@@ -224,7 +232,7 @@
       <div class="exam-bar" id="examBar">
         <span class="exam-timer" id="examTimer">⏱ 10:00</span>
         <span class="exam-progress" id="examProgress">1 / 10</span>
-        <span class="exam-bar-score" id="examBarMode">UBT · 200점</span>
+        <span class="exam-bar-score" id="examBarMode">FULL 40 · 50:00</span>
       </div>
       <div class="exam-dots" id="examDots" aria-hidden="true"></div>
       <div id="examQuestion" class="exam-question"></div>
@@ -302,6 +310,7 @@
   </div>
 </div>
 
+<script src="demo-exam-data.js"></script>
 <script src="demo.js"></script>
 </body>
 </html>
