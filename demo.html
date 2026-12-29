@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#58CC02">
-  <meta name="description" content="별깨비 EPS-TOPIK v6.1 — Tagalog-first Korean lessons, Bunpo-style roadmap with checkpoints, block building quiz, real MP3 audio, official-format 40-question UBT mock exam (50:00) + weekly mini test (12:30), official 60/100 pass line and teacher Wrong-Answer Clinic Day.">
-  <title>별깨비 EPS-TOPIK — v6.1 (Tagalog · 40-Question UBT · Teacher Clinic)</title>
+  <meta name="description" content="별깨비 EPS-TOPIK v6.2 — Tagalog-first Korean lessons, Week 0~4 (1-month course), Supabase live class DB (ranking + teacher dashboard), real MP3 audio, official 40-question UBT mock exam (50:00) + weekly mini (12:30), and the daily Trivia game mode (hearts, lifelines, combo).">
+  <title>별깨비 EPS-TOPIK — v6.2 (Tagalog · Week 0~4 · Live DB · Trivia)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="demo.css">
 </head>
@@ -15,7 +15,7 @@
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
     <div class="brand-row">
-      <div class="brand"><span class="star" aria-hidden="true">🌟</span> 별깨비 EPS-TOPIK <span class="demo-tag">v6.1 DEMO</span></div>
+      <div class="brand"><span class="star" aria-hidden="true">🌟</span> 별깨비 EPS-TOPIK <span class="demo-tag">v6.2 DEMO</span></div>
       <div class="top-actions">
         <button type="button" class="eye-btn is-on" id="eyeToggle" aria-pressed="true" title="I-toggle ang romanisasyon (발음)">👁️<span class="eye-txt">발음</span></button>
         <button type="button" class="user-chip" id="userChip" title="Palitan ang student code">
@@ -54,7 +54,7 @@
     </div>
 
     <button type="button" class="btn btn-try btn-block" id="tryModeBtn">🚀 체험 모드로 바로 시작 <small>Try Mode — no code needed</small></button>
-    <p class="login-note">🔒 Naka-save sa device na ito ang progreso, score, mali at streak (localStorage) · saved live on this device.</p>
+    <p class="login-note">🔒 Naka-save sa device (localStorage) at sabay na naka-sync sa <b>Supabase live class DB</b> ang progreso, score, mali at streak · offline fallback kung walang internet.</p>
     <button type="button" class="login-close" id="loginClose" hidden>✕ Bumalik sa pag-aaral</button>
   </div>
 </div>
@@ -65,16 +65,16 @@
   <section class="tab-pane is-active" id="tab-today" data-tab="today" aria-label="Pag-aaral ngayong araw">
 
     <div class="hero-card" id="todayHero">
-      <div class="hero-top"><span class="chip-white">LINGGO 1 · ARAW 1</span><span class="hero-date" id="heroDate">—</span></div>
+      <div class="hero-top"><span class="chip-white" id="heroChip">LINGGO 1 · ARAW 1</span><span class="hero-date" id="heroDate">—</span></div>
       <h1>Kumusta, <span id="helloName">kaibigan</span>! <span class="hero-sub-inline">10 minuto lang, kaya mo!</span></h1>
-      <p class="hero-sub">Katinig → -아요/-어요 → 착용 동사 → -에/-에서 → <b>Checkpoint</b> → <b>UBT Mock Exam</b></p>
+      <p class="hero-sub">Week 0 Hangul → Week 1~4 grammar &amp; workplace safety → <b>Checkpoint</b> → <b>UBT Mock Exam</b> → 🎮 <b>Trivia</b></p>
       <div class="hero-steps" id="heroStats">
         <span class="hero-step" id="hsLessons">📘 0 / 8 aralin</span>
         <span class="hero-step" id="hsExam">📝 Wala pang exam</span>
         <span class="hero-step" id="hsReview">🔁 0 mali</span>
       </div>
       <div class="hero-cta">
-        <button type="button" class="btn btn-white btn-lg" data-open-lesson="w1-d1">▶ Ituloy ang Araw 1</button>
+        <button type="button" class="btn btn-white btn-lg" id="heroContinueBtn" data-open-lesson="w1-d1">▶ Ituloy ang Araw 1</button>
         <button type="button" class="btn btn-outline-white" data-go="roadmap">🗺️ Roadmap</button>
       </div>
     </div>
@@ -133,16 +133,20 @@
       <div class="card-head">
         <span class="sec-ico" aria-hidden="true">🗓️</span>
         <div>
-          <h2>Linggong plano · Week 0 → Week 1</h2>
-          <p class="sec-sub">Kung alam mo na magbasa ng Hangul, laktawan ang Week 0 at dumiretso sa Araw 1.</p>
+          <h2>Linggong plano · Week 0 → Week 4 (1 buwan)</h2>
+          <p class="sec-sub">20 aralin: Week 0 Hangul → Week 1 기초 문법 → Week 2 일상생활 → Week 3 직장·안전 → Week 4 산업안전·직장문화</p>
         </div>
       </div>
       <div class="week-mini-grid">
         <button type="button" class="wm-item" data-open-lesson="w0-consonants"><b>Week 0</b><span>한글 떼기 · Katinig</span></button>
-        <button type="button" class="wm-item" data-open-lesson="w1-d1"><b>Araw 1</b><span>-아요 / -어요</span></button>
-        <button type="button" class="wm-item" data-open-lesson="w1-d2"><b>Araw 2</b><span>착용 동사 8</span></button>
-        <button type="button" class="wm-item" data-open-lesson="w1-d3"><b>Araw 3</b><span>-에 / -에서</span></button>
-        <button type="button" class="wm-item wm-gate" data-open-lesson="w1-checkpoint"><b>Checkpoint</b><span>Week 1 실력 테스트</span></button>
+        <button type="button" class="wm-item" data-open-lesson="w1-d1"><b>Week 1 · Araw 1</b><span>-아요 / -어요</span></button>
+        <button type="button" class="wm-item wm-gate" data-open-lesson="w1-checkpoint"><b>Week 1 Checkpoint</b><span>실력 테스트</span></button>
+        <button type="button" class="wm-item" data-open-lesson="w2-d1"><b>Week 2 · Araw 1</b><span>-고 싶어요</span></button>
+        <button type="button" class="wm-item wm-gate" data-open-lesson="w2-checkpoint"><b>Week 2 Checkpoint</b><span>일상생활 평가</span></button>
+        <button type="button" class="wm-item" data-open-lesson="w3-d1"><b>Week 3 · Araw 1</b><span>-아서 / -어서</span></button>
+        <button type="button" class="wm-item wm-gate" data-open-lesson="w3-checkpoint"><b>Week 3 Checkpoint</b><span>직장·안전 평가</span></button>
+        <button type="button" class="wm-item" data-open-lesson="w4-d1"><b>Week 4 · Araw 1</b><span>해야 돼요 / 면 안 돼요</span></button>
+        <button type="button" class="wm-item wm-gate" data-open-lesson="w4-checkpoint"><b>Week 4 Checkpoint</b><span>1달 마무리 평가</span></button>
         <button type="button" class="wm-item wm-exam" data-go="exam"><b>UBT Exam</b><span>40문항 50:00 · 미니 12:30</span></button>
       </div>
     </div>
@@ -257,7 +261,73 @@
     <div id="reviewList"></div>
   </section>
 
-  <!-- ============================== TAB 5 · RANKING ============================== -->
+  <!-- ============================== TAB 5 · TRIVIA ============================== -->
+  <section class="tab-pane" id="tab-trivia" data-tab="trivia" aria-label="Daily trivia game">
+    <div id="triviaHome">
+      <div class="tab-head">
+        <h1>🎮 Daily Trivia</h1>
+        <p>10 tanong bawat araw · 15 segundo bawat tanong · 4 na pagpipilian · ❤️ 3 puso · combo bonus · live sa Supabase</p>
+      </div>
+      <div class="card trivia-hero-card">
+        <div class="trivia-hero-top">
+          <div><span>Trivia points</span><b id="triviaPtsBig">0</b></div>
+          <div><span>Streak</span><b id="triviaStreakBig">0 🔥</b></div>
+          <div><span>Ngayong araw</span><b id="triviaTodayState">Hindi pa</b></div>
+        </div>
+        <div class="trivia-rules-mini">
+          <span class="tr-pill">⏱ 15s / tanong</span>
+          <span class="tr-pill">❤️ 3 puso</span>
+          <span class="tr-pill">🔥 3+ combo bonus</span>
+          <span class="tr-pill">📉 Miss 1 day = -1 pt</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="triviaStartBtn">▶ Simulan ang Daily 10</button>
+        <p class="mini-status" id="triviaDailyNote">10 tanong · 15s bawat isa · pindutin ang tamang sagot bago maubos ang oras.</p>
+        <p class="tr-penalty-alert" id="triviaPenaltyAlert" hidden></p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="sec-ico" aria-hidden="true">🛟</span><div><h2>Lifelines — bawas puntos</h2><p class="sec-sub">Magagamit kahit kailan sa loob ng laro</p></div></div>
+        <div class="tr-life-list">
+          <div class="tr-life"><b>50:50</b><span>Tinatanggal ang 2 maling sagot</span><i>-10 pts</i></div>
+          <div class="tr-life"><b>2x Score</b><span>Dobleng puntos sa tanong na ito</span><i>-15 pts</i></div>
+          <div class="tr-life"><b>Skip</b><span>Lalaktawan nang walang bawas puso</span><i>-10 pts</i></div>
+        </div>
+        <p class="trivia-penalty-note">📉 <b>Missed-day rule:</b> Kapag hindi ka nag-login nang isang araw, may <b>-1 trivia point bawat araw</b> na lumipas. Awtomatikong binabawas ito sa unang pag-login mo (hindi bababa sa 0).</p>
+      </div>
+      <div class="card" id="triviaHistoryCard">
+        <div class="card-head"><span class="sec-ico" aria-hidden="true">📜</span><div><h2>Aking trivia history</h2><p class="sec-sub">Huling 10 laro · local + Supabase</p></div></div>
+        <div id="triviaHistory"></div>
+      </div>
+    </div>
+
+    <div id="triviaPlay" hidden>
+      <div class="trivia-bar">
+        <span class="tr-hearts" id="triviaHearts">❤️❤️❤️</span>
+        <span class="tr-timer" id="triviaTimer">15</span>
+        <span class="tr-progress-txt" id="triviaProgress">1 / 10</span>
+        <span class="tr-score-txt" id="triviaScore">0 pts</span>
+        <span class="tr-combo-chip" id="triviaCombo" hidden>🔥 x0</span>
+      </div>
+      <div class="trivia-timer-bar"><i id="triviaTimerBar"></i></div>
+      <div class="trivia-q-card">
+        <span class="tr-q-cat" id="triviaCat">Trivia</span>
+        <h2 class="tr-q-text" id="triviaQText">…</h2>
+        <div class="tr-options" id="triviaOptions"></div>
+        <div class="tr-life-row">
+          <button type="button" class="tr-life-btn" data-lifeline="5050">🛟 50:50<small>-10 pts</small></button>
+          <button type="button" class="tr-life-btn" data-lifeline="2x">✖️ 2x Score<small>-15 pts</small></button>
+          <button type="button" class="tr-life-btn" data-lifeline="skip">⏭️ Skip<small>-10 pts</small></button>
+        </div>
+        <div class="tr-feedback" id="triviaFeedback" hidden></div>
+        <div class="tr-actions">
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="triviaNextBtn" hidden>Susunod →</button>
+        </div>
+      </div>
+      <p class="mini-status" id="triviaSpentNote">Lifeline spend: 0 pts</p>
+    </div>
+
+    <div id="triviaResult" hidden></div>
+  </section>
+
   <section class="tab-pane" id="tab-ranking" data-tab="ranking" aria-label="Ranggo ng buong klase">
     <div class="tab-head">
       <h1>🏆 Ranggo ng Buong Klase</h1>
@@ -272,6 +342,7 @@
     <p class="rank-note">🎮 Kumpletuhin ang mga aralin, daily mission at 📝 mock exam para dumami ang XP at umangat ang puwesto!</p>
     <p class="rank-privacy">🔒 Protektado ang pangalan: unang dalawang titik at inisyal lang ng apelyido ang nakikita (hal. <b>Em*** A.</b>). <span>Names are slightly masked for privacy.</span></p>
     <div class="rank-list-head"><b>Buong klase</b><span id="rankCount">—</span></div>
+    <p class="mini-status" id="rankSource">—</p>
     <div class="rank-list" id="rankList"></div>
   </section>
 
@@ -289,6 +360,7 @@
     <button type="button" class="nav-btn" data-go="roadmap"><span class="nav-ic" aria-hidden="true">🗺️</span><span>Roadmap</span><small>로드맵</small></button>
     <button type="button" class="nav-btn" data-go="exam"><span class="nav-ic" aria-hidden="true">📝</span><span>Exam</span><small>UBT</small></button>
     <button type="button" class="nav-btn" data-go="review"><span class="nav-ic" aria-hidden="true">🔁</span><span>Review</span><i class="nav-badge" id="reviewBadge" hidden>0</i><small>복습</small></button>
+    <button type="button" class="nav-btn" data-go="trivia"><span class="nav-ic" aria-hidden="true">🎮</span><span>Trivia</span><small>게임</small></button>
     <button type="button" class="nav-btn" data-go="ranking"><span class="nav-ic" aria-hidden="true">🏆</span><span>Ranking</span><small>랭킹</small></button>
     <button type="button" class="nav-btn" data-go="teacher"><span class="nav-ic" aria-hidden="true">👩‍🏫</span><span>Teacher</span><small>반 관리</small></button>
   </div>
@@ -310,7 +382,9 @@
   </div>
 </div>
 
+<script src="config.js"></script>
 <script src="demo-exam-data.js"></script>
+<script src="demo-week234-data.js"></script>
 <script src="demo.js"></script>
 </body>
 </html>

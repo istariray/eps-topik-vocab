@@ -1,4 +1,4 @@
-# demo-assets — 별깨비 EPS-TOPIK v6.1 demo assets
+# demo-assets — 별깨비 EPS-TOPIK v6.2 demo assets
 
 Only used by `demo.html` / `demo.css` / `demo.js` (the demo app). The live vocabulary app
 (`index.html`, `app.js`, `styles.css`, `words-data.js`, `config.js`, `vendor/`) does not load these files.
@@ -25,3 +25,12 @@ Only used by `demo.html` / `demo.css` / `demo.js` (the demo app). The live vocab
 
 All content is original EPS-TOPIK study material (Tagalog main + easy English support); no text, sentences or
 images from Bunpo, Master JC or the official public question bank are copied.
+
+## v6.2 additions (Week 2~4 + Trivia)
+
+- `audio/`: **+160 MP3** for Week 2–4 (45 new vocabulary words with example sentences, 27 grammar example sentences ×9 lessons, and 12 listening quiz tracks).
+  - Naming: `w2d1_v1`, `w2d1_v1ex` (word / example), `w2d1_e1`… (grammar examples), `w2d1_q6` (listening quiz) — same pattern for w2/w3/w4.
+  - Voice: `ko-kr-assistant-3` (same consistent voice as v6), mono 24 kHz 32 kbps MP3.
+  - Total audio files: 134 (v6/v6.1) + 160 (v6.2) = **294**.
+- `demo-week234-data.js`: Week 2–4 curriculum (12 lessons · 93 quiz items · 40 curated trivia questions + 45 auto-generated vocab trivia).
+- Live class DB: Supabase `public.eps_students` / `public.eps_progress` (RLS anon SELECT/INSERT/UPDATE); `demo.html` loads `config.js` for the anon URL/key and falls back to localStorage + mock class data when offline.

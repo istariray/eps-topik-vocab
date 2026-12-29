@@ -681,6 +681,87 @@
 
   const LUNCH_IDS = ['d1-q4', 'd2-q2', 'd3-q4'];
 
+  /* ============================================================
+     v6.2 · WEEK 2~4 (1-month course) — data from demo-week234-data.js
+     ============================================================ */
+  const WEEK234 = window.EPS_WEEK234 || { weeks: [], lessons: {}, questions: {}, trivia: [] };
+  if (WEEK234.questions) Object.assign(QUESTIONS, WEEK234.questions);
+
+  function vocabCard234(v, n) {
+    return '<div class="wear-card v234-card">' +
+      '<span class="v234-num">' + n + '</span>' +
+      '<div class="wear-info">' +
+        '<div class="wear-top"><b class="wear-ko">' + esc(v.ko) + '</b><span class="rom">[' + v.rom + ']</span>' + spk(v.audio, '', 'spk-mini') + '</div>' +
+        '<p class="wear-tl">' + v.tl + '</p>' +
+        '<p class="wear-en">' + v.en + '</p>' +
+        '<div class="wear-ex"><span>' + v.exKo + '</span><span class="rom">' + v.exRom + '</span>' + spk(v.exAudio, '', 'spk-mini') + '</div>' +
+        '<p class="wear-ex-tl">' + v.exTl + ' <span class="rom">· ' + v.exEn + '</span></p>' +
+      '</div></div>';
+  }
+  function buildDaySlides234(d) {
+    const g = d.grammar || {};
+    const rules = (g.rules || []).map(function (r) { return '<span class="rule-pill ' + r.cls + '">' + r.html + '</span>'; }).join('');
+    const exs = (g.examples || []).map(function (e) { return exCard(e.ko, e.rom, e.tl, e.en, e.audio); }).join('');
+    const s1 = '<div class="slide"><h2 class="slide-title">' + g.title + '</h2>' +
+      '<div class="lang-box tl"><span class="lang-tag">TL · TAGALOG</span>' + g.tl + '</div>' +
+      '<div class="lang-box en"><span class="lang-tag">EN · ENGLISH</span>' + g.en + '</div>' +
+      '<div class="grammar-rule">' + rules + '</div>' +
+      '<div class="example-cards">' + exs + '</div>' +
+      (g.tip ? '<div class="tip-box">' + g.tip + '</div>' : '') + '</div>';
+    const v = d.vocab || [];
+    const s2 = '<div class="slide"><h2 class="slide-title">📚 Bagong salita (1–3)</h2>' +
+      '<div class="lang-box tl"><span class="lang-tag">TL · TAGALOG</span><p>Pindutin ang 🔊 para marinig ang salita at ang halimbawang pangungusap. Tandaan ang tamang anyo ng pandiwa sa pangungusap.</p></div>' +
+      '<div class="v234-grid">' + v.slice(0, 3).map(function (x, i) { return vocabCard234(x, i + 1); }).join('') + '</div>' +
+      '<div class="lang-box en"><span class="lang-tag">EN · ENGLISH</span><p>Tap 🔊 to hear the word and its example sentence.</p></div></div>';
+    const s3 = '<div class="slide"><h2 class="slide-title">📚 Bagong salita (4–6)</h2>' +
+      '<div class="v234-grid">' + v.slice(3, 6).map(function (x, i) { return vocabCard234(x, i + 4); }).join('') + '</div>' +
+      '<div class="tip-box">💡 Tandaan ang <b>anyo</b> ng pandiwa: hal. <span class="ko-inline">' + (g.examples && g.examples[0] ? g.examples[0].ko : '') + '</span></div></div>';
+    const cmp = (g.compare || []).map(function (c) {
+      return '<div class="ct-row ' + (c.ok ? 'is-ok' : 'is-no') + '"><span class="ct-x">' + (c.ok ? '✓' : '✗') + '</span><b>' + c.ko + '</b><span>' + c.tl + '</span></div>';
+    }).join('');
+    const s4 = '<div class="slide"><h2 class="slide-title">🔍 Tama o Mali? + mga tips</h2>' +
+      '<div class="compare-table">' + cmp + '</div>' +
+      (g.caution ? '<div class="caution-box">' + g.caution + '</div>' : '') + '</div>';
+    return [s1, s2, s3, s4];
+  }
+  function buildCheckpointSlides234(d) {
+    const it = d.intro || {};
+    return ['<div class="slide"><h2 class="slide-title">' + (it.title || d.title) + '</h2>' +
+      '<div class="lang-box tl"><span class="lang-tag">TL · TAGALOG</span>' + (it.tl || '') + '</div>' +
+      '<div class="lang-box en"><span class="lang-tag">EN · ENGLISH</span>' + (it.en || '') + '</div>' +
+      (it.tip ? '<div class="tip-box">' + it.tip + '</div>' : '') +
+      '<div class="tip-box">💡 Kailangan ng <b>8 / 10</b> para pumasa. Lahat ng mali ay awtomatikong mapupunta sa <b>Review</b>.</div></div>'];
+  }
+  (function registerWeek234() {
+    if (!WEEK234.lessons) return;
+    Object.keys(WEEK234.lessons).forEach(function (id) {
+      const d = WEEK234.lessons[id];
+      const slides = d.checkpoint ? buildCheckpointSlides234(d) : buildDaySlides234(d);
+      const def = {
+        unit: 'w' + d.week, crumb: d.crumb, title: d.title, short: d.short, sub: d.sub, icon: d.icon,
+        slides: slides, quiz: d.quiz || [], week: d.week, bonusXp: d.bonusXp != null ? d.bonusXp : 20
+      };
+      if (d.passScore) { def.passScore = d.passScore; def.gate = true; }
+      LESSONS[id] = def;
+    });
+    (WEEK234.weeks || []).forEach(function (w) {
+      (w.ids || []).forEach(function (id) { if (LESSON_ORDER.indexOf(id) < 0) LESSON_ORDER.push(id); });
+    });
+    for (let i = 0; i < LESSON_ORDER.length; i++) NEXT_LESSON[LESSON_ORDER[i]] = LESSON_ORDER[i + 1] || null;
+  })();
+  function lessonWeekNo(id) {
+    const d = LESSONS[id];
+    if (d && d.week != null) return d.week;
+    if (String(id).indexOf('w0') === 0) return 0;
+    return 1;
+  }
+  function currentWeekNo() {
+    for (let w = 4; w >= 2; w--) {
+      if (state && state.progress && state.progress['w' + w + '-checkpoint']) return w;
+    }
+    return 1;
+  }
+
   /* ---- v6.1 official exam metadata (from demo-exam-data.js) ---- */
   const EXAM_META = window.EPS_EXAM_META || {};
   const EXAM_FULL_IDS = EXAM_META.fullIds || ['ex-r1', 'ex-r2', 'ex-r3', 'ex-r4', 'ex-r5', 'ex-l1', 'ex-l2', 'ex-l3', 'ex-l4', 'ex-l5'];
@@ -783,7 +864,15 @@
       lastExamResult: null,
       lastLesson: null,
       lunchDate: null,
-      lunchScore: null
+      lunchScore: null,
+      /* v6.2 */
+      triviaPoints: 0,
+      triviaDate: null,
+      triviaHistory: [],
+      triviaLast: null,
+      lastActiveDate: null,
+      lastPenalty: null,
+      cloud: false
     };
   }
   function storeKey(code) { return STORE_PREFIX + code; }
@@ -796,7 +885,9 @@
         const merged = Object.assign(base, saved);
         if (!Array.isArray(merged.wrong)) merged.wrong = [];
         if (!Array.isArray(merged.examHistory)) merged.examHistory = [];
+        if (!Array.isArray(merged.triviaHistory)) merged.triviaHistory = [];
         if (!merged.progress || typeof merged.progress !== 'object') merged.progress = {};
+        if (typeof merged.triviaPoints !== 'number') merged.triviaPoints = 0;
         return merged;
       }
     } catch (e) { /* ignore corrupt data */ }
@@ -805,6 +896,108 @@
   function saveState() {
     if (!state) return;
     try { localStorage.setItem(storeKey(state.code), JSON.stringify(state)); } catch (e) { /* quota/full */ }
+  }
+
+  /* ============================================================
+     v6.2 · SUPABASE LIVE CLASS DB (localStorage + cloud sync)
+     Tables: eps_students · eps_progress (RLS: anon SELECT/INSERT/UPDATE)
+     Offline → lahat ay lokal pa rin (fallback sa mock data).
+     ============================================================ */
+  const CLOUD = (function () {
+    const cfg = window.GDI_CONFIG || {};
+    const url = cfg.SUPABASE_URL || '';
+    const key = cfg.SUPABASE_ANON_KEY || '';
+    return { url: url, key: key, ready: !!(url && key && typeof fetch === 'function') };
+  })();
+  let cloudClass = null;
+  let cloudStatus = 'idle';
+
+  function cloudReq(path, opts) {
+    if (!CLOUD.ready) return Promise.reject(new Error('cloud disabled'));
+    opts = opts || {};
+    const headers = Object.assign({ 'apikey': CLOUD.key, 'Authorization': 'Bearer ' + CLOUD.key, 'Content-Type': 'application/json' }, opts.headers || {});
+    const init = { method: opts.method || 'GET', headers: headers };
+    if (opts.body !== undefined) init.body = JSON.stringify(opts.body);
+    let timer = null;
+    if (typeof AbortController === 'function') {
+      const ctrl = new AbortController();
+      init.signal = ctrl.signal;
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) { /* noop */ } }, 8000);
+    }
+    const done = function () { if (timer) { clearTimeout(timer); timer = null; } };
+    return fetch(CLOUD.url + '/rest/v1/' + path, init).then(function (r) {
+      done();
+      if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' ' + t.slice(0, 140)); });
+      if (r.status === 204) return null;
+      return r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+    }, function (e) { done(); throw e; });
+  }
+  function cloudGetStudent(code) {
+    return cloudReq('eps_students?student_code=eq.' + encodeURIComponent(code) + '&select=*').then(function (rows) { return (rows && rows[0]) || null; });
+  }
+  function totalPoints() { return (state ? (state.xp || 0) : 0) + (state && state.triviaPoints ? state.triviaPoints : 0); }
+  function cloudPushStudent() {
+    if (!state || !CLOUD.ready || state.code === 'GUEST') return Promise.resolve();
+    const body = {
+      student_code: state.code, display_name: state.name, class_group: state.batch,
+      total_points: totalPoints(), trivia_points: state.triviaPoints || 0,
+      streak_days: state.streak || 0, last_active_date: state.lastActiveDate || todayKey()
+    };
+    return cloudReq('eps_students?on_conflict=student_code', {
+      method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: body
+    }).catch(function () { cloudStatus = (cloudStatus === 'ok') ? 'stale' : 'offline'; });
+  }
+  function cloudLogProgress(p) {
+    if (!state || !CLOUD.ready || state.code === 'GUEST') return Promise.resolve();
+    const body = {
+      student_code: state.code, mode: p.mode,
+      week_no: p.week_no == null ? null : p.week_no,
+      score: p.score == null ? null : Math.round(p.score),
+      max_score: p.max_score == null ? null : Math.round(p.max_score),
+      wrong_ids: p.wrong_ids || []
+    };
+    return cloudReq('eps_progress', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: body })
+      .catch(function () { cloudStatus = (cloudStatus === 'ok') ? 'stale' : 'offline'; });
+  }
+  function fetchCloudClass() {
+    if (!CLOUD.ready) return Promise.reject(new Error('cloud disabled'));
+    return Promise.all([
+      cloudReq('eps_students?select=*&order=total_points.desc'),
+      cloudReq('eps_progress?select=id,student_code,mode,week_no,score,max_score,wrong_ids,created_at&order=created_at.desc&limit=1000')
+    ]).then(function (res) {
+      cloudClass = { students: res[0] || [], progress: res[1] || [], at: Date.now() };
+      cloudStatus = 'ok';
+      return cloudClass;
+    }).catch(function (e) {
+      cloudStatus = cloudClass ? 'stale' : 'offline';
+      throw e;
+    });
+  }
+  function refreshCloudClass() {
+    if (!CLOUD.ready) { cloudStatus = 'offline'; return Promise.resolve(null); }
+    if (cloudStatus !== 'ok') cloudStatus = 'loading';
+    return fetchCloudClass().then(function (c) { renderRanking(); renderTeacher(); return c; }, function () { renderRanking(); renderTeacher(); return null; });
+  }
+  function cloudSyncStudent() {
+    if (!state || !CLOUD.ready || state.code === 'GUEST') return Promise.resolve();
+    const code = state.code;
+    return cloudGetStudent(code).then(function (row) {
+      if (row) {
+        const cloudTotal = row.total_points || 0, cloudTriv = row.trivia_points || 0;
+        if (!state._hadLocal) {
+          state.triviaPoints = cloudTriv;
+          state.xp = Math.max(0, cloudTotal - cloudTriv);
+          state.streak = Math.max(state.streak || 0, row.streak_days || 0);
+        } else {
+          if (cloudTriv > (state.triviaPoints || 0)) state.triviaPoints = cloudTriv;
+          const localTotal = totalPoints();
+          if (cloudTotal > localTotal) state.xp += cloudTotal - localTotal;
+        }
+        state.cloud = true;
+        saveState(); updateHeader(); updateTodayStatus(); renderTriviaHome();
+      }
+      return cloudPushStudent();
+    }).then(function () { return refreshCloudClass(); }).catch(function () { cloudStatus = 'offline'; });
   }
   function calcStreak(dates) {
     const set = new Set(dates || []);
@@ -818,6 +1011,18 @@
   }
   function touchAttendance() {
     const t = todayKey();
+    /* v6.2 missed-day rule: 1 missed day = -1 trivia point (floored at 0) */
+    const prev = state.lastActiveDate;
+    if (prev && prev < t) {
+      const diff = Math.round((new Date(t + 'T00:00:00') - new Date(prev + 'T00:00:00')) / 86400000);
+      if (diff > 1) {
+        const missed = diff - 1;
+        const penalty = Math.min(state.triviaPoints || 0, missed);
+        if (penalty > 0) state.triviaPoints = (state.triviaPoints || 0) - penalty;
+        state.lastPenalty = { date: t, missed: missed, penalty: penalty };
+      }
+    }
+    state.lastActiveDate = t;
     if (!state.attendance.includes(t)) state.attendance.push(t);
     state.streak = calcStreak(state.attendance);
     saveState();
@@ -909,17 +1114,38 @@
   function tryLogin() {
     const raw = ($('codeInput').value || '').trim().toUpperCase();
     if (!raw) { $('loginErr').textContent = 'Ipasok ang student code (hal. GDI-EMILY).'; $('loginErr').hidden = false; return; }
-    if (!CODES[raw]) {
-      $('loginErr').textContent = 'Hindi kilala ang code na ito. Subukan ang GDI-EMILY, GDI-RM, GDI-BM, o pindutin ang Try Mode.';
-      $('loginErr').hidden = false;
+    if (CODES[raw]) { activate(raw); return; }
+    /* v6.2: any student seeded in Supabase eps_students can log in by code */
+    if (CLOUD.ready) {
+      $('loginErr').hidden = true;
+      cloudGetStudent(raw).then(function (row) {
+        if (row) {
+          CODES[raw] = {
+            name: row.display_name, batch: row.class_group,
+            role: row.class_group === 'Teacher' ? 'teacher' : 'student',
+            emoji: row.class_group === 'Teacher' ? '👨‍🏫' : '🧑'
+          };
+          activate(raw);
+        } else {
+          $('loginErr').textContent = 'Hindi kilala ang code na ito. Subukan ang GDI-EMILY, GDI-RM, GDI-BM, o pindutin ang Try Mode.';
+          $('loginErr').hidden = false;
+        }
+      }).catch(function () {
+        $('loginErr').textContent = 'Hindi ma-check ang code ngayon (offline). Subukan ang GDI-EMILY / GDI-RM / GDI-BM.';
+        $('loginErr').hidden = false;
+      });
       return;
     }
-    activate(raw);
+    $('loginErr').textContent = 'Hindi kilala ang code na ito. Subukan ang GDI-EMILY, GDI-RM, GDI-BM, o pindutin ang Try Mode.';
+    $('loginErr').hidden = false;
   }
   function activate(code) {
     const switching = !!state;
+    let hadLocal = false;
+    try { hadLocal = !!localStorage.getItem(storeKey(code)); } catch (e) { /* noop */ }
     activeCode = code;
     state = loadState(code);
+    state._hadLocal = hadLocal;
     try { localStorage.setItem(ACTIVE_KEY, code); } catch (e) { /* noop */ }
     touchAttendance();
     hideLogin();
@@ -935,6 +1161,10 @@
       switchTab(cur ? cur.dataset.tab : 'today');
     }
     showToast('👋 Maligayang pagdating, ' + state.name + '!');
+    if (state.lastPenalty && state.lastPenalty.date === todayKey() && state.lastPenalty.missed > 0) {
+      showToast('📉 -' + state.lastPenalty.penalty + ' trivia point · missed ' + state.lastPenalty.missed + ' day(s)');
+    }
+    cloudSyncStudent();
   }
   let activeCode = null;
 
@@ -954,6 +1184,7 @@
       b.classList.toggle('is-active', b.dataset.go === tab);
     });
     if (tab !== 'exam') { clearExamTimer(); stopExamAudio(); }
+    if (tab !== 'trivia') { stopTriviaTimer(); }
     if (tab === 'today') { updateTodayStatus(); }
     if (tab === 'roadmap') { if ($('lessonView').hidden) renderRoadmap(); }
     if (tab === 'exam') {
@@ -961,8 +1192,19 @@
       else renderExamIntro();
     }
     if (tab === 'review') renderReview();
-    if (tab === 'ranking') renderRanking();
-    if (tab === 'teacher') renderTeacher();
+    if (tab === 'trivia') {
+      if (triviaGame && !triviaGame.over) {
+        $('triviaHome').hidden = true; $('triviaResult').hidden = true; $('triviaPlay').hidden = false;
+        if (!triviaGame.answered) startTriviaTimer();
+        updateTriviaBar();
+      } else {
+        triviaGame = null;
+        $('triviaPlay').hidden = true; $('triviaResult').hidden = true; $('triviaHome').hidden = false;
+        renderTriviaHome();
+      }
+    }
+    if (tab === 'ranking') { renderRanking(); refreshCloudClass(); }
+    if (tab === 'teacher') { renderTeacher(); refreshCloudClass(); }
     window.scrollTo(0, 0);
   }
   function scrollToEl(el) {
@@ -986,6 +1228,7 @@
       return;
     }
     if (focus === 'ranking' || focus === 'rank') { switchTab('ranking'); return; }
+    if (focus === 'trivia' || focus === 'game') { switchTab('trivia'); return; }
     if (focus === 'review') { switchTab('review'); return; }
     if (focus === 'weekly' || focus === 'week' || focus === 'exam') { switchTab('exam'); return; }
     if (focus === 'teacher') { switchTab('teacher'); return; }
@@ -1001,6 +1244,13 @@
     const d = new Date();
     $('heroDate').textContent = dateLabelTl(d);
     $('helloName').textContent = state.name === 'Try Mode' ? 'kaibigan' : state.name;
+    const curId = currentLessonId();
+    const curDef = LESSONS[curId];
+    if ($('heroChip') && curDef) $('heroChip').textContent = curDef.crumb || 'LINGGO 1 · ARAW 1';
+    if ($('heroContinueBtn') && curDef) {
+      $('heroContinueBtn').setAttribute('data-open-lesson', curId);
+      $('heroContinueBtn').textContent = (state.progress[curId] ? '▶ Ulitin: ' : '▶ Ituloy: ') + curDef.short;
+    }
     const doneCount = LESSON_ORDER.filter(function (id) { return !!state.progress[id]; }).length;
     const last = state.examHistory.length ? state.examHistory[state.examHistory.length - 1] : null;
     $('hsLessons').textContent = '📘 ' + doneCount + ' / ' + LESSON_ORDER.length + ' aralin';
@@ -1059,7 +1309,7 @@
     $('rmBarFill').style.width = Math.round(doneCount / LESSON_ORDER.length * 100) + '%';
 
     const w0Done = LESSON_ORDER.slice(0, 4).filter(function (id) { return !!state.progress[id]; }).length;
-    const w1Done = LESSON_ORDER.slice(4).filter(function (id) { return !!state.progress[id]; }).length;
+    const w1Done = LESSON_ORDER.slice(4, 8).filter(function (id) { return !!state.progress[id]; }).length;
     const w0Expanded = !state.skipWeek0 || !!state.showW0;
 
     let html = '';
@@ -1101,7 +1351,20 @@
       '</div>' +
     '</div>';
 
-    html += '<div class="rm-locked-card">🔒 <b>Week 2</b> — paparating na (ia-unlock pagkatapos pumasa sa Week 1 Checkpoint): <i>-고 싶어요, -(으)세요, -(으)ㄹ 수 있어요</i> ...</div>';
+    (WEEK234.weeks || []).forEach(function (w, wi) {
+      const ids = w.ids || [];
+      const doneN = ids.filter(function (id) { return !!state.progress[id]; }).length;
+      const baseIdx = 8 + wi * 4;
+      html += '<div class="rm-unit is-w' + w.no + '" id="rmUnitW' + w.no + '">' +
+        '<div class="rm-unit-head">' +
+          '<span class="rm-unit-tag">' + w.tag + '</span>' +
+          '<h2>' + w.title + '</h2>' +
+          '<p>' + w.desc + '</p>' +
+          '<div class="rm-unit-meta"><span>' + doneN + ' / ' + ids.length + ' tapos</span><span>🎯 Pass line: Checkpoint 8 / 10</span></div>' +
+        '</div>' +
+        '<div class="rm-path">' + ids.map(function (id, i) { return rmStepHtml(id, baseIdx + i, !!(LESSONS[id] && LESSONS[id].gate)); }).join('') + '</div>' +
+      '</div>';
+    });
     $('roadmapList').innerHTML = html;
   }
 
@@ -1401,16 +1664,21 @@
     updateHeader();
     updateTodayStatus();
     updateReviewBadge();
+    /* v6.2: save to Supabase eps_progress (mode=vocab) + refresh student row */
+    cloudLogProgress({ mode: 'vocab', week_no: lessonWeekNo(c.id), score: res.correct, max_score: res.total, wrong_ids: res.wrongIds || [] });
+    cloudPushStudent();
+    refreshCloudClass();
     c.phase = 'done';
     c.step = c.total;
     if (c.runner) c.runner.done = true;
     $('lessonBody')._runner = null;
 
     const nextId = NEXT_LESSON[c.id];
+    const wkNo = lessonWeekNo(c.id);
     let html = '<div class="slide" style="text-align:center">';
     html += '<div style="font-size:46px">' + (def.passScore ? (passed ? '🏆' : '💪') : '🎉') + '</div>';
     html += '<h2 class="slide-title">' + (def.passScore
-      ? (passed ? 'Pumasa ka sa Week 1 Checkpoint!' : 'Kulang pa ng kaunti — ulitin natin!')
+      ? (passed ? 'Pumasa ka sa Week ' + wkNo + ' Checkpoint!' : 'Kulang pa ng kaunti — ulitin natin!')
       : 'Tapos na ang aralin!') + '</h2>';
     html += '<p class="slide-lead">' + esc(def.title) + '</p>';
     html += '<div style="display:flex;justify-content:center;gap:22px;margin:10px 0 12px">' +
@@ -1422,7 +1690,7 @@
       html += '<div class="pg-labels"><span>0</span><span>8 · passing</span><span>10</span></div>' +
         '<div class="pass-gauge"><div class="pg-fill" style="width:' + Math.min(100, res.correct / 10 * 100) + '%"></div><div class="pg-mark" style="left:80%"><span>8</span></div></div>' +
         '<p class="gauge-note ' + (passed ? 'is-pass' : 'is-fail') + '">' + (passed
-          ? '🎉 Lampas sa pass line (8/10). Handa ka na sa Week 2!'
+          ? (wkNo < 4 ? '🎉 Lampas sa pass line (8/10). Handa ka na sa Week ' + (wkNo + 1) + '!' : '🎉 Lampas sa pass line (8/10). Tapos na ang 1-buwang kurso! Subukan ang UBT Mock Exam.')
           : 'Kailangan ang 8 / 10 para pumasa. Balikan ang Review at subukan ulit.') + '</p>';
     }
     if (res.wrongIds && res.wrongIds.length) {
@@ -1432,6 +1700,7 @@
       '<button type="button" class="btn btn-primary btn-lg" data-lesson-back>← Balik sa Roadmap</button>' +
       (def.passScore && !passed ? '<button type="button" class="btn btn-orange" data-lesson-retry="' + c.id + '">🔄 Ulitin ang Checkpoint</button>' : '') +
       (nextId && passed && !def.passScore ? '<button type="button" class="btn btn-ghost" data-open-lesson="' + nextId + '">Susunod na aralin →</button>' : '') +
+      (def.passScore && passed && nextId ? '<button type="button" class="btn btn-ghost" data-open-lesson="' + nextId + '">Susunod: ' + esc(LESSONS[nextId].short) + ' →</button>' : '') +
       (def.passScore && passed ? '<button type="button" class="btn btn-ghost" data-go="exam">📝 Subukan ang UBT Mock Exam →</button>' : '') +
     '</div>';
     html += '</div>';
@@ -1561,6 +1830,282 @@
       '<div class="review-tags">' + tags + '</div>' +
       '<button type="button" class="btn btn-primary btn-lg btn-block" id="reviewStartAllBtn" style="margin-top:9px">▶ Magsanay lahat (' + list.length + ' tanong)</button>';
     $('reviewList').innerHTML = list.map(function (x) { return reviewItemHtml(x.w, x.q); }).join('');
+  }
+
+  /* ============================================================
+     v6.2 · TRIVIA GAME MODE
+     Daily 10 · 15s timer · 4-choice · ❤️ 3 hearts · lifelines (50:50 / 2x / Skip)
+     3+ combo bonus · missed-day -1 point · saved to eps_progress(mode=trivia)
+     ============================================================ */
+  const TRIVIA_COST = { '5050': 10, '2x': 15, 'skip': 10 };
+  const TRIVIA_MAX = 120;
+  let TRIVIA_BY_ID = {};
+  let TRIVIA_POOL = null;
+  let triviaGame = null;
+  let triviaTimerId = null;
+
+  function triviaPool() {
+    if (TRIVIA_POOL) return TRIVIA_POOL;
+    const curated = (WEEK234.trivia || []).slice();
+    const vocab = [];
+    Object.keys(LESSONS).forEach(function (id) { const L = LESSONS[id]; if (L.vocab) L.vocab.forEach(function (v) { vocab.push(v); }); });
+    const auto = vocab.map(function (v, i) {
+      const opts = [v.tl];
+      let k = 1;
+      while (opts.length < 4 && k < 400) {
+        const c = vocab[(i + k * 7 + 3) % vocab.length];
+        if (c && opts.indexOf(c.tl) < 0) opts.push(c.tl);
+        k++;
+      }
+      return { id: 'tv-v' + i, cat: '어휘 · ' + v.ko, q: 'Ano ang ibig sabihin ng “' + v.ko + '”?', options: opts, answer: 0,
+        explain: v.ko + ' [' + v.rom + '] = ' + v.tl + ' (' + v.en + '). ' + v.exKo };
+    });
+    TRIVIA_POOL = curated.concat(auto);
+    TRIVIA_POOL.forEach(function (t) { TRIVIA_BY_ID[t.id] = t; });
+    return TRIVIA_POOL;
+  }
+  function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function seededShuffle(arr, seed) {
+    const rnd = mulberry32(seed), a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function todayTriviaItems() {
+    const pool = triviaPool();
+    const seed = hashStr('trivia-' + todayKey());
+    const picked = seededShuffle(pool, seed).slice(0, 10);
+    return picked.map(function (q, i) {
+      const order = seededShuffle(q.options.map(function (_, k) { return k; }), hashStr(todayKey() + '-' + q.id + '-' + i));
+      return { q: q, order: order };
+    });
+  }
+  function renderTriviaHome() {
+    if (!state) return;
+    const today = todayKey();
+    const pts = state.triviaPoints || 0;
+    const doneToday = state.triviaDate === today;
+    if ($('triviaPtsBig')) $('triviaPtsBig').textContent = pts;
+    if ($('triviaStreakBig')) $('triviaStreakBig').textContent = (state.streak || 0) + ' 🔥';
+    if ($('triviaTodayState')) $('triviaTodayState').textContent = doneToday ? '✅ Tapos' : 'Hindi pa';
+    if ($('triviaStartBtn')) $('triviaStartBtn').textContent = doneToday ? '🔁 Mag-practice ulit (daily 10)' : '▶ Simulan ang Daily 10';
+    if ($('triviaDailyNote')) $('triviaDailyNote').textContent = doneToday
+      ? '✅ Tapos na ang Daily 10 ngayong araw' + (state.triviaLast ? (' · huling score: ' + state.triviaLast.net + ' pts') : '') + '. Ang practice ay hindi na nagdadagdag sa trivia points.'
+      : '10 tanong · 15s bawat isa · ❤️ 3 puso · 3+ combo may bonus · lifelines: 50:50 -10p · 2x -15p · Skip -10p';
+    const alert = $('triviaPenaltyAlert');
+    if (alert) {
+      if (state.lastPenalty && state.lastPenalty.date === today && state.lastPenalty.missed > 0) {
+        alert.hidden = false;
+        alert.textContent = '📉 -' + state.lastPenalty.penalty + ' point' + (state.lastPenalty.penalty === 1 ? '' : 's') + ' · hindi ka nakapasok ng ' + state.lastPenalty.missed + ' araw (' + (state.lastPenalty.penalty ? 'nabawas sa trivia points' : 'walang puntos na mababawas') + ').';
+      } else { alert.hidden = true; }
+    }
+    const histEl = $('triviaHistory');
+    if (histEl) {
+      const hist = state.triviaHistory || [];
+      histEl.innerHTML = hist.length
+        ? hist.slice(0, 10).map(function (h) {
+            return '<div class="trivia-home-row"><b>' + esc(h.date) + ' · ' + h.net + ' pts</b><span>' + h.correct + '/10 tamang sagot · 🔥 max combo ' + (h.maxCombo || 0) + ' · ❤️ ' + h.hearts + (h.added ? '' : ' · practice') + '</span></div>';
+          }).join('')
+        : '<div class="t-empty">Wala pang trivia game. Simulan ang Daily 10 ngayon! 🎮</div>';
+    }
+  }
+  function stopTriviaTimer() { if (triviaTimerId) { clearInterval(triviaTimerId); triviaTimerId = null; } }
+  function startTrivia() {
+    if (!state) return;
+    triviaGame = {
+      items: todayTriviaItems(), idx: 0, hearts: 3, score: 0, spent: 0, combo: 0, maxCombo: 0,
+      correct: 0, wrongIds: [], wrongLog: [], answered: false, over: false, timer: 15,
+      flags: { removed: [], x2: false, skipped: false }
+    };
+    $('triviaHome').hidden = true;
+    $('triviaResult').hidden = true;
+    $('triviaPlay').hidden = false;
+    window.scrollTo(0, 0);
+    renderTriviaQuestion();
+  }
+  function updateTriviaBar() {
+    const g = triviaGame; if (!g) return;
+    $('triviaHearts').textContent = '❤️'.repeat(Math.max(0, g.hearts)) + '🤍'.repeat(Math.max(0, 3 - g.hearts));
+    const t = $('triviaTimer');
+    t.textContent = g.timer + 's';
+    t.classList.toggle('is-low', g.timer <= 5);
+    if ($('triviaTimerBar')) $('triviaTimerBar').style.width = Math.max(0, Math.min(100, g.timer / 15 * 100)) + '%';
+    $('triviaProgress').textContent = (g.idx + 1) + ' / ' + g.items.length;
+    $('triviaScore').textContent = Math.max(0, g.score - g.spent) + ' pts';
+    const combo = $('triviaCombo');
+    combo.hidden = g.combo < 2;
+    combo.textContent = '🔥 x' + g.combo + ' combo';
+    if ($('triviaSpentNote')) $('triviaSpentNote').textContent = 'Lifeline spend: ' + g.spent + ' pts' + (g.spent ? ' (binabawas sa score)' : '');
+  }
+  function startTriviaTimer() {
+    stopTriviaTimer();
+    triviaGame.timer = 15;
+    updateTriviaBar();
+    triviaTimerId = setInterval(function () {
+      if (!triviaGame || triviaGame.answered || triviaGame.over) { stopTriviaTimer(); return; }
+      triviaGame.timer--;
+      updateTriviaBar();
+      if (triviaGame.timer <= 0) { stopTriviaTimer(); answerTrivia(-1); }
+    }, 1000);
+  }
+  function renderTriviaQuestion() {
+    const g = triviaGame; if (!g) return;
+    const item = g.items[g.idx], q = item.q;
+    g.answered = false; g.flags = { removed: [], x2: false, skipped: false };
+    $('triviaCat').textContent = q.cat || 'Trivia';
+    $('triviaQText').textContent = q.q;
+    $('triviaOptions').innerHTML = item.order.map(function (oi, k) {
+      return '<button type="button" class="tr-opt" data-triv-opt="' + oi + '"><span class="tr-key">' + 'ABCD'[k] + '</span><span>' + esc(q.options[oi]) + '</span></button>';
+    }).join('');
+    const fb = $('triviaFeedback'); fb.hidden = true; fb.className = 'tr-feedback'; fb.innerHTML = ''; fb.style.background = '';
+    const nb = $('triviaNextBtn'); nb.hidden = true; nb.textContent = 'Susunod →';
+    document.querySelectorAll('#triviaPlay .tr-life-btn').forEach(function (b) { b.disabled = false; });
+    startTriviaTimer();
+  }
+  function answerTrivia(optIdx) {
+    const g = triviaGame; if (!g || g.answered || g.over) return;
+    stopTriviaTimer();
+    g.answered = true;
+    const item = g.items[g.idx], q = item.q;
+    const ok = optIdx === q.answer;
+    const timeout = optIdx === -1;
+    $('triviaOptions').querySelectorAll('.tr-opt').forEach(function (b) {
+      const oi = Number(b.dataset.trivOpt);
+      b.disabled = true;
+      if (oi === q.answer) b.classList.add('is-correct');
+      else if (oi === optIdx) b.classList.add('is-wrong');
+      else b.classList.add('is-dim');
+    });
+    document.querySelectorAll('#triviaPlay .tr-life-btn').forEach(function (b) { b.disabled = true; });
+    const fb = $('triviaFeedback');
+    if (ok) {
+      g.correct++;
+      g.combo++;
+      g.maxCombo = Math.max(g.maxCombo, g.combo);
+      const comboBonus = g.combo >= 3 ? Math.min(15, (g.combo - 2) * 5) : 0;
+      const base = 10 + comboBonus;
+      const pts = g.flags.x2 ? base * 2 : base;
+      g.score += pts;
+      fb.className = 'tr-feedback is-ok';
+      fb.innerHTML = '✅ <b>Tama!</b> +' + pts + ' pts' + (g.flags.x2 ? ' <b>(2x Score!)</b>' : '') +
+        (comboBonus ? '<br>🔥 <b>Combo x' + g.combo + '!</b> +' + comboBonus + ' combo bonus' : '') +
+        '<span class="tr-fb-explain">' + esc(q.explain) + '</span>';
+    } else {
+      g.hearts--;
+      g.combo = 0;
+      g.wrongIds.push(q.id);
+      g.wrongLog.push({ q: q, your: timeout ? null : q.options[optIdx] });
+      fb.className = 'tr-feedback is-no';
+      fb.innerHTML = (timeout ? '⌛ <b>Ubos na ang oras!</b>' : '❌ <b>Mali.</b>') +
+        ' Tamang sagot: <b>' + esc(q.options[q.answer]) + '</b>' +
+        '<span class="tr-fb-explain">' + esc(q.explain) + '</span>';
+    }
+    fb.hidden = false;
+    const nb = $('triviaNextBtn');
+    nb.hidden = false;
+    nb.textContent = (g.hearts <= 0 || g.idx >= g.items.length - 1) ? 'Tingnan ang resulta →' : 'Susunod →';
+    updateTriviaBar();
+  }
+  function useTriviaLifeline(kind) {
+    const g = triviaGame; if (!g || g.answered || g.over) return;
+    const item = g.items[g.idx], q = item.q;
+    if (kind === '5050') {
+      if (g.flags.removed.length) return;
+      const wrongs = item.order.filter(function (oi) { return oi !== q.answer; });
+      const kill = wrongs.slice(0, 2);
+      g.flags.removed = kill;
+      g.spent += TRIVIA_COST['5050'];
+      $('triviaOptions').querySelectorAll('.tr-opt').forEach(function (b) {
+        if (kill.indexOf(Number(b.dataset.trivOpt)) >= 0) { b.disabled = true; b.classList.add('is-dim'); }
+      });
+      document.querySelector('#triviaPlay [data-lifeline="5050"]').disabled = true;
+      showToast('🛟 50:50 — tinanggal ang 2 maling sagot (-10 pts)');
+    } else if (kind === '2x') {
+      if (g.flags.x2) return;
+      g.flags.x2 = true;
+      g.spent += TRIVIA_COST['2x'];
+      document.querySelector('#triviaPlay [data-lifeline="2x"]').disabled = true;
+      showToast('✖️ 2x Score — doble ang puntos sa tanong na ito (-15 pts)');
+    } else if (kind === 'skip') {
+      if (g.flags.skipped) return;
+      g.flags.skipped = true;
+      g.spent += TRIVIA_COST['skip'];
+      stopTriviaTimer();
+      g.answered = true; g.combo = 0;
+      document.querySelectorAll('#triviaPlay .tr-life-btn').forEach(function (b) { b.disabled = true; });
+      $('triviaOptions').querySelectorAll('.tr-opt').forEach(function (b) { b.disabled = true; b.classList.add('is-dim'); });
+      const fb = $('triviaFeedback');
+      fb.className = 'tr-feedback';
+      fb.style.background = '#F3EEFF';
+      fb.innerHTML = '⏭️ <b>Nalaktawan</b> — walang bawas puso. (Combo reset, -10 pts)';
+      fb.hidden = false;
+      const nb = $('triviaNextBtn');
+      nb.hidden = false;
+      nb.textContent = (g.idx >= g.items.length - 1) ? 'Tingnan ang resulta →' : 'Susunod →';
+    }
+    updateTriviaBar();
+  }
+  function triviaNext() {
+    const g = triviaGame; if (!g || !g.answered) return;
+    if (g.hearts <= 0 || g.idx >= g.items.length - 1) { finishTrivia(); return; }
+    g.idx++;
+    renderTriviaQuestion();
+    window.scrollTo(0, 0);
+  }
+  function finishTrivia() {
+    const g = triviaGame; if (!g) return;
+    stopTriviaTimer();
+    g.over = true;
+    const today = todayKey();
+    const net = Math.max(0, g.score - g.spent);
+    const firstToday = state.triviaDate !== today;
+    let added = 0;
+    if (firstToday) { added = net; state.triviaPoints = (state.triviaPoints || 0) + net; state.triviaDate = today; }
+    state.triviaLast = { date: today, net: net, correct: g.correct, total: g.items.length, maxCombo: g.maxCombo, hearts: g.hearts, spent: g.spent, added: added };
+    state.triviaHistory = state.triviaHistory || [];
+    state.triviaHistory.unshift({ date: today, net: net, correct: g.correct, total: g.items.length, maxCombo: g.maxCombo, hearts: g.hearts, added: added, at: Date.now() });
+    if (state.triviaHistory.length > 10) state.triviaHistory = state.triviaHistory.slice(0, 10);
+    saveState();
+    updateHeader();
+    cloudLogProgress({ mode: 'trivia', week_no: null, score: net, max_score: TRIVIA_MAX, wrong_ids: g.wrongIds });
+    cloudPushStudent();
+    refreshCloudClass();
+    showTriviaResult(g, net, added, firstToday);
+  }
+  function showTriviaResult(g, net, added, firstToday) {
+    $('triviaPlay').hidden = true;
+    $('triviaHome').hidden = true;
+    const res = $('triviaResult');
+    res.hidden = false;
+    const heartsLeft = Math.max(0, g.hearts);
+    let html = '<div class="trivia-res-hero">' +
+      '<div class="trr-kicker">DAILY TRIVIA RESULT · ' + todayKey() + '</div>' +
+      '<div class="trr-score" id="triviaResultScore">' + net + '<small> pts</small></div>' +
+      '<p class="trr-sub">' + g.correct + ' / ' + g.items.length + ' tamang sagot · ' + (firstToday ? ('+' + added + ' trivia points idinagdag') : 'Practice mode — hindi na nadadagdag sa points') + '</p>' +
+    '</div>';
+    html += '<div class="trivia-stats-row">' +
+      '<div><b>' + g.maxCombo + '</b><span>Max combo 🔥</span></div>' +
+      '<div><b>' + heartsLeft + ' / 3</b><span>Puso ❤️</span></div>' +
+      '<div><b>-' + g.spent + '</b><span>Lifeline pts</span></div>' +
+      '<div><b>' + (state.triviaPoints || 0) + '</b><span>Total trivia pts</span></div>' +
+    '</div>';
+    if (g.wrongLog.length) {
+      html += '<div class="card"><div class="card-head"><h2>📘 Mga mali mo (' + g.wrongLog.length + ')</h2></div>';
+      g.wrongLog.forEach(function (w) {
+        html += '<div class="tr-wrong-item"><b>' + esc(w.q.q) + '</b>' +
+          (w.your ? 'Sagot mo: ' + esc(w.your) + ' · ' : '') +
+          '<span class="trw-ans">Tama: ' + esc(w.q.options[w.q.answer]) + '</span>' +
+          '<span class="trw-ex">' + esc(w.q.explain) + '</span></div>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="result-actions">' +
+      '<button type="button" class="btn btn-primary btn-lg btn-block" id="triviaAnotherBtn">' + (firstToday ? '🔁 Mag-practice ulit' : '🔁 Maglaro ulit') + '</button>' +
+      '<button type="button" class="btn btn-ghost btn-block" id="triviaBackHomeBtn" style="margin-top:6px">← Bumalik sa Trivia home</button>' +
+    '</div>';
+    res.innerHTML = html;
+    window.scrollTo(0, 0);
+    if (added > 0) showToast('🎮 +' + added + ' trivia points!');
   }
 
   /* ============================================================
@@ -1872,6 +2417,10 @@
     updateHeader();
     updateReviewBadge();
     updateTodayStatus();
+    /* v6.2: save to Supabase eps_progress (mode=exam, 100-point scale) */
+    cloudLogProgress({ mode: 'exam', week_no: currentWeekNo(), score: s100, max_score: 100, wrong_ids: wrong.map(function (w) { return w.qid; }) });
+    cloudPushStudent();
+    refreshCloudClass();
     showExamResult(entry, xpGain);
   }
   function showExamResult(entry, xpGain) {
@@ -2005,7 +2554,29 @@
   /* ============================================================
      RANKING (masked full class — kept from v5)
      ============================================================ */
+  function cloudReady() { return !!(cloudClass && cloudClass.students && cloudClass.students.length); }
+  function getCloudRanking() {
+    const today = todayKey();
+    const list = cloudClass.students.filter(function (s) { return s.class_group !== 'Teacher'; }).map(function (s) {
+      return {
+        code: s.student_code, name: maskName(s.display_name), xp: s.total_points || 0,
+        streak: s.streak_days || 0, emoji: personEmoji(s.class_group), me: !!(state && s.student_code === state.code),
+        trivia: s.trivia_points || 0, present: s.last_active_date === today
+      };
+    });
+    if (state && state.role !== 'teacher' && !list.some(function (r) { return r.code === state.code; })) {
+      list.push({ code: state.code, name: maskName(state.name) || state.name, xp: totalPoints(), streak: state.streak, emoji: state.emoji || '🦊', me: true, trivia: state.triviaPoints || 0 });
+    }
+    list.sort(function (a, b) {
+      if (b.xp !== a.xp) return b.xp - a.xp;
+      if (a.me && !b.me) return -1;
+      if (b.me && !a.me) return 1;
+      return 0;
+    });
+    return list;
+  }
   function getRanking() {
+    if (cloudReady()) return getCloudRanking();
     const all = CLASSMATES.map(function (c) {
       return { name: maskName(c.name), xp: c.xp, streak: c.streak, emoji: c.emoji };
     });
@@ -2020,15 +2591,31 @@
   }
   function renderRanking() {
     if (!state) return;
+    const live = cloudReady();
     const ranking = getRanking();
     const myPos = ranking.findIndex(function (r) { return r.me; }) + 1;
     const maxXp = ranking[0].xp || 1;
     const above = myPos > 1 ? ranking[myPos - 2] : null;
-    const gap = above ? (above.xp - state.xp) : 0;
+    const myXp = live ? totalPoints() : state.xp;
+    const gap = above ? (above.xp - myXp) : 0;
     $('myRankBig').textContent = 'ika-' + myPos;
-    $('myXpBig').textContent = state.xp + ' XP';
-    $('myGap').textContent = above ? (gap <= 0 ? 'tied — isang tanong lang!' : gap + ' XP') : 'Nangunguna! 👑';
+    $('myXpBig').textContent = live ? (myXp + ' pts') : (state.xp + ' XP');
+    $('myGap').textContent = above ? (gap <= 0 ? 'tied — isang tanong lang!' : gap + (live ? ' pts' : ' XP')) : 'Nangunguna! 👑';
     $('rankCount').textContent = ranking.length + ' mag-aaral';
+    const srcEl = $('rankSource');
+    if (srcEl) {
+      if (live) {
+        const t = new Date(cloudClass.at || Date.now());
+        srcEl.textContent = '🟢 LIVE · Supabase DB · ' + cloudClass.students.length + ' students · ' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0') + ' updated';
+        srcEl.classList.add('is-ok');
+      } else if (cloudStatus === 'offline') {
+        srcEl.textContent = '🟡 Offline — localStorage + demo class fallback';
+        srcEl.classList.remove('is-ok');
+      } else {
+        srcEl.textContent = '⏳ Kumokonekta sa Supabase…';
+        srcEl.classList.remove('is-ok');
+      }
+    }
     const medals = ['🥇', '🥈', '🥉'];
     $('rankList').innerHTML = ranking.map(function (r, idx) {
       const pos = idx + 1;
@@ -2040,10 +2627,10 @@
         '<span class="rank-ava" aria-hidden="true">' + r.emoji + '</span>' +
         '<div class="rank-info">' +
           '<b>' + escapeRankName(r.name) + (r.me ? ' <i class="me-chip">Ikaw</i>' : '') + '</b>' +
-          '<span>🔥 ' + r.streak + ' araw sunod-sunod</span>' +
+          '<span>🔥 ' + r.streak + ' araw sunod-sunod' + (live && r.trivia != null ? ' · 🎮 ' + r.trivia + ' trivia' : '') + (live ? (r.present ? ' · 🟢 today' : '') : '') + '</span>' +
           '<div class="rank-bar"><i style="width:' + Math.max(6, Math.round(r.xp / maxXp * 100)) + '%"></i></div>' +
         '</div>' +
-        '<span class="rank-xp">' + r.xp + '<small>XP</small></span>' +
+        '<span class="rank-xp">' + r.xp + '<small>' + (live ? 'pts' : 'XP') + '</small></span>' +
       '</div>';
     }).join('');
     if (myRankPrev && myPos < myRankPrev) {
@@ -2058,7 +2645,91 @@
   /* ============================================================
      TEACHER DASHBOARD
      ============================================================ */
+  function personEmoji(batch) { return batch === 'Batch B' ? '🧑' : (batch === 'Teacher' ? '👨‍🏫' : '👩'); }
+  function daysBetweenKeys(a, b) {
+    if (!a || !b) return 999;
+    return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
+  }
+  function qidCat(qid) {
+    if (QUESTIONS[qid] && QUESTIONS[qid].cat) return QUESTIONS[qid].cat;
+    if (TRIVIA_BY_ID[qid] && TRIVIA_BY_ID[qid].cat) return TRIVIA_BY_ID[qid].cat;
+    return null;
+  }
+  function cloudRosterView() {
+    const today = todayKey();
+    const students = (cloudClass.students || []).filter(function (s) { return s.class_group !== 'Teacher'; });
+    const examsBy = {};
+    (cloudClass.progress || []).forEach(function (p) {
+      if (p.mode !== 'exam' || !p.max_score) return;
+      (examsBy[p.student_code] = examsBy[p.student_code] || []).push(p);
+    });
+    const list = students.map(function (s) {
+      const exams = (examsBy[s.student_code] || []).slice().sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
+      const last = exams[exams.length - 1], prev = exams[exams.length - 2];
+      const sc = last ? Math.round((last.score || 0) / last.max_score * 100) : 0;
+      const pv = prev ? Math.round((prev.score || 0) / prev.max_score * 100) : sc;
+      let weak = '—';
+      if (last && Array.isArray(last.wrong_ids) && last.wrong_ids.length) {
+        const m = {};
+        last.wrong_ids.forEach(function (q) { const c = qidCat(q) || '기타'; m[c] = (m[c] || 0) + 1; });
+        weak = Object.keys(m).sort(function (a, b) { return m[b] - m[a]; })[0];
+      }
+      const present = s.last_active_date === today;
+      const diff = daysBetweenKeys(s.last_active_date, today);
+      const lastSeen = present ? 'Ngayon' : (!s.last_active_date ? 'Wala pa' : (diff === 1 ? 'Kahapon' : diff + ' araw ang nakalipas'));
+      return {
+        code: s.student_code, name: s.display_name, batch: s.class_group, emoji: personEmoji(s.class_group),
+        present: present, lastSeen: lastSeen, score: sc, prev: pv, weak: weak,
+        total: s.total_points || 0, triviaPts: s.trivia_points || 0, streak: s.streak_days || 0,
+        live: !!(state && s.student_code === state.code)
+      };
+    });
+    const me = list.find(function (r) { return r.code === state.code; });
+    if (me) {
+      me.present = true; me.lastSeen = 'Ngayon (live)'; me.live = true;
+      if (state.lastExamResult) {
+        me.score = entry100(state.lastExamResult);
+        if (state.lastExamResult.weak && state.lastExamResult.weak[0]) me.weak = state.lastExamResult.weak[0].cat;
+      }
+    }
+    return list;
+  }
+  function cloudTopWrongView() {
+    const counts = {};
+    (cloudClass.progress || []).forEach(function (p) {
+      (Array.isArray(p.wrong_ids) ? p.wrong_ids : []).forEach(function (qid) {
+        if (!QUESTIONS[qid]) return; /* clinic set needs a real question object */
+        counts[qid] = (counts[qid] || 0) + 1;
+      });
+    });
+    const arr = Object.keys(counts).map(function (qid) {
+      const q = QUESTIONS[qid];
+      const label = (q.num ? 'No. ' + q.num + ' · ' : '') + (q.cat || '문항');
+      return { qid: qid, label: label, cat: q.cat || '실전 40문항', wrong: counts[qid] };
+    });
+    arr.sort(function (a, b) { return b.wrong - a.wrong; });
+    return arr.length ? arr : TOP_WRONG.map(function (t) { return Object.assign({}, t); });
+  }
+  function cloudWeakList(batch) {
+    const inBatch = {};
+    (cloudClass.students || []).forEach(function (s) {
+      if (batch === 'all' || s.class_group === 'Batch ' + batch) inBatch[s.student_code] = true;
+    });
+    const byCat = {}; let total = 0;
+    (cloudClass.progress || []).forEach(function (p) {
+      if (!inBatch[p.student_code]) return;
+      (Array.isArray(p.wrong_ids) ? p.wrong_ids : []).forEach(function (q) {
+        const c = qidCat(q); if (!c) return;
+        byCat[c] = (byCat[c] || 0) + 1; total++;
+      });
+    });
+    const arr = Object.keys(byCat).map(function (c) { return { cat: c, pct: total ? Math.round(byCat[c] / total * 100) : 0 }; })
+      .sort(function (a, b) { return b.pct - a.pct; }).slice(0, 5);
+    if (!arr.length) return WEAK_TYPES.ALL;
+    return arr;
+  }
   function rosterView() {
+    if (cloudReady()) return cloudRosterView();
     const list = ROSTER.map(function (r) { return Object.assign({}, r); });
     const last = state.lastExamResult;
     const live = list.find(function (r) { return r.code && r.code === state.code; });
@@ -2077,6 +2748,7 @@
     return list;
   }
   function topWrongView() {
+    if (cloudReady()) return cloudTopWrongView();
     const arr = TOP_WRONG.map(function (t) { return Object.assign({}, t); });
     (state.wrong || []).forEach(function (w) {
       const hit = arr.find(function (t) { return t.qid && t.qid === w.qid; });
@@ -2090,6 +2762,7 @@
     return arr;
   }
   function teacherWeakList(batch) {
+    if (cloudReady()) return cloudWeakList(batch);
     if (batch === 'A') return WEAK_TYPES.A;
     if (batch === 'B') return WEAK_TYPES.B;
     return WEAK_TYPES.ALL;
@@ -2108,7 +2781,12 @@
     const batchLabel = teacherBatch === 'all' ? 'Lahat (Batch A + B)' : 'Batch ' + teacherBatch;
 
     let html = '';
-    html += '<div class="t-head"><div><h1>👩‍🏫 Teacher Dashboard</h1><p>반 관리 대시보드 · Batch A / Batch B · live mula sa device na ito</p></div><span class="demo-note">DEMO DATA</span></div>';
+    const liveDb = cloudReady();
+    html += '<div class="t-head"><div><h1>👩‍🏫 Teacher Dashboard</h1><p>반 관리 대시보드 · Batch A / Batch B · ' + (liveDb ? ('live mula sa <b>Supabase DB</b> (' + cloudClass.students.length + ' rows · ' + cloudClass.progress.length + ' records)') : 'live mula sa device na ito') + '</p></div>' +
+      '<span class="demo-note" style="' + (liveDb ? 'background:var(--green)' : '') + '">' + (liveDb ? 'LIVE · SUPABASE' : (cloudStatus === 'offline' ? 'OFFLINE · DEMO' : 'DEMO DATA')) + '</span></div>';
+    if (liveDb) {
+      html += '<button type="button" class="btn btn-ghost btn-sm" id="teacherRefreshBtn" style="margin-bottom:8px">🔄 I-refresh ang Supabase data</button>';
+    }
     html += '<div class="t-batch-chips">' +
       '<button type="button" class="t-chip' + (teacherBatch === 'all' ? ' is-active' : '') + '" data-teacher-batch="all">Lahat</button>' +
       '<button type="button" class="t-chip' + (teacherBatch === 'A' ? ' is-active' : '') + '" data-teacher-batch="A">Batch A</button>' +
@@ -2216,6 +2894,7 @@
     renderRoadmap();
     renderExamIntro();
     renderReview();
+    renderTriviaHome();
     renderRanking();
     renderTeacher();
   }
@@ -2400,12 +3079,29 @@
 
     /* Teacher */
     $('teacherView').addEventListener('click', function (e) {
+      if (e.target.closest('#teacherRefreshBtn')) { refreshCloudClass(); showToast('🔄 Nilo-load ang latest Supabase data…'); return; }
       const chip = e.target.closest('[data-teacher-batch]');
       if (chip) { teacherBatch = chip.dataset.teacherBatch; renderTeacher(); return; }
       const csize = e.target.closest('[data-clinic-size]');
       if (csize) { clinicSize = Number(csize.dataset.clinicSize) || 10; clinicSetIds = []; renderTeacher(); return; }
       if (e.target.closest('#makeClinicBtn') || e.target.closest('#makeLectureBtn')) { makeClinicSet(); return; }
       if (e.target.closest('[data-run-clinic]') || e.target.closest('[data-run-lecture]')) { runClinicSet(); }
+    });
+
+    /* Trivia (v6.2) */
+    $('tab-trivia').addEventListener('click', function (e) {
+      if (e.target.closest('#triviaStartBtn')) { startTrivia(); return; }
+      const opt = e.target.closest('[data-triv-opt]');
+      if (opt) { answerTrivia(Number(opt.dataset.trivOpt)); return; }
+      const lf = e.target.closest('[data-lifeline]');
+      if (lf) { useTriviaLifeline(lf.dataset.lifeline); return; }
+      if (e.target.closest('#triviaNextBtn')) { triviaNext(); return; }
+      if (e.target.closest('#triviaAnotherBtn')) { startTrivia(); return; }
+      if (e.target.closest('#triviaBackHomeBtn')) {
+        triviaGame = null; stopTriviaTimer();
+        $('triviaResult').hidden = true; $('triviaPlay').hidden = true; $('triviaHome').hidden = false;
+        renderTriviaHome(); window.scrollTo(0, 0); return;
+      }
     });
 
     /* Quiz modal */
