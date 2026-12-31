@@ -1191,7 +1191,7 @@
     if (tab === 'roadmap') { if ($('lessonView').hidden) renderRoadmap(); }
     if (tab === 'exam') {
       if (state && state.examDraft) { if ($('examPlay').hidden) showExamPlay(); else startExamTimer(); }
-      else { renderExamIntro(); startLiveSessionTimer(); }
+      else { renderExamIntro(); startLiveSessionTimer(); if (!cloudClass && CLOUD.ready) refreshCloudClass(); }
     }
     if (tab === 'review') renderReview();
     if (tab === 'trivia') {
