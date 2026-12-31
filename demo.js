@@ -2833,6 +2833,15 @@
     html += '</div>';
     return html;
   }
+  function hofRowHtml(s, idx) {
+    return '<div class="hof-row' + (s.me ? ' is-me' : '') + '">' +
+      '<span class="hof-pos">' + (idx < 3 ? ['🥇', '🥈', '🥉'][idx] : (idx + 1)) + '</span>' +
+      '<span class="hof-ava" aria-hidden="true">' + s.emoji + '</span>' +
+      '<div class="hof-info"><b>' + esc(s.name) + (s.me ? ' <i class="me-chip">Ikaw</i>' : '') + '</b>' +
+        '<span>' + s.exams + ' exam' + (s.exams === 1 ? '' : 's') + ' · best ' + s.best + '/100' + (s.todayExams ? ' · 🟢 today ' + s.todayBest : '') + '</span></div>' +
+      '<span class="hof-pts">🏅 ' + s.examPts + '<small>pts</small></span>' +
+    '</div>';
+  }
   function hallOfFameHtml(compact) {
     const hof = hallOfFameData();
     const liveBadge = hof.live
@@ -2857,14 +2866,13 @@
       html += '<div class="hof-sec-title">🌍 Global Cumulative Ranking <small>· lahat ng mock exam, hindi nagre-reset</small></div>';
       html += '<div class="hof-list">';
       hof.list.slice(0, 10).forEach(function (s, i) {
-        html += '<div class="hof-row' + (s.me ? ' is-me' : '') + '">' +
-          '<span class="hof-pos">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span>' +
-          '<span class="hof-ava" aria-hidden="true">' + s.emoji + '</span>' +
-          '<div class="hof-info"><b>' + esc(s.name) + (s.me ? ' <i class="me-chip">Ikaw</i>' : '') + '</b>' +
-            '<span>' + s.exams + ' exam' + (s.exams === 1 ? '' : 's') + ' · best ' + s.best + '/100' + (s.todayExams ? ' · 🟢 today ' + s.todayBest : '') + '</span></div>' +
-          '<span class="hof-pts">🏅 ' + s.examPts + '<small>pts</small></span>' +
-        '</div>';
+        html += hofRowHtml(s, i);
       });
+      const myIdx = hof.me ? hof.list.findIndex(function (s) { return s.me; }) : -1;
+      if (myIdx >= 10) {
+        html += '<div class="hof-sep" aria-hidden="true">⋯</div>';
+        html += hofRowHtml(hof.list[myIdx], myIdx);
+      }
       html += '</div>';
       html += '<p class="hof-mine">' + (hof.me
         ? ('🎯 Aking mock exam points: <b>🏅 ' + hof.me.examPts + ' pts</b> · ' + hof.me.exams + ' exam' + (hof.me.exams === 1 ? '' : 's') + (hof.me.exams ? ' · best ' + hof.me.best + '/100' : ''))
