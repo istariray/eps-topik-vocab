@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#58CC02">
-  <meta name="description" content="별깨비 EPS-TOPIK v6.2 — Tagalog-first Korean lessons, Week 0~4 (1-month course), Supabase live class DB (ranking + teacher dashboard), real MP3 audio, official 40-question UBT mock exam (50:00) + weekly mini (12:30), and the daily Trivia game mode (hearts, lifelines, combo).">
-  <title>별깨비 EPS-TOPIK — v6.2 (Tagalog · Week 0~4 · Live DB · Trivia)</title>
+  <meta name="description" content="별깨비 EPS-TOPIK v6.3 — Tagalog-first Korean lessons, Week 0~4 (1-month course), Supabase live class DB (ranking + teacher dashboard), real MP3 audio, official 40-question UBT mock exam (50:00) with Application No. / Seat No. / A- A+ text size, daily live session countdown (PHT), weekly mini (12:30), Trivia game mode, and the global Hall of Fame (today's top 3 + cumulative mock exam points).">
+  <title>별깨비 EPS-TOPIK — v6.3 (Tagalog · Week 0~4 · Live DB · Trivia · Hall of Fame)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="demo.css">
 </head>
@@ -15,7 +15,7 @@
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
     <div class="brand-row">
-      <div class="brand"><span class="star" aria-hidden="true">🌟</span> 별깨비 EPS-TOPIK <span class="demo-tag">v6.2 DEMO</span></div>
+      <div class="brand"><span class="star" aria-hidden="true">🌟</span> 별깨비 EPS-TOPIK <span class="demo-tag">v6.3 DEMO</span></div>
       <div class="top-actions">
         <button type="button" class="eye-btn is-on" id="eyeToggle" aria-pressed="true" title="I-toggle ang romanisasyon (발음)">👁️<span class="eye-txt">발음</span></button>
         <button type="button" class="user-chip" id="userChip" title="Palitan ang student code">
@@ -204,6 +204,10 @@
         <h1>📝 UBT Mock Exam</h1>
         <p>Opisyal na format: <b>40 tanong · 50:00</b> (Pagbasa 1–20 + Pakikinig 21–40) · <b>100 puntos</b> (2.5 bawat isa) · 200-point conversion. Linggong mini: <b>10 tanong · 12:30</b>.</p>
       </div>
+      <!-- v6.3 · Hall of Fame (today's top 3 + mock exam points badge) -->
+      <div id="examHof" class="hof-slot"></div>
+      <!-- v6.3 · Daily Live Session (PHT schedule + live countdown) -->
+      <div class="card live-session-card" id="liveSessionCard"></div>
       <div class="card exam-info">
         <div class="exam-info-row">
           <span>📖 Pagbasa 20</span><span>🎧 Pakikinig 20</span><span>⏱ 50:00</span><span>🎯 제조업 60/100</span><span>🎯 그 외 45/100</span>
@@ -217,11 +221,13 @@
         <p class="mini-status" id="examIntroHistory">Wala pang attempt.</p>
       </div>
       <div class="card exam-start-card" id="examFullCard">
+        <span class="practice-badge">🕊️ Practice Anytime</span>
         <h2>🎯 실전 40문항 모의고사 · Full Mock Exam</h2>
         <p>Pagbasa 1–20 + Pakikinig 21–40 · <b>50:00</b> · 40 tanong · 100 puntos (2.5/문항) · 200점 환산 병기 · 합격 하한 60/100 (120/200)</p>
         <button type="button" class="btn btn-primary btn-lg btn-block" id="examStartBtn">🚀 Simulan ang Full 40 (50:00)</button>
       </div>
       <div class="card exam-start-card" id="examMiniCard">
+        <span class="practice-badge">🕊️ Practice Anytime</span>
         <h2>🗓️ 주간 미니 테스트 · Weekly Mini Test</h2>
         <p>Pagbasa 5 + Pakikinig 5 = 10 tanong · <b>12:30</b> (1.25 min / tanong) · 100점 / 200점 환산</p>
         <button type="button" class="btn btn-orange btn-lg btn-block" id="examStartMiniBtn">📝 Simulan ang Mini 10 (12:30)</button>
@@ -237,6 +243,17 @@
         <span class="exam-timer" id="examTimer">⏱ 10:00</span>
         <span class="exam-progress" id="examProgress">1 / 10</span>
         <span class="exam-bar-score" id="examBarMode">FULL 40 · 50:00</span>
+      </div>
+      <div class="exam-idbar" id="examIdBar">
+        <div class="exam-id-chips">
+          <span class="exam-id-chip">Application No. <b id="examAppNo">—</b></span>
+          <span class="exam-id-chip">Seat No. <b id="examSeatNo">—</b></span>
+        </div>
+        <div class="exam-font-ctl" role="group" aria-label="Laki ng text (A- / A+)">
+          <button type="button" class="exam-font-btn" id="examFontMinus" aria-label="Liitan ang text">A-</button>
+          <span class="exam-font-lvl" id="examFontLvl">2/3</span>
+          <button type="button" class="exam-font-btn" id="examFontPlus" aria-label="Palakihin ang text">A+</button>
+        </div>
       </div>
       <div class="exam-dots" id="examDots" aria-hidden="true"></div>
       <div id="examQuestion" class="exam-question"></div>
@@ -333,6 +350,9 @@
       <h1>🏆 Ranggo ng Buong Klase</h1>
       <p>Linggo 1 · <b>buong klase</b> · nag-re-reset tuwing Lunes 6:00 AM</p>
     </div>
+
+    <!-- v6.3 · Hall of Fame (today's top 3 + global cumulative mock exam ranking) -->
+    <div id="rankHof" class="hof-slot"></div>
 
     <div class="card my-rank-card">
       <div><span>Aking puwesto</span><b id="myRankBig">—</b></div>

@@ -872,6 +872,8 @@
       triviaLast: null,
       lastActiveDate: null,
       lastPenalty: null,
+      /* v6.3 */
+      examFont: 2,
       cloud: false
     };
   }
@@ -1183,13 +1185,13 @@
     document.querySelectorAll('#bottomNav .nav-btn').forEach(function (b) {
       b.classList.toggle('is-active', b.dataset.go === tab);
     });
-    if (tab !== 'exam') { clearExamTimer(); stopExamAudio(); }
+    if (tab !== 'exam') { clearExamTimer(); stopExamAudio(); stopLiveSessionTimer(); }
     if (tab !== 'trivia') { stopTriviaTimer(); }
     if (tab === 'today') { updateTodayStatus(); }
     if (tab === 'roadmap') { if ($('lessonView').hidden) renderRoadmap(); }
     if (tab === 'exam') {
       if (state && state.examDraft) { if ($('examPlay').hidden) showExamPlay(); else startExamTimer(); }
-      else renderExamIntro();
+      else { renderExamIntro(); startLiveSessionTimer(); }
     }
     if (tab === 'review') renderReview();
     if (tab === 'trivia') {
@@ -2199,6 +2201,9 @@
       }).join('') + '</div>';
     }
     $('examHistoryBox').innerHTML = html;
+    renderHallOfFame();
+    renderLiveSession();
+    if ($('tab-exam').classList.contains('is-active')) startLiveSessionTimer();
   }
   function startExam(mode, entry) {
     if (!state) return;
@@ -2235,6 +2240,9 @@
     $('examIntro').hidden = true;
     $('examResult').hidden = true;
     $('examPlay').hidden = false;
+    stopLiveSessionTimer();
+    renderExamIdentity();
+    applyExamFont();
     renderExamQuestion();
     startExamTimer();
   }
@@ -2417,10 +2425,11 @@
     updateHeader();
     updateReviewBadge();
     updateTodayStatus();
-    /* v6.2: save to Supabase eps_progress (mode=exam, 100-point scale) */
-    cloudLogProgress({ mode: 'exam', week_no: currentWeekNo(), score: s100, max_score: 100, wrong_ids: wrong.map(function (w) { return w.qid; }) });
-    cloudPushStudent();
-    refreshCloudClass();
+    /* v6.2: save to Supabase eps_progress (mode=exam, 100-point scale); v6.3: wait then refresh Hall of Fame */
+    Promise.all([
+      cloudLogProgress({ mode: 'exam', week_no: currentWeekNo(), score: s100, max_score: 100, wrong_ids: wrong.map(function (w) { return w.qid; }) }),
+      cloudPushStudent()
+    ]).then(function () { return refreshCloudClass(); });
     showExamResult(entry, xpGain);
   }
   function showExamResult(entry, xpGain) {
@@ -2552,6 +2561,326 @@
   }
 
   /* ============================================================
+     v6.3 · EXAM IDENTIFICATION (Application No. / Seat No.) + A-/A+ TEXT SIZE
+     Deterministic per student code → pareho sa bawat exam attempt.
+     ============================================================ */
+  function hash32(str) {
+    let h = 2166136261;
+    const s = String(str || 'GUEST');
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function examIdentity(code) {
+    const h = hash32('EPS63|' + (code || 'GUEST'));
+    const appNo = '2026-' + String((h % 900000) + 100000);
+    const seat = ((Math.floor(h / 37)) % 40) + 1;
+    return { appNo: appNo, seat: seat };
+  }
+  function examFontStep() {
+    return (state && state.examFont >= 1 && state.examFont <= 3) ? state.examFont : 2;
+  }
+  function applyExamFont() {
+    const play = $('examPlay');
+    if (!play) return;
+    const step = examFontStep();
+    play.classList.toggle('exam-fs-1', step === 1);
+    play.classList.toggle('exam-fs-2', step === 2);
+    play.classList.toggle('exam-fs-3', step === 3);
+    play.dataset.examFont = String(step);
+    const lvl = $('examFontLvl');
+    if (lvl) lvl.textContent = step + '/3';
+    const minus = $('examFontMinus'), plus = $('examFontPlus');
+    if (minus) minus.disabled = step <= 1;
+    if (plus) plus.disabled = step >= 3;
+  }
+  function changeExamFont(delta) {
+    if (!state) return;
+    const cur = examFontStep();
+    const next = Math.min(3, Math.max(1, cur + delta));
+    if (next === cur) return;
+    state.examFont = next;
+    saveState();
+    applyExamFont();
+    showToast('🔎 Text size ' + next + '/3 · ' + (next === 1 ? 'Maliit' : (next === 2 ? 'Katamtaman' : 'Malaki')));
+  }
+  function renderExamIdentity() {
+    if (!state) return;
+    const idn = examIdentity(state.code);
+    const a = $('examAppNo'), s = $('examSeatNo');
+    if (a) a.textContent = idn.appNo;
+    if (s) s.textContent = String(idn.seat).padStart(2, '0') + ' / 40';
+  }
+
+  /* ============================================================
+     v6.3 · DAILY LIVE SESSION — PHT schedule + live countdown
+     PHT = UTC+8 (walang DST). Naka-align sa messenger routine (KST):
+       08:30 AM PHT = 09:30 KST · morning message
+       08:00 PM PHT = 09:00 KST · evening UBT message
+     Bukas ang room nang 50 minuto (haba ng Full 40).
+     ============================================================ */
+  const PHT_OFFSET_MS = 8 * 3600 * 1000;
+  const LIVE_ROOM_MINUTES = 50;
+  const LIVE_SESSIONS = [
+    { id: 'morning', emoji: '🌅', name: 'Morning Room', h: 8, m: 30, pht: '08:30 AM PHT', kst: '09:30 KST', note: 'Sabay ng morning message (09:30 KST)' },
+    { id: 'evening', emoji: '🌙', name: 'Evening Room', h: 20, m: 0, pht: '08:00 PM PHT', kst: '09:00 KST', note: 'Sabay ng evening UBT message (21:00 KST)' }
+  ];
+  let liveSessionTimer = null;
+
+  function phtParts(ms) {
+    const d = new Date(ms + PHT_OFFSET_MS);
+    return { y: d.getUTCFullYear(), mo: d.getUTCMonth(), d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds() };
+  }
+  function phtDateKeyOf(ms) {
+    const p = phtParts(ms);
+    return p.y + '-' + String(p.mo + 1).padStart(2, '0') + '-' + String(p.d).padStart(2, '0');
+  }
+  function phtDateLabel(ms) {
+    const p = phtParts(ms);
+    return MONTHS_TL[p.mo] + ' ' + p.d + ', ' + p.y;
+  }
+  function phtTimeLabel(ms) {
+    const p = phtParts(ms);
+    const h12 = ((p.h + 11) % 12) + 1;
+    return (h12 < 10 ? '0' : '') + h12 + ':' + String(p.mi).padStart(2, '0') + ':' + String(p.s).padStart(2, '0') + ' ' + (p.h < 12 ? 'AM' : 'PM');
+  }
+  function fmtHms(sec) {
+    sec = Math.max(0, Math.floor(sec));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+  function liveSessionState(nowMs) {
+    nowMs = nowMs == null ? Date.now() : nowMs;
+    const p = phtParts(nowMs);
+    let open = null, next = null;
+    LIVE_SESSIONS.forEach(function (s) {
+      [0, 1].forEach(function (dayOff) {
+        const start = Date.UTC(p.y, p.mo, p.d + dayOff, s.h, s.m, 0) - PHT_OFFSET_MS;
+        const end = start + LIVE_ROOM_MINUTES * 60000;
+        if (nowMs >= start && nowMs < end) {
+          if (!open) open = { s: s, start: start, end: end };
+        } else if (start > nowMs && (!next || start < next.start)) {
+          next = { s: s, start: start };
+        }
+      });
+    });
+    return { now: nowMs, open: open, next: next };
+  }
+  function liveSessionKey(st) {
+    return st.open ? ('open:' + st.open.s.id) : (st.next ? ('next:' + st.next.s.id + ':' + st.next.start) : 'none');
+  }
+  function renderLiveSession() {
+    const host = $('liveSessionCard');
+    if (!host) return;
+    const st = liveSessionState();
+    host.dataset.lsKey = liveSessionKey(st);
+    let html = '<div class="ls-head">' +
+      '<span class="ls-kicker">🔴 DAILY LIVE SESSION · PHT (UTC+8)</span>' +
+      '<span class="ls-clock" id="lsClock">' + phtDateLabel(st.now) + ' · ' + phtTimeLabel(st.now) + '</span></div>';
+    if (st.open) {
+      const left = Math.floor((st.open.end - st.now) / 1000);
+      html += '<div class="ls-now is-open"><span class="ls-now-ic">' + st.open.s.emoji + '</span><div><b class="ls-now-txt" id="lsCount">🟢 ROOM OPEN NOW</b>' +
+        '<span class="ls-now-sub" id="lsSub">' + st.open.s.name + ' · closing in ' + fmtHms(left) + '</span></div></div>';
+      html += '<button type="button" class="btn btn-primary btn-lg btn-block" data-ls-start>🎯 Sumali sa Live Room — Full 40 (50:00)</button>';
+    } else if (st.next) {
+      const left = Math.floor((st.next.start - st.now) / 1000);
+      html += '<div class="ls-now"><span class="ls-now-ic">⏳</span><div><b class="ls-now-txt" id="lsCount">Opens in ' + fmtHms(left) + '</b>' +
+        '<span class="ls-now-sub" id="lsSub">Next: ' + st.next.s.emoji + ' ' + st.next.s.name + ' · ' + st.next.s.pht + ' (' + st.next.s.kst + ')</span></div></div>';
+    }
+    html += '<div class="ls-sched">' + LIVE_SESSIONS.map(function (s) {
+      const isOpen = st.open && st.open.s.id === s.id;
+      const isNext = st.next && st.next.s.id === s.id;
+      return '<div class="ls-row' + (isOpen ? ' is-open' : '') + (isNext ? ' is-next' : '') + '">' +
+        '<span class="ls-emoji" aria-hidden="true">' + s.emoji + '</span>' +
+        '<div class="ls-info"><b>' + s.name + (isOpen ? ' <i class="ls-tag is-open">OPEN NOW</i>' : (isNext ? ' <i class="ls-tag">NEXT</i>' : '')) + '</b><small>' + s.note + '</small></div>' +
+        '<span class="ls-time">' + s.pht + '<small>' + s.kst + '</small></span></div>';
+    }).join('') + '</div>';
+    html += '<p class="ls-note">🕊️ <b>Practice Anytime</b> — hindi kailangang maghintay ng room. Pwede ka pa ring mag-Full 40 o Mini 10 kahit kailan sa baba.</p>';
+    host.innerHTML = html;
+  }
+  function tickLiveSession() {
+    const host = $('liveSessionCard');
+    if (!host) return;
+    const st = liveSessionState();
+    if (liveSessionKey(st) !== host.dataset.lsKey) { renderLiveSession(); return; }
+    const clock = $('lsClock');
+    if (clock) clock.textContent = phtDateLabel(st.now) + ' · ' + phtTimeLabel(st.now);
+    const cnt = $('lsCount'), sub = $('lsSub');
+    if (st.open) {
+      const left = Math.floor((st.open.end - st.now) / 1000);
+      if (cnt) cnt.textContent = '🟢 ROOM OPEN NOW';
+      if (sub) sub.textContent = st.open.s.name + ' · closing in ' + fmtHms(left);
+    } else if (st.next) {
+      const left = Math.floor((st.next.start - st.now) / 1000);
+      if (cnt) cnt.textContent = 'Opens in ' + fmtHms(left);
+    }
+  }
+  function startLiveSessionTimer() {
+    stopLiveSessionTimer();
+    liveSessionTimer = setInterval(function () {
+      const pane = $('tab-exam');
+      if (!state || !pane || !pane.classList.contains('is-active') || $('examIntro').hidden) { stopLiveSessionTimer(); return; }
+      tickLiveSession();
+    }, 1000);
+  }
+  function stopLiveSessionTimer() {
+    if (liveSessionTimer) { clearInterval(liveSessionTimer); liveSessionTimer = null; }
+  }
+
+  /* ============================================================
+     v6.3 · HALL OF FAME — Global Mock Exam Ranking (all-time points)
+     + Today's Top 3 (PHT day, masked names). Live: eps_students +
+     eps_progress; offline/error → seeded class fallback.
+     ============================================================ */
+  const HOF_SEED = ROSTER.filter(function (r) { return r.name; }).map(function (r) {
+    return {
+      code: r.code || null, name: maskName(r.name), emoji: r.emoji || '🧑',
+      examPts: r.score * 2 + r.prev, exams: 3, best: r.score,
+      todayBest: r.score, todayExams: 1
+    };
+  });
+  function hofSortCumulative(a, b) {
+    if (b.examPts !== a.examPts) return b.examPts - a.examPts;
+    if (b.exams !== a.exams) return b.exams - a.exams;
+    if (a.me && !b.me) return -1;
+    if (b.me && !a.me) return 1;
+    return String(a.name).localeCompare(String(b.name));
+  }
+  function hofTodaySort(a, b) {
+    if (b.todayBest !== a.todayBest) return b.todayBest - a.todayBest;
+    if (b.todayExams !== a.todayExams) return b.todayExams - a.todayExams;
+    if (b.examPts !== a.examPts) return b.examPts - a.examPts;
+    return String(a.name).localeCompare(String(b.name));
+  }
+  function hallOfFameData() {
+    const nowMs = Date.now();
+    const todayPht = phtDateKeyOf(nowMs);
+    if (cloudReady()) {
+      const students = cloudClass.students.filter(function (s) { return s.class_group !== 'Teacher'; });
+      const byCode = {};
+      students.forEach(function (s) {
+        byCode[s.student_code] = {
+          code: s.student_code, name: maskName(s.display_name || s.student_code),
+          emoji: personEmoji(s.class_group), examPts: 0, exams: 0, best: 0,
+          todayBest: 0, todayExams: 0, me: !!(state && state.code === s.student_code)
+        };
+      });
+      (cloudClass.progress || []).forEach(function (p) {
+        if (p.mode !== 'exam') return;
+        const st = byCode[p.student_code];
+        if (!st) return;
+        const max = p.max_score || 100;
+        const s100 = Math.max(0, Math.min(100, Math.round((p.score || 0) / max * 100)));
+        st.exams += 1;
+        st.examPts += s100;
+        if (s100 > st.best) st.best = s100;
+        if (p.created_at && phtDateKeyOf(new Date(p.created_at).getTime()) === todayPht) {
+          st.todayExams += 1;
+          if (s100 > st.todayBest) st.todayBest = s100;
+        }
+      });
+      const all = Object.keys(byCode).map(function (k) { return byCode[k]; });
+      const today = all.filter(function (s) { return s.todayExams > 0; }).sort(hofTodaySort).slice(0, 3);
+      const list = all.slice().sort(hofSortCumulative);
+      const me = all.find(function (s) { return s.me; }) || null;
+      return { live: true, today: today, list: list, me: me, todayPht: todayPht, at: cloudClass.at };
+    }
+    /* offline fallback — seeded class + local exam history */
+    const list = HOF_SEED.map(function (s) {
+      return Object.assign({}, s, { me: !!(state && s.code && s.code === state.code) });
+    });
+    let me = list.find(function (s) { return s.me; }) || null;
+    if (state) {
+      const localExams = state.examHistory || [];
+      const localToday = todayKey();
+      const localPts = localExams.reduce(function (acc, e) { return acc + entry100(e); }, 0);
+      const todays = localExams.filter(function (e) { return e.date === localToday; });
+      const localTodayBest = todays.reduce(function (m, e) { return Math.max(m, entry100(e)); }, 0);
+      if (!me && state.role !== 'teacher') {
+        me = { code: state.code, name: maskName(state.name) || state.name, emoji: state.emoji || '🦊', examPts: 0, exams: 0, best: 0, todayBest: 0, todayExams: 0, me: true };
+        list.push(me);
+      }
+      if (me) {
+        me.examPts = localPts; me.exams = localExams.length;
+        me.best = localExams.reduce(function (m, e) { return Math.max(m, entry100(e)); }, 0);
+        me.todayBest = localTodayBest; me.todayExams = todays.length;
+      }
+    }
+    const today = list.filter(function (s) { return s.todayExams > 0; }).sort(hofTodaySort).slice(0, 3);
+    list.sort(hofSortCumulative);
+    return { live: false, today: today, list: list, me: me, todayPht: todayPht, at: null };
+  }
+  function hofTodayHtml(hof) {
+    const medals = ['🥇', '🥈', '🥉'];
+    let html = '<div class="hof-podium">';
+    for (let i = 0; i < 3; i++) {
+      const s = hof.today[i];
+      if (s) {
+        html += '<div class="hof-pod is-' + (i + 1) + (s.me ? ' is-me' : '') + '">' +
+          '<span class="hof-medal" aria-hidden="true">' + medals[i] + '</span>' +
+          '<b class="hof-pod-name">' + esc(s.name) + (s.me ? ' <i class="me-chip">Ikaw</i>' : '') + '</b>' +
+          '<span class="hof-pod-score">' + s.todayBest + '<small>/100</small></span>' +
+          '<span class="hof-badge">🏅 ' + s.examPts + ' pts</span>' +
+        '</div>';
+      } else {
+        html += '<div class="hof-pod is-empty">' +
+          '<span class="hof-medal" aria-hidden="true">' + medals[i] + '</span>' +
+          '<b class="hof-pod-name">Bukas pa</b>' +
+          '<span class="hof-pod-score">—</span>' +
+          '<span class="hof-badge">Kumuha ng exam!</span>' +
+        '</div>';
+      }
+    }
+    html += '</div>';
+    return html;
+  }
+  function hallOfFameHtml(compact) {
+    const hof = hallOfFameData();
+    const liveBadge = hof.live
+      ? '<span class="hof-src is-live">🟢 LIVE · Supabase</span>'
+      : '<span class="hof-src is-offline">🟡 Offline · seed fallback</span>';
+    let html = '<div class="card hof-card' + (compact ? ' hof-compact' : '') + '">';
+    html += '<div class="hof-head">' +
+      '<div class="hof-head-l"><span class="hof-trophy" aria-hidden="true">🏆</span>' +
+      '<div><h2>Hall of Fame</h2><p>Global Mock Exam Ranking · all-time mock test points</p></div></div>' +
+      liveBadge + '</div>';
+    html += '<div class="hof-sec-title">🌟 Today\'s Top 3 <small>· Ngayong araw · ' + phtDateLabel(Date.now()) + ' (PHT)</small></div>';
+    html += hofTodayHtml(hof);
+    if (!hof.today.length) html += '<p class="hof-empty">Wala pang exam ngayong araw (PHT) — ikaw ang mauna! 🚀</p>';
+    if (compact) {
+      html += '<div class="hof-foot">' +
+        '<span class="hof-mine">' + (hof.me
+          ? ('🎯 Aking mock exam points: <b>🏅 ' + hof.me.examPts + ' pts</b> · ' + hof.me.exams + ' exam' + (hof.me.exams === 1 ? '' : 's'))
+          : '🎯 Mag-login ng student code para makita ang iyong mock exam points.') + '</span>' +
+        '<button type="button" class="hof-more" data-go="ranking">Buong ranking →</button>' +
+      '</div>';
+    } else {
+      html += '<div class="hof-sec-title">🌍 Global Cumulative Ranking <small>· lahat ng mock exam, hindi nagre-reset</small></div>';
+      html += '<div class="hof-list">';
+      hof.list.slice(0, 10).forEach(function (s, i) {
+        html += '<div class="hof-row' + (s.me ? ' is-me' : '') + '">' +
+          '<span class="hof-pos">' + (i < 3 ? ['🥇', '🥈', '🥉'][i] : (i + 1)) + '</span>' +
+          '<span class="hof-ava" aria-hidden="true">' + s.emoji + '</span>' +
+          '<div class="hof-info"><b>' + esc(s.name) + (s.me ? ' <i class="me-chip">Ikaw</i>' : '') + '</b>' +
+            '<span>' + s.exams + ' exam' + (s.exams === 1 ? '' : 's') + ' · best ' + s.best + '/100' + (s.todayExams ? ' · 🟢 today ' + s.todayBest : '') + '</span></div>' +
+          '<span class="hof-pts">🏅 ' + s.examPts + '<small>pts</small></span>' +
+        '</div>';
+      });
+      html += '</div>';
+      html += '<p class="hof-mine">' + (hof.me
+        ? ('🎯 Aking mock exam points: <b>🏅 ' + hof.me.examPts + ' pts</b> · ' + hof.me.exams + ' exam' + (hof.me.exams === 1 ? '' : 's') + (hof.me.exams ? ' · best ' + hof.me.best + '/100' : ''))
+        : '🎯 Mag-login ng student code para makita ang iyong mock exam points.') + '</p>';
+      if (hof.list.length > 10) html += '<p class="hof-foot-note">Top 10 lang ang ipinapakita · ' + hof.list.length + ' mag-aaral sa global ranking</p>';
+    }
+    html += '</div>';
+    return html;
+  }
+  function renderHallOfFame() {
+    const eh = $('examHof'), rh = $('rankHof');
+    if (eh) eh.innerHTML = hallOfFameHtml(true);
+    if (rh) rh.innerHTML = hallOfFameHtml(false);
+  }
+
+  /* ============================================================
      RANKING (masked full class — kept from v5)
      ============================================================ */
   function cloudReady() { return !!(cloudClass && cloudClass.students && cloudClass.students.length); }
@@ -2639,6 +2968,7 @@
       showToast('🏆 Umangat ka sa ika-' + myPos + ' puwesto!');
     }
     myRankPrev = myPos;
+    renderHallOfFame();
   }
   function escapeRankName(s) { return esc(s); }
 
@@ -2985,6 +3315,11 @@
     /* Exam */
     $('examStartBtn').addEventListener('click', function () { startExam('full40'); });
     $('examStartMiniBtn').addEventListener('click', function () { startExam('mini'); });
+    $('examFontMinus').addEventListener('click', function () { changeExamFont(-1); });
+    $('examFontPlus').addEventListener('click', function () { changeExamFont(1); });
+    $('liveSessionCard').addEventListener('click', function (e) {
+      if (e.target.closest('[data-ls-start]')) { startExam('full40'); }
+    });
     $('examResumeBtn').addEventListener('click', function () { if (state && state.examDraft) { showExamPlay(); } });
     $('examHistoryBox').addEventListener('click', function (e) {
       if (e.target.closest('#examLastResultBtn') && state && state.lastExamResult) {

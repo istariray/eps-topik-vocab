@@ -1,4 +1,4 @@
-# demo-assets — 별깨비 EPS-TOPIK v6.2 demo assets
+# demo-assets — 별깨비 EPS-TOPIK v6.3 demo assets
 
 Only used by `demo.html` / `demo.css` / `demo.js` (the demo app). The live vocabulary app
 (`index.html`, `app.js`, `styles.css`, `words-data.js`, `config.js`, `vendor/`) does not load these files.
@@ -34,3 +34,7 @@ images from Bunpo, Master JC or the official public question bank are copied.
   - Total audio files: 134 (v6/v6.1) + 160 (v6.2) = **294**.
 - `demo-week234-data.js`: Week 2–4 curriculum (12 lessons · 93 quiz items · 40 curated trivia questions + 45 auto-generated vocab trivia).
 - Live class DB: Supabase `public.eps_students` / `public.eps_progress` (RLS anon SELECT/INSERT/UPDATE); `demo.html` loads `config.js` for the anon URL/key and falls back to localStorage + mock class data when offline.
+
+## v6.3 (no new assets)
+
+v6.3 adds UI-only features in `demo.html` / `demo.js` / `demo.css` — Application No. / Seat No. + A-/A+ text size on the exam screen, the Daily Live Session countdown card (08:30 AM & 08:00 PM PHT), and the Hall of Fame (Today's Top 3 + cumulative mock exam points from Supabase `eps_students` / `eps_progress`). No new audio or image files.
